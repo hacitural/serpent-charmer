@@ -1,0 +1,42 @@
+card: set samarium
+summary:
+  tr: "Sm-149 miktarını transport sırasında o anki flux'la dengede tutar (equilibrium samarium)."
+  en: Keeps Sm-149 in equilibrium with the current flux during transport (equilibrium samarium).
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_samarium
+forms:
+  - syntax: "set samarium OPT [MAT1 MAT2 ...]"
+    example: |
+      set samarium OPT MAT1 MAT2 ...   % malzeme yazılmazsa bütün fissile malzemeler
+    exampleEn: |
+      set samarium OPT MAT1 MAT2 ...   % all fissile materials if none is given
+    params:
+      - name: OPT
+        type: enum
+        default: 0
+        brief: { tr: "1 = açık, 0 = kapalı", en: "1 = on, 0 = off" }
+        hint: { tr: "1 = açık, 0 = kapalı", en: "1 = on, 0 = off" }
+        values:
+          - { value: 1, description: { tr: "Açık.", en: "On." } }
+          - { value: 0, description: { tr: "Kapalı (varsayılan).", en: "Off (default)." } }
+          - { value: "yes", description: { tr: "1 ile aynı.", en: "Same as 1." } }
+          - { value: "no", description: { tr: "0 ile aynı.", en: "Same as 0." } }
+        description:
+          tr: Denge hesabının açık olup olmadığı.
+          en: Whether the equilibrium calculation is on.
+    repeat:
+      template: false
+      params:
+        - name: MAT
+          type: ref
+          refers: [mat]
+          brief: { tr: "ayarın geçerli olduğu malzemeler; yazılmazsa bütün fissile malzemeler", en: "materials it applies to; all fissile materials if left out" }
+          description:
+            tr: "Ayarın uygulandığı malzeme. Hiç yazılmazsa bütün fissile malzemelere uygulanır."
+            en: "A material the setting applies to. If none is given, it applies to all fissile materials."
+notes:
+  - tr: Normal burnup hesabında gerekmez; özel durumlar içindir. Sonuç, burnup ile biriken gerçek Sm-149 miktarından farklı olabilir.
+    en: Not needed in an ordinary burnup calculation; for special cases. The result may differ from the Sm-149 that really builds up with burnup.
+  - tr: Fission yield ve decay kütüphanesi (set nfylib, set declib) ve doğru malzeme hacimleri gerekir.
+    en: "Needs the fission yield and decay libraries (set nfylib, set declib) and the right material volumes."
+  - tr: Denge, her burnup bölgesi için ayrı hesaplanır; yakıt bölünmemişse (div) hepsi tek ortalama değer alır.
+    en: "The equilibrium is calculated for each burnup zone; if the fuel is not divided (div), all of it gets one average value."

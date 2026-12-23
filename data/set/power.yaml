@@ -1,0 +1,38 @@
+card: set power
+summary:
+  tr: "Modelin toplam termal gücünü verir. Flux, reaction rate ve burnup bu güce göre ölçeklenir."
+  en: "Gives the total thermal power of the model. Flux, reaction rates and burnup are scaled to it."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_power
+forms:
+  - syntax: "set power P [MAT]"
+    example: |
+      set power P   % W
+    params:
+      - name: P
+        brief: { tr: "toplam termal güç, W", en: "total thermal power, W" }
+        rules:
+          - tr: "Termal güç, watt: 3000 MW = 3.0E9."
+            en: "Thermal power in watts: 3000 MW = 3.0E9."
+          - tr: "Modelde yalnız bir assembly varsa onun gücü yazılır."
+            en: "If the model is a single assembly, write the power of that assembly."
+          - tr: "2D modelde 1 cm yüksekliğin gücü yazılır."
+            en: "In a 2D model, write the power of 1 cm of height."
+        type: real
+        unit: W
+        description:
+          tr: Fission gücü.
+          en: Fission power.
+      - name: MAT
+        brief: { tr: "yalnız bu malzeme için", en: "only for this material" }
+        type: ref
+
+        refers: [mat]
+        required: false
+        description:
+          tr: Gücün üretildiği malzeme. Yazılmazsa tüm sistem için geçerli.
+          en: "The material that produces the power. Without it, the whole system."
+notes:
+  - tr: "Hiç güç yazılmazsa sonuçlar gerçek güce göre değil, kaybolan bir nötron başına çıkar."
+    en: "If no power is given, results are per neutron lost, not for a real power level."
+  - tr: "Normalizasyon seçeneklerinden yalnız biri yazılır (power, powdens, flux, srcrate...)."
+    en: "Only one normalization option is written (power, powdens, flux, srcrate...)."

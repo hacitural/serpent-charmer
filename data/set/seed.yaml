@@ -1,0 +1,17 @@
+card: set seed
+summary:
+  tr: "Rastgele sayıların başlangıç değerini (seed) sabitler: aynı input aynı sonucu verir."
+  en: "Fixes the starting value (seed) of the random numbers: the same input gives the same result."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_seed
+forms:
+  - syntax: "set seed RNG"
+    example: |
+      set seed RNG
+    params:
+      - name: RNG
+        type: int
+        brief: { tr: "herhangi bir tam sayı", en: "any integer" }
+
+        description:
+          tr: Seed değeri. Aynı seed ile aynı input aynı sonucu verir; yazılmazsa sistem saatinden alınır.
+          en: Seed value. The same input with the same seed gives the same result; without it the system clock is used.

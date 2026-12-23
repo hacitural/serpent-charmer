@@ -1,0 +1,175 @@
+card: set rfr
+summary:
+  tr: "Burnup sonucu bileşimleri restart dosyasından okur: yanmış yakıtla yeni bir hesap başlatmak için (ör. control rod sokup keff bakmak)."
+  en: >-
+    Reads burned compositions from a restart file: for starting a new calculation with
+    burned fuel (e.g. inserting a control rod and looking at keff).
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_rfr
+forms:
+  - syntax: 'set rfr idx I "FILE" [NFILE]'
+    example: |
+      set rfr idx I "FILE"   % I numaralı adımdaki bileşim
+    exampleEn: |
+      set rfr idx I "FILE"   % composition at step number I
+    summary:
+      tr: Adımı sıra numarasıyla seçmek için.
+      en: To select the step by its number.
+    match:
+      - index: 0
+        values: [idx]
+    params:
+      - name: idx
+        type: keyword
+        values:
+          - { value: idx, description: { tr: "Adımı sıra numarasıyla seç.", en: "Select the step by its number." } }
+        description:
+          tr: Adımı sıra numarasıyla seç.
+          en: Select the step by its number.
+      - name: I
+        type: int
+        brief: { tr: "okunacak burnup adımının sıra numarası", en: "number of the burnup step to read" }
+        hint: { tr: "adım numarası", en: "step number" }
+        description:
+          tr: Okunacak burnup adımının sıra numarası.
+          en: Number of the burnup step to read.
+      - name: FILE
+        type: path
+        brief: { tr: "set rfw ile yazılmış restart dosyası, tırnak içinde", en: "restart file written with set rfw, in quotes" }
+        hint: { tr: "restart dosyası, .wrk", en: "restart file, .wrk" }
+        description:
+          tr: Önceki burnup hesabında set rfw ile yazılmış restart dosyası. Adı tırnak içinde yazılır.
+          en: Restart file written with set rfw in an earlier burnup calculation. Its name goes in quotes.
+      - name: NFILE
+        type: int
+        brief: { tr: "restart dosyası sayısı", en: "number of restart files" }
+        required: false
+        default: 1
+        description:
+          tr: Restart dosyası sayısı (yeni sürümlerde).
+          en: Number of restart files (in newer versions).
+  - syntax: 'set rfr bu STEP "FILE" [NFILE]'
+    example: |
+      set rfr bu STEP "FILE"   % STEP MWd/kgU'daki bileşim
+    exampleEn: |
+      set rfr bu STEP "FILE"   % composition at STEP MWd/kgU
+    since: "2.2"
+    summary:
+      tr: Adımı burnup değeriyle seçmek için.
+      en: To select the step by its burnup.
+    match:
+      - index: 0
+        values: [bu]
+    params:
+      - name: bu
+        type: keyword
+        values:
+          - { value: bu, description: { tr: "Adımı burnup ile seç.", en: "Select the step by burnup." } }
+        description:
+          tr: Adımı burnup ile seç.
+          en: Select the step by burnup.
+      - name: STEP
+        type: real
+        brief: { tr: "okunacak adımın burnup'ı, MWd/kgU", en: "burnup of the step to read, MWd/kgU" }
+        hint: { tr: "burnup, MWd/kgU", en: "burnup, MWd/kgU" }
+        description:
+          tr: Okunacak adımın burnup'ı, MWd/kgU. Artı sayı yazılır.
+          en: "Burnup of the step to read, MWd/kgU. A positive number."
+      - name: FILE
+        type: path
+        brief: { tr: "set rfw ile yazılmış restart dosyası, tırnak içinde", en: "restart file written with set rfw, in quotes" }
+        hint: { tr: "restart dosyası, .wrk", en: "restart file, .wrk" }
+        description:
+          tr: Önceki burnup hesabında set rfw ile yazılmış restart dosyası. Adı tırnak içinde yazılır.
+          en: Restart file written with set rfw in an earlier burnup calculation. Its name goes in quotes.
+      - name: NFILE
+        type: int
+        brief: { tr: "restart dosyası sayısı", en: "number of restart files" }
+        required: false
+        default: 1
+        description:
+          tr: Restart dosyası sayısı (yeni sürümlerde).
+          en: Number of restart files (in newer versions).
+  - syntax: 'set rfr days STEP "FILE" [NFILE]'
+    example: |
+      set rfr days STEP "FILE"   % STEP. gündeki bileşim
+    exampleEn: |
+      set rfr days STEP "FILE"   % composition at day STEP
+    since: "2.2"
+    summary:
+      tr: Adımı zamanla (gün) seçmek için.
+      en: To select the step by time (days).
+    match:
+      - index: 0
+        values: [days]
+    params:
+      - name: days
+        type: keyword
+        values:
+          - { value: days, description: { tr: "Adımı gün ile seç.", en: "Select the step by days." } }
+        description:
+          tr: Adımı gün ile seç.
+          en: Select the step by days.
+      - name: STEP
+        type: real
+        brief: { tr: "okunacak adımın zamanı, gün", en: "time of the step to read, days" }
+        hint: { tr: "gün", en: "days" }
+        description:
+          tr: Okunacak adımın zamanı, gün. Artı sayı yazılır.
+          en: "Time of the step to read, days. A positive number."
+      - name: FILE
+        type: path
+        brief: { tr: "set rfw ile yazılmış restart dosyası, tırnak içinde", en: "restart file written with set rfw, in quotes" }
+        hint: { tr: "restart dosyası, .wrk", en: "restart file, .wrk" }
+        description:
+          tr: Önceki burnup hesabında set rfw ile yazılmış restart dosyası. Adı tırnak içinde yazılır.
+          en: Restart file written with set rfw in an earlier burnup calculation. Its name goes in quotes.
+      - name: NFILE
+        type: int
+        brief: { tr: "restart dosyası sayısı", en: "number of restart files" }
+        required: false
+        default: 1
+        description:
+          tr: Restart dosyası sayısı (yeni sürümlerde).
+          en: Number of restart files (in newer versions).
+  - syntax: 'set rfr STEP "FILE" [NFILE]'
+    example: |
+      set rfr STEP "FILE"   % STEP: + MWd/kgU, − gün
+    exampleEn: |
+      set rfr STEP "FILE"   % STEP: + MWd/kgU, − days
+    summary:
+      tr: "Klasik yazım: işaret seçer. Artı burnup (MWd/kgU), eksi zaman (gün)."
+      en: "The classic form: the sign decides. Positive is burnup (MWd/kgU), negative is time (days)."
+    params:
+      - name: STEP
+        type: real
+        brief: { tr: "okunacak adım: artı = burnup MWd/kgU, eksi = gün", en: "step to read: positive = burnup in MWd/kgU, negative = days" }
+        hint: { tr: "adım: artı = MWd/kgU, eksi = gün", en: "step: positive = MWd/kgU, negative = days" }
+        means:
+          - { write: 10, text: { tr: "{} MWd/kgU burnup'taki bileşim", en: "the composition at {} MWd/kgU" } }
+          - { write: -100, text: { tr: "{}. gündeki bileşim", en: "the composition at day {}" } }
+
+        values:
+          - { value: continue, since: "2.2", description: { tr: "Hesaplanmış son adımdan sürdür.", en: "Continue from the last calculated step." } }
+        description:
+          tr: Okunacak adım. Pozitif değer burnup (MWd/kgU), negatif değer zaman (gün).
+          en: "The step to read. Positive values are burnup (MWd/kgU), negative values time (days)."
+      - name: FILE
+        type: path
+        brief: { tr: "set rfw ile yazılmış restart dosyası, tırnak içinde", en: "restart file written with set rfw, in quotes" }
+        hint: { tr: "restart dosyası, .wrk", en: "restart file, .wrk" }
+        description:
+          tr: Önceki burnup hesabında set rfw ile yazılmış restart dosyası. Adı tırnak içinde yazılır.
+          en: Restart file written with set rfw in an earlier burnup calculation. Its name goes in quotes.
+      - name: NFILE
+        type: int
+        brief: { tr: "restart dosyası sayısı", en: "number of restart files" }
+        required: false
+        default: 1
+        description:
+          tr: Restart dosyası sayısı (yeni sürümlerde).
+          en: Number of restart files (in newer versions).
+notes:
+  - tr: Dosyayı önce burnup hesabında set rfw 1 ile yazdırmak gerekir.
+    en: The file must first be written with set rfw 1 in a burnup calculation.
+  - tr: Okunan bileşim geometride değişiklik yaparak (control rod, sıcaklık, bor) yeni hesap kurmaya yarar.
+    en: "The compositions can be used in a new calculation with a changed geometry or state (control rod, temperature, boron)."

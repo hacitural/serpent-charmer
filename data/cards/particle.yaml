@@ -1,0 +1,66 @@
+card: particle
+summary:
+  tr: "İç içe küre kabuklarından bir universe kurar: TRISO yakıt parçacığı için."
+  en: "Builds a universe from nested spherical shells: for a TRISO fuel particle."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#particle_.28particle_geometry_definition.29
+forms:
+  - syntax: "particle UNI  MAT1 R1  MAT2 R2  ...  MATN"
+    example: |
+      particle UNI
+      MAT1  R1     % merkezden R1'e kadar
+      MAT2  R2     % R1 ile R2 arası
+      ...
+      MATN         % dışarısı, yarıçap yazılmaz
+    exampleEn: |
+      particle UNI
+      MAT1  R1     % from the centre to R1
+      MAT2  R2     % between R1 and R2
+      ...
+      MATN         % outside, no radius
+    params:
+      - name: UNI
+        type: name
+        brief: { tr: "parçacığa verdiğin ad", en: "your name for the particle" }
+        hint: { tr: "parçacık adı (universe)", en: "particle name (universe)" }
+        defines: uni
+        description:
+          tr: Parçacık bir universe'tür; bu onun adı. Stochastic geometri (pbed) ya da fill bu adla çağırır.
+          en: A particle is a universe; this is its name. A stochastic geometry (pbed) or fill refers to it.
+    repeat:
+      params:
+        - name: MAT
+          brief: { tr: "bu kabuğun malzemesi", en: "material of this shell" }
+          type: ref
+          hint: { tr: "bölgenin malzemesi", en: "material of the region" }
+          refers: [mat]
+          description:
+            tr: >-
+              Kabuktaki malzeme. void yazılırsa boştur; malzeme yerine "fill UNI"
+              yazılırsa kabuk başka bir universe ile doldurulur.
+            en: >-
+              Material of the shell. With void it is empty; with "fill UNI" in place of
+              a material, another universe fills the shell.
+        - name: R
+          brief: { tr: "kabuğun dış yarıçapı, cm", en: "outer radius of the shell, cm" }
+          rules:
+            - tr: "Tabakanın kalınlığı değil, merkezden uzaklığı."
+              en: Not the thickness of the layer but its distance from the centre.
+          type: real
+          hint: { tr: "dış yarıçap, cm", en: "outer radius, cm" }
+          unit: cm
+          description:
+            tr: Bölgenin dış yarıçapı. Yarıçaplar içten dışa artarak verilir.
+            en: Outer radius of the region. Radii increase from the inside out.
+      last:
+        - name: MATN
+          brief: { tr: "dıştaki matris malzemesi (genelde graphite); yarıçap yazılmaz", en: "the matrix material outside (usually graphite); no radius is written" }
+          type: ref
+
+          hint: { tr: "en dış malzeme, yarıçapı yok", en: "outermost material, no radius" }
+          refers: [mat]
+          description:
+            tr: En dış bölgenin malzemesi. Yarıçapı yoktur, sonsuza uzanır.
+            en: Material of the outermost region. It has no radius and extends to infinity.
+notes:
+  - tr: Son malzemeden sonra yarıçap yazılmaz; en dış bölge sonsuza uzanır.
+    en: "No radius after the last material; the outermost region extends to infinity."

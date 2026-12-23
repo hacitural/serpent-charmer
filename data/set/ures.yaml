@@ -1,0 +1,38 @@
+card: set ures
+summary:
+  tr: "Unresolved resonance bölgesinde probability table sampling'i açar. Hızlı spektrumda ve self-shielding'in önemli olduğu hesaplarda kullanılır."
+  en: Turns on probability table sampling in the unresolved resonance region. Used in fast spectra and where self-shielding matters.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_ures
+forms:
+  - syntax: "set ures OPT [NUC1 NUC2 ...]"
+    example: |
+      set ures OPT   % OPT 1: açık
+    exampleEn: |
+      set ures OPT   % OPT 1: on
+    params:
+      - name: OPT
+        type: enum
+        brief: { tr: "1 = aç, 0 = kapalı (varsayılan)", en: "1 = on, 0 = off (default)" }
+        default: 0
+        values:
+          - value: 0
+            description:
+              tr: Kapalı (varsayılan).
+              en: "Off (default)."
+          - value: 1
+            description:
+              tr: Açık.
+              en: "On."
+        description:
+          tr: Probability table sampling açık/kapalı (yes/no da yazılabilir).
+          en: Probability table sampling on/off (yes/no also work).
+    repeat:
+      template: false
+      params:
+        - name: NUC
+          brief: { tr: "yalnız bu nuclide'lara uygula; yazılmazsa hepsine", en: "only for these nuclides; all of them if left out" }
+          type: nuclide
+
+          description:
+            tr: Seçeneğin uygulanacağı nuclide. Yazılmazsa tüm nuclide'lara uygulanır.
+            en: "A nuclide the option applies to. If none is given, it applies to all nuclides."

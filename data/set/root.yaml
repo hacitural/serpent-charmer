@@ -1,0 +1,22 @@
+card: set root
+summary:
+  tr: "Kök (en dıştaki) universe'ü seçer. Varsayılan 0; modelin bir parçasını tek başına çalıştırmak için değiştirilir."
+  en: Selects the root (outermost) universe. The default is 0; change it to run one part of the model alone.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_root
+forms:
+  - syntax: 'set root UNI'
+    example: |
+      set root UNI   % kök universe 0 yerine UNI
+    exampleEn: |
+      set root UNI   % the root universe is UNI instead of 0
+    params:
+      - name: UNI
+        type: ref
+        brief: { tr: "kök yapılacak universe", en: "universe to use as root" }
+        hint: { tr: "kök universe", en: "root universe" }
+
+        refers: [uni]
+        default: 0
+        description:
+          tr: Kök universe. Yazılmazsa 0.
+          en: Root universe. 0 if left out.

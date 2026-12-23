@@ -1,0 +1,253 @@
+card: src
+summary:
+  tr: "Dış kaynağı tanımlar: parçacıklar nereden, hangi yönde, hangi enerjiyle başlayacak. set nps ile birlikte kullanılır."
+  en: "Defines an external source: where, in which direction and with which energy particles start. Used with set nps."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#src_.28source_definition.29
+forms:
+  - syntax: "src NAME [PART] [options]"
+    example: |
+      src NAME PART sp X Y Z se E   % (X, Y, Z) noktasından E enerjiyle
+    exampleEn: |
+      src NAME PART sp X Y Z se E   % from point (X, Y, Z) with energy E
+    params:
+      - name: NAME
+        type: name
+        brief: { tr: "kaynağa verdiğin ad", en: "your name for the source" }
+        hint: { tr: "kaynak adı", en: "source name" }
+        description:
+          tr: "Kaynağa verdiğin ad."
+          en: Your name for the source.
+      - name: PART
+        type: enum
+        required: false
+        when: { tr: "nötron ve foton birlikte koşuluyorsa", en: "when neutrons and photons are run together" }
+        brief: { tr: "n = nötron, p = foton", en: "n = neutron, p = photon" }
+        values:
+          - { value: "n", description: { tr: "Nötron.", en: "Neutron." } }
+          - { value: p, description: { tr: "Foton.", en: "Photon." } }
+        description:
+          tr: Parçacık türü.
+          en: Particle type.
+    options:
+      - key: sp
+        brief: { tr: "nokta kaynak", en: "point source" }
+        example: sp X Y Z
+        params:
+          - { name: X, type: real, unit: cm, description: { tr: "x koordinatı.", en: "x coordinate." } }
+          - { name: Y, type: real, unit: cm, description: { tr: "y koordinatı.", en: "y coordinate." } }
+          - { name: Z, type: real, unit: cm, description: { tr: "z koordinatı.", en: "z coordinate." } }
+        description:
+          tr: Bütün parçacıklar bu noktadan başlar.
+          en: All particles start from this point.
+      - key: sc
+        brief: { tr: "bir cell'in içinden", en: "inside a cell" }
+        example: sc CELL
+        params:
+          - { name: CELL, type: ref, refers: [cell], description: { tr: "Kaynağın içinde olduğu cell.", en: "The cell that contains the source." } }
+        description:
+          tr: Parçacıklar bu cell'in içinden başlar. Nokta geometride rastgele seçilip cell dışındaysa atılır; cell küçükse sx, sy, sz ile kutu ver, yoksa yavaşlar.
+          en: >-
+            Particles start inside this cell. Points are picked at random in the
+            geometry and rejected when outside the cell; for a small cell give a box
+            with sx, sy, sz, or sampling is slow.
+      - key: su
+        rare: true
+        brief: { tr: "bir universe'ün içinden", en: "inside a universe" }
+        params:
+          - { name: UNI, type: ref, refers: [uni], description: { tr: "Kaynağın içinde olduğu universe.", en: "The universe that contains the source." } }
+        description:
+          tr: Parçacıklar bu universe'ün içinden başlar.
+          en: Particles start inside this universe.
+      - key: sm
+        brief: { tr: "bir malzemenin içinden", en: "inside a material" }
+        example: sm MAT
+        params:
+          - { name: MAT, type: ref, refers: [mat], description: { tr: "Kaynağın içinde olduğu malzeme.", en: "The material that contains the source." } }
+        description:
+          tr: Parçacıklar bu malzemenin içinden başlar. Malzeme az yer kaplıyorsa sx, sy, sz ile kutu ver, yoksa yavaşlar.
+          en: "Particles start inside this material. If the material takes up little space give a box with sx, sy, sz, or sampling is slow."
+      - key: sx
+        brief: { tr: "x sınırları (sy ve sz aynı şekilde)", en: "x limits (sy and sz work the same)" }
+        example: sx XMIN XMAX
+        params:
+          - { name: XMIN, type: real, unit: cm, description: { tr: "Alt sınır.", en: "Lower limit." } }
+          - { name: XMAX, type: real, unit: cm, description: { tr: "Üst sınır.", en: "Upper limit." } }
+        description:
+          tr: Kaynak noktalarının seçildiği kutunun x sınırları.
+          en: x limits of the box in which source points are picked.
+      - key: sy
+        rare: true
+        brief: { tr: "y sınırları", en: "y limits" }
+        params:
+          - { name: YMIN, type: real, unit: cm, description: { tr: "Alt sınır.", en: "Lower limit." } }
+          - { name: YMAX, type: real, unit: cm, description: { tr: "Üst sınır.", en: "Upper limit." } }
+        description:
+          tr: Kaynak noktalarının seçildiği kutunun y sınırları.
+          en: "y limits of the box in which source points are picked."
+      - key: sz
+        rare: true
+        brief: { tr: "z sınırları", en: "z limits" }
+        params:
+          - { name: ZMIN, type: real, unit: cm, description: { tr: "Alt sınır.", en: "Lower limit." } }
+          - { name: ZMAX, type: real, unit: cm, description: { tr: "Üst sınır.", en: "Upper limit." } }
+        description:
+          tr: Kaynak noktalarının seçildiği kutunun z sınırları.
+          en: z limits of the box in which source points are picked.
+      - key: srad
+        rare: true
+        brief: { tr: "silindirin içinden", en: "inside a cylinder" }
+        since: "2.2"
+        params:
+          - { name: RMIN, type: real, unit: cm, description: { tr: "İç yarıçap.", en: "Inner radius." } }
+          - { name: RMAX, type: real, unit: cm, description: { tr: "Dış yarıçap.", en: "Outer radius." } }
+        description:
+          tr: Kaynak noktalarının seçildiği dik silindirin yarıçapları. Merkezi sp ile verilir.
+          en: Radii of the vertical cylinder in which source points are picked. Its centre is given with sp.
+      - key: ss
+        brief: { tr: "bir yüzeyin üstünden", en: "on a surface" }
+        example: ss SURF
+        params:
+          - { name: SURF, type: surf-expr, refers: [surf], description: { tr: "Kaynak yüzeyi; yalnız cyl (sonsuz) ve sph.", en: "The source surface; only cyl (infinite) and sph." } }
+        description:
+          tr: Parçacıklar yüzeyin üstünden, yüzeye dik başlar. 2.1.30 kılavuzuna göre içeri doğru; yeni sürümde işaret seçer (artı dışarı, eksi içeri).
+          en: >-
+            Particles start on the surface, perpendicular to it. Inwards according to
+            the 2.1.30 manual; in newer versions the sign decides (positive outwards,
+            negative inwards).
+      - key: sd
+        brief: { tr: "tek yön; yazılmazsa her yöne eşit (izotropik)", en: "a single direction; without it all directions are equally likely (isotropic)" }
+        example: sd U V W
+        params:
+          - { name: U, type: real, description: { tr: "Yönün x bileşeni.", en: "x component of the direction." } }
+          - { name: V, type: real, description: { tr: "Yönün y bileşeni.", en: "y component of the direction." } }
+          - { name: W, type: real, description: { tr: "Yönün z bileşeni.", en: "z component of the direction." } }
+        description:
+          tr: Bütün parçacıklar bu yönde başlar.
+          en: All particles start in this direction.
+      - key: sa
+        rare: true
+        brief: { tr: "yönü bir koniyle sınırlar", en: "limits the direction to a cone" }
+        since: "2.2"
+        params:
+          - { name: PHI, type: real, unit: derece, description: { tr: "Koninin yarı açısı.", en: "Half-angle of the cone." } }
+        description:
+          tr: sd yönü etrafında bir koni; parçacıklar bu koninin içindeki yönlerde başlar. sd ile birlikte yazılır.
+          en: A cone around the sd direction; particles start in directions inside it. Written together with sd.
+      - key: se
+        brief: { tr: "tek enerji, MeV; yazılmazsa 1 MeV", en: "a single energy, MeV; 1 MeV if left out" }
+        example: se E   % MeV
+        params:
+          - { name: E, type: real, unit: MeV, description: { tr: "Parçacığın enerjisi.", en: "Energy of the particle." } }
+        description:
+          tr: Bütün parçacıklar bu enerjiyle başlar. sr ile birlikte yazılırsa reaksiyonu başlatan nötronun enerjisi olur.
+          en: All particles start with this energy. Together with sr it is the energy of the neutron that causes the reaction.
+      - key: sb
+        brief: { tr: "tablo halinde spektrum", en: "a tabulated spectrum" }
+        example: sb N E_WGT ...   % E1 WGT1 E2 WGT2 ...; ilk WGT 0
+        exampleEn: "sb N E_WGT ...   % E1 WGT1 E2 WGT2 ...; the first WGT is 0"
+        wiki: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#src_.28source_definition.29
+        params:
+          - { name: N, type: int, description: { tr: "Enerji sayısı.", en: "Number of energies." } }
+        rest:
+          name: E_WGT
+          type: real
+          description:
+            tr: Enerji (MeV, küçükten büyüğe) ve ağırlık çiftleri. İlk ağırlık 0 olmalı.
+            en: "Pairs of energy (MeV, increasing) and weight. The first weight must be 0."
+        description:
+          tr: |-
+            Enerji spektrumunu tablo olarak verir. Yazımı sürüme göre değişir:
+
+            - 2.1.30: artı ağırlık lineer, eksi ağırlık logaritmik interpolasyon demek.
+            - 2.1.31'den sonra: N'den hemen sonra interpolasyon tipi (INTT) yazılır.
+          en: |-
+            Gives the energy spectrum as a table. How it is written depends on the version:
+
+            - 2.1.30: positive weights mean linear, negative weights logarithmic interpolation.
+            - After 2.1.31: the interpolation type (INTT) follows right after N.
+      - key: sr
+        brief: { tr: "enerjiyi bir reaksiyondan alır (ör. fission spektrumu)", en: "takes the energy from a reaction (e.g. the fission spectrum)" }
+        example: 'sr NUC MT   % MT 18: fission'
+        params:
+          - { name: NUC, type: nuclide, description: { tr: "Reaksiyonun nuclide'ı, ör. 92235.09c.", en: "Nuclide of the reaction, e.g. 92235.09c." } }
+          - { name: MT, type: int, description: { tr: "ENDF reaksiyon numarası; fission 18.", en: "ENDF reaction number; fission is 18." } }
+        description:
+          tr: Enerjiler bu reaksiyondan çıkan nötronların spektrumundan seçilir. Yalnız nötron kaynağında.
+          en: Energies are sampled from the spectrum of the neutrons this reaction emits. Neutron sources only.
+      - key: st
+        rare: true
+        brief: { tr: "başlama zamanı aralığı", en: "range of the starting time" }
+        params:
+          - { name: TMIN, type: real, unit: s, description: { tr: "Başlangıç.", en: "Start." } }
+          - { name: TMAX, type: real, unit: s, description: { tr: "Bitiş.", en: "End." } }
+        description:
+          tr: Parçacıklar bu aralıkta eşit olasılıkla seçilen bir zamanda başlar. Yazılmazsa hepsi 0'da başlar.
+          en: Particles start at a time picked uniformly from this range. Without it they all start at 0.
+      - key: sf
+        brief: { tr: "kaynağı dosyadan okur", en: "reads the source from a file" }
+        example: 'sf FILE TYPE   % TYPE 1: ASCII, -1: binary'
+        params:
+          - { name: FILE, type: path, description: { tr: "Kaynak dosyasının yolu.", en: "Path of the source file." } }
+          - name: TYPE
+            type: enum
+            values:
+              - { value: 1, description: { tr: "ASCII.", en: "ASCII." } }
+              - { value: -1, description: { tr: "Binary.", en: "Binary." } }
+            description:
+              tr: Dosya tipi.
+              en: File type.
+        description:
+          tr: Konum, yön, enerji, ağırlık ve zamanı dosyadan okur. Böyle bir dosyayı det card'ındaki df ya da set csw yazar.
+          en: "Reads position, direction, energy, weight and time from a file. Such a file is written by df in a det card or by set csw."
+      - key: sg
+        brief: { tr: "radyoaktif bozunma kaynağı", en: "radioactive decay source" }
+        example: sg MAT MODE
+        params:
+          - name: MAT
+            type: ref
+            refers: [mat]
+            values:
+              - { value: -1, description: { tr: "Bütün radyoaktif malzemeler.", en: "All radioactive materials." } }
+            description:
+              tr: Bozunan malzeme; -1 yazarsan bütün radyoaktif malzemeler.
+              en: The decaying material; -1 is all radioactive materials.
+          - name: MODE
+            type: enum
+            values:
+              - { value: 1, description: { tr: "Analog: parçacık sayısı aktiviteyle orantılı.", en: "Analog: the number of particles is proportional to the activity." } }
+              - { value: 2, description: { tr: "Implicit: her malzemeden eşit dağılmış kaynak, fark ağırlıkla verilir.", en: "Implicit: the source is spread evenly over the materials and the difference is carried by the weight." } }
+            description:
+              tr: Örnekleme yöntemi. Aktiviteler çok farklıysa 2 daha verimli.
+              en: Sampling method. 2 is more efficient when activities differ a lot.
+        description:
+          tr: Kaynağı malzemenin içindeki nuclide'ların bozunma verisinden kurar. Bileşim elle ya da burnup restart dosyasından (set rfr) gelir.
+          en: >-
+            Builds the source from the decay data of the nuclides in the material. The
+            composition is given by hand or comes from a burnup restart file (set rfr).
+      - key: sw
+        rare: true
+        brief: { tr: "birden çok kaynakta pay", en: "its share among several sources" }
+        params:
+          - { name: WGT, type: real, description: { tr: "Kaynağın göreli ağırlığı.", en: "Relative weight of the source." } }
+        description:
+          tr: Birden çok src varsa hangisinden ne kadar parçacık çıkacağı. Yazılmazsa hepsi eşit; toplamı 1 yapman gerekmez.
+          en: "With several src cards, how many particles come from each. Without it they are all equal; the weights do not have to add up to 1."
+      - key: si
+        rare: true
+        brief: { tr: "kendi kaynak kodun", en: "your own source code" }
+        params:
+          - { name: N, type: int, description: { tr: "Parametre sayısı.", en: "Number of parameters." } }
+        rest:
+          name: P
+          type: string
+          description:
+            tr: Subroutine'e verilen parametreler.
+            en: Parameters passed to the subroutine.
+        description:
+          tr: Kendi yazdığın kaynak subroutine'ini (usersrc.c) kullanır.
+          en: Uses a source subroutine you wrote yourself (usersrc.c).
+notes:
+  - tr: Konum verilmezse parçacıklar bütün geometriye eşit dağılır.
+    en: "Without a position, particles are spread evenly over the whole geometry."
+  - tr: Enerji verilmezse 1 MeV olur; fission spektrumu istiyorsan sr yaz.
+    en: Without an energy it is 1 MeV; write sr if you want the fission spectrum.

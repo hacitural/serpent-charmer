@@ -1,0 +1,322 @@
+card: mat
+summary:
+  tr: Malzeme tanımlar. Önce adı ve yoğunluğu, sonra içindeki nuclide'lar yazılır.
+  en: "Defines a material. First its name and density, then the nuclides in it."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#mat_.28material_definition.29
+forms:
+  - syntax: "mat NAME DENS [options] NUC1 FRAC1 [NUC2 FRAC2 ...]"
+    example: |
+      mat NAME DENS tmp TEMP   % DENS: − g/cm³, + 1/(b·cm), sum: FRAC'lardan toplar
+      NUC1  FRAC1              % NUC ör. 92235.09c; FRAC: − kütle, + atom payı
+      NUC2  FRAC2
+      ...
+    exampleEn: |
+      mat NAME DENS tmp TEMP   % DENS: − g/cm³, + 1/(b·cm), sum: adds up the FRACs
+      NUC1  FRAC1              % NUC e.g. 92235.09c; FRAC: − mass, + atomic fraction
+      NUC2  FRAC2
+      ...
+    params:
+      - name: NAME
+        brief: { tr: "malzemeye verdiğin ad", en: "your name for the material" }
+        type: name
+        hint: { tr: "malzeme adı", en: "material name" }
+        defines: mat
+        description:
+          tr: Malzemenin adı. cell, pin ve set card'larında bu adla çağrılır.
+          en: "Name of the material. cell, pin and set cards refer to it by this name."
+      - name: DENS
+        brief: { tr: "yoğunluk. Eksi yazarsan g/cm³, artı yazarsan atom/(b·cm)", en: "density. Negative is g/cm³, positive is atoms/(b·cm)" }
+        rules:
+          - tr: "Elinde g/cm³ varsa eksiyle, atom yoğunluğu varsa artıyla yaz. Birim çevirmeye gerek yok."
+            en: "Write g/cm³ with a minus sign, atomic density with a plus. No unit conversion is needed."
+
+        type: real
+        hint: { tr: "yoğunluk: eksi = g/cm³, artı = atom/(b·cm)", en: "density: negative = g/cm³, positive = atoms/(b·cm)" }
+        unit: "atom/(b·cm) veya g/cm³"
+        means:
+          - { write: -10.4, text: { tr: "{} g/cm³ (kütle yoğunluğu)", en: "{} g/cm³ (mass density)" } }
+          - { write: 0.0699, text: { tr: "{} atom/(b·cm) (atom yoğunluğu)", en: "{} atoms/(b·cm) (atomic density)" } }
+        values:
+          - value: sum
+            description:
+              tr: Yoğunluk, aşağıdaki nuclide miktarlarının toplamından hesaplanır. Miktarlar oran değil, her nuclide'ın kendi yoğunluğudur.
+              en: The density is the sum of the nuclide amounts below. The amounts are then not fractions but the density of each nuclide.
+        description:
+          tr: >-
+            Malzemenin yoğunluğu. Eksi işaretini unutma: artı yazılan sayı g/cm³
+            değil atom/(b·cm) sayılır.
+          en: >-
+            Density of the material. Do not forget the minus sign: a positive number is
+            read as atoms/(b·cm), not g/cm³.
+    options:
+      - key: tmp
+        brief: { tr: "sıcaklık, K", en: "temperature, K" }
+        example: |
+          tmp TEMP   % K
+        params:
+          - name: TEMP
+            rules:
+              - tr: "Kelvin yazılır: °C + 273."
+                en: "In kelvin: °C + 273."
+            type: real
+            unit: K
+            description:
+              tr: Malzeme sıcaklığı.
+              en: Material temperature.
+        description:
+          tr: >-
+            Malzemenin sıcaklığı. Cross section'lar hesap başında bu sıcaklığa
+            çevrilir (Doppler broadening). Kütüphanenin kendi sıcaklığından düşük
+            yazılamaz, ör. 09c verisi 900 K ise en az 900.
+          en: >-
+            Temperature of the material. Cross sections are converted to it before the
+            calculation (Doppler broadening). It cannot be lower than the temperature of
+            the library, e.g. at least 900 for 09c data at 900 K.
+      - key: tms
+        brief: { tr: "sıcaklık, hesap sırasında işlenir", en: "temperature, handled during the calculation" }
+        example: |
+          tms TEMP   % K
+        params:
+          - name: TEMP
+            rules:
+              - tr: "Kelvin yazılır: °C + 273."
+                en: "In kelvin: °C + 273."
+            type: real
+            unit: K
+            description:
+              tr: Malzeme sıcaklığı.
+              en: Material temperature.
+        description:
+          tr: >-
+            Malzemenin sıcaklığı, ama tmp'den farklı olarak hesap sürerken işlenir
+            (TMS). Çok sayıda farklı sıcaklık varsa bellek kazandırır, run'ı
+            uzatır. Kütüphanenin sıcaklığı bundan yüksek olmamalı.
+          en: >-
+            Temperature of the material, but unlike tmp it is handled while the
+            calculation runs (TMS). Saves memory when there are many different
+            temperatures, and makes the run longer. The library temperature must not be
+            higher than this.
+      - key: tft
+        rare: true
+        brief: { tr: "ifc'den gelen sıcaklığın aralığı", en: "range of the temperature coming from ifc" }
+        example: |
+          tft TMIN TMAX   % K
+        params:
+          - name: TMIN
+            type: real
+            unit: K
+            description:
+              tr: Alt sıcaklık sınırı.
+              en: Lower temperature limit.
+          - name: TMAX
+            type: real
+            unit: K
+            description:
+              tr: Üst sıcaklık sınırı.
+              en: Upper temperature limit.
+        description:
+          tr: >-
+            Coupled multi-physics hesabı için sıcaklık aralığı. Sıcaklık ifc
+            dosyasından gelir, TMS bu aralığa göre hazırlanır.
+          en: >-
+            Temperature range for a coupled multi-physics calculation. The temperature
+            comes from the ifc file, and TMS is prepared for this range.
+      - key: rgb
+        brief: { tr: "plot'taki renk", en: "colour in the plot" }
+        example: |
+          rgb R G B   % her biri 0-255
+        exampleEn: |
+          rgb R G B   % 0-255 each
+        params:
+          - name: R
+            type: int
+            description:
+              tr: Kırmızı (0–255).
+              en: Red (0–255).
+          - name: G
+            type: int
+            description:
+              tr: Yeşil (0–255).
+              en: Green (0–255).
+          - name: B
+            type: int
+            description:
+              tr: Mavi (0–255).
+              en: Blue (0–255).
+        description:
+          tr: Geometri plot'unda malzemenin rengi. Verilmezse renk rastgele seçilir.
+          en: Colour of the material in geometry plots. Without it the colour is random.
+      - key: vol
+        when: { tr: "burnup'ta, set mvol ya da set mcvol yoksa", en: "in burnup, without set mvol or set mcvol" }
+        brief: { tr: "hacim, cm³", en: "volume, cm³" }
+        example: |
+          vol VOL   % cm³
+        params:
+          - name: VOL
+            rules:
+              - tr: "Silindir için π × r² × yükseklik; kaç tane varsa onunla çarpılır."
+                en: "For a cylinder π × r² × height, times the number of them."
+              - tr: "2D modelde yükseklik yok, yalnız alan (cm²)."
+                en: "A 2D model has no height, only an area (cm²)."
+            type: real
+            hint: { tr: "hacim (2D'de kesit alanı), cm³", en: "volume (cross-sectional area in 2D), cm³" }
+            unit: "cm³ (3D) veya cm² (2D)"
+            description:
+              tr: Hacim; 2D geometride kesit alanı.
+              en: Volume; the cross-sectional area in 2D geometry.
+        description:
+          tr: >-
+            Malzemenin toplam hacmi. Burnup ve hacme bölünen sonuçlar için
+            gerekir. Alternatifleri set mvol, set mcvol ve -checkvolumes.
+          en: >-
+            Total volume of the material. Needed for burnup and for results divided by
+            volume. Alternatives are set mvol, set mcvol and -checkvolumes.
+      - key: mass
+        rare: true
+        brief: { tr: "hacim yerine kütle, g", en: "mass instead of volume, g" }
+        example: |
+          mass MASS   % g
+        params:
+          - name: MASS
+            rules:
+              - tr: "Yoğunluk × hacim."
+                en: Density × volume.
+            type: real
+            unit: g
+            description:
+              tr: Kütle.
+              en: Mass.
+        description:
+          tr: Hacim yerine malzemenin kütlesini verir.
+          en: Gives the mass of the material instead of its volume.
+      - key: burn
+        when: { tr: "malzeme burnup'ta yanacaksa", en: "if the material burns" }
+        brief: { tr: "1 yazılır", en: "write 1" }
+        example: |
+          burn NR
+        params:
+          - name: NR
+            type: int
+            hint: { tr: "1 = yakılır, 0 = yakılmaz", en: "1 = burned, 0 = not burned" }
+            values:
+              - value: 0
+                description:
+                  tr: Yakılmaz (varsayılan).
+                  en: Not burned (default).
+              - value: 1
+                description:
+                  tr: Burnup hesabına girer.
+                  en: Included in the burnup calculation.
+            description:
+              tr: Burnup bayrağı.
+              en: Burnup flag.
+        description:
+          tr: >-
+            Malzemeyi burnup hesabına dahil eder. Bölgelere ayırmak için div
+            card'ı kullanılır.
+          en: >-
+            Includes the material in the burnup calculation. Use the div card to divide
+            it into zones.
+      - key: moder
+        when: { tr: "moderatör malzemelerinde (su, graphite...)", en: "in moderator materials (water, graphite...)" }
+        brief: { tr: "thermal scattering verisi; tablosu therm card'ında", en: "thermal scattering data; its table is in the therm card" }
+        example: |
+          moder THNAME ZA   % THNAME therm'i ZA nuclide'ına bağlanır, ör. lwtr 1001
+        exampleEn: |
+          moder THNAME ZA   % ties therm THNAME to nuclide ZA, e.g. lwtr 1001
+        repeatable: true
+        params:
+          - name: THNAME
+            type: ref
+            hint: { tr: "therm adı", en: "therm name" }
+            refers: [therm]
+            description:
+              tr: therm card'ında tanımlanan thermal scattering verisinin adı.
+              en: Name of the thermal scattering data defined with the therm card.
+          - name: ZA
+            rules:
+              - tr: "Z×1000 + A, kütüphane yazılmaz. Suda hidrojen: 1001."
+                en: "Z×1000 + A, without a library. Hydrogen in water: 1001."
+            type: int
+            hint: { tr: "bağlı nuclide'ın ZA'sı, ör. 1001", en: "ZA of the bound nuclide, e.g. 1001" }
+            description:
+              tr: Bağlanan nuclide'ın ZA'sı (ör. 1001, sudaki H-1).
+              en: "ZA of the bound nuclide (e.g. 1001, H-1 in water)."
+        description:
+          tr: >-
+            Bileşimdeki bir nuclide'a thermal scattering S(α,β) verisi bağlar.
+            Olmazsa o nuclide serbest gaz gibi davranır ve termal spektrum
+            yanlış çıkar. Her nuclide için ayrı moder yazılabilir.
+          en: >-
+            Ties thermal scattering S(α,β) data to a nuclide of the composition. Without
+            it the nuclide behaves as a free gas and the thermal spectrum comes out
+            wrong. Each nuclide can have its own moder.
+      - key: fix
+        rare: true
+        brief: { tr: "cross section'ı olmayan nuclide'lar için kütüphane", en: "library for nuclides without cross sections" }
+        example: |
+          fix LIB TEMP
+        params:
+          - name: LIB
+            type: string
+            description:
+              tr: Kütüphane ID'si (ör. 09c).
+              en: Library ID (e.g. 09c).
+          - name: TEMP
+            type: real
+            unit: K
+            description:
+              tr: Sıcaklık.
+              en: Temperature.
+        description:
+          tr: >-
+            Cross section verisi olmayan nuclide'lar (decay ürünleri) için
+            kullanılacak kütüphane ID'si ve sıcaklık.
+          en: >-
+            Library ID and temperature for nuclides that have no cross section data
+            (decay products).
+    repeat:
+      min: 1
+      params:
+        - name: NUC
+          brief: { tr: "nuclide numarası, Z×1000 + A ve kütüphanesi. U-235 → 92235.09c", en: "nuclide number, Z×1000 + A, and its library. U-235 → 92235.09c" }
+          rules:
+            - tr: "Z×1000 + A. U-235 için 92×1000 + 235 = 92235."
+              en: "Z×1000 + A. For U-235, 92×1000 + 235 = 92235."
+            - tr: "Noktadan sonrası kütüphanedir, sıcaklığı da o belirler. Malzemenin sıcaklığına en yakın olan seçilir."
+              en: "The part after the dot is the library, which also sets the temperature. Choose the one closest to the temperature of the material."
+            - tr: "Doğal element için A = 0: 6000 = doğal karbon."
+              en: "For a natural element A = 0: 6000 = natural carbon."
+            - tr: "Kütüphanesiz yazım (yalnız bozunan nuclide): Z×10000 + A×10, ör. 922350."
+              en: "Without a library (a nuclide that only decays): Z×10000 + A×10, e.g. 922350."
+          type: nuclide
+          hint: { tr: "nuclide, ör. 92235.09c", en: "nuclide, e.g. 92235.09c" }
+          description:
+            tr: >-
+              Malzemenin içindeki nuclide ve cross section kütüphanesi. U-235.09c
+              gibi element adıyla da yazılabilir.
+            en: >-
+              A nuclide of the material and its cross section library. The element name
+              also works, e.g. U-235.09c.
+        - name: FRAC
+          brief: { tr: "o nuclide'dan ne kadar var. Artı atom oranı, eksi kütle oranı", en: "how much of the nuclide there is. Positive is an atomic fraction, negative a mass fraction" }
+          rules:
+            - tr: "Elindeki bilgiye göre seç: kimyasal formül varsa atom oranı (artı), ağırlıkça yüzde varsa kütle oranı (eksi)."
+              en: "Go by what you have: atomic fractions (positive) from a chemical formula, mass fractions (negative) from weight percents."
+            - tr: "Formül örneği, H2O: hidrojen 2, oksijen 1."
+              en: "From a formula, H2O: hydrogen 2, oxygen 1."
+          type: real
+          hint: { tr: "miktar: eksi = kütle kesri, artı = atom kesri", en: "amount: negative = mass fraction, positive = atomic fraction" }
+          means:
+            - { write: -0.04, text: { tr: "{} kütle payı", en: "{} by mass" } }
+            - { write: 0.04, text: { tr: "{} atom payı", en: "{} by atoms" } }
+          description:
+            tr: >-
+              O nuclide'dan ne kadar olduğu. Bir malzemede ya hepsi artı ya hepsi
+              eksi yazılır.
+            en: >-
+              How much of the nuclide there is. In one material the values are either
+              all positive or all negative.
+notes:
+  - tr: Oranların toplamı 1 olmak zorunda değil, Serpent kendisi oranlar.
+    en: The fractions do not have to add up to 1; Serpent normalizes them.

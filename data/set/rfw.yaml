@@ -1,0 +1,37 @@
+card: set rfw
+summary:
+  tr: "Burnup hesabında her adımın bileşimini restart dosyasına kaydeder; sonra set rfr ile okunur."
+  en: "Saves the compositions of every burnup step to a restart file, which set rfr reads later."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_rfw
+forms:
+  - syntax: 'set rfw OPT [FILE]'
+    example: |
+      set rfw OPT "FILE"   % OPT 1: bileşimleri FILE'a yazar
+    exampleEn: |
+      set rfw OPT "FILE"   % OPT 1: writes the compositions to FILE
+    params:
+      - name: OPT
+        type: enum
+        brief: { tr: "1 = yaz, 0 = yazma", en: "1 = write, 0 = do not write" }
+        hint: { tr: "1 = yaz, 0 = yazma", en: "1 = write, 0 = do not write" }
+        values:
+          - { value: 0, description: { tr: "Yazma (varsayılan).", en: "Do not write (default)." } }
+          - { value: 1, description: { tr: "Yaz.", en: "Write." } }
+          - { value: 2, since: "2.2", description: { tr: "Yalnız transport nuclide'larını yaz.", en: "Write only the transport nuclides." } }
+          - { value: "yes", description: { tr: "Yaz.", en: "Write." } }
+          - { value: "no", description: { tr: "Yazma.", en: "Do not write." } }
+        description:
+          tr: Yazma açık ya da kapalı.
+          en: Whether writing is on or off.
+      - name: FILE
+        type: path
+        brief: { tr: "dosya adı, tırnak içinde; yazılmazsa [input].wrk", en: "file name, in quotes; [input].wrk if left out" }
+        required: false
+        description:
+          tr: Restart dosyasının adı, tırnak içinde. Yazılmazsa [input].wrk.
+          en: "Name of the restart file, in quotes. [input].wrk if left out."
+notes:
+  - tr: Varsayılan kapalıdır; set rfr kullanacaksan burnup hesabında açık olmalı.
+    en: "Off by default; it must be on in the burnup calculation if you are going to use set rfr."
+
+

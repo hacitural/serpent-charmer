@@ -1,0 +1,123 @@
+card: dep
+summary:
+  tr: "Burnup hesabını açar ve adımlarını verir: yakıt hangi burnup ya da günlerde durup yeniden hesaplanacak."
+  en: "Turns on the burnup calculation and gives its steps: the burnups or days at which the fuel is calculated again."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#dep_.28depletion_history.29
+forms:
+  - syntax: "dep pro REP STYPE STEP1 STEP2 ..."
+    example: |
+      dep pro REP STYPE STEP1 STEP2 ...   % adımlarda REP reprocessing'i uygulanır
+    exampleEn: |
+      dep pro REP STYPE STEP1 STEP2 ...   % reprocessing REP is applied in the steps
+    summary:
+      tr: Adımlar sırasında reprocessing (malzeme ekleme, çıkarma) uygulamak için.
+      en: To apply reprocessing (adding or removing material) during the steps.
+    match:
+      - index: 0
+        values: [pro]
+    params:
+      - name: pro
+        type: keyword
+        values:
+          - value: pro
+            description:
+              tr: Reprocessor kullan.
+              en: Use a reprocessor.
+        description:
+          tr: Arkasından reprocessor'ın adı gelir.
+          en: The name of the reprocessor follows.
+      - name: REP
+        type: ref
+        refers: [rep]
+        brief: { tr: "rep card'ındaki reprocessor'ın adı", en: "name of the reprocessor in the rep card" }
+        hint: { tr: "rep card'ının adı", en: "name of the rep card" }
+        description:
+          tr: rep card'ı ile tanımlanan reprocessor'ın adı.
+          en: Name of the reprocessor defined with the rep card.
+      - &stype
+        name: STYPE
+        type: enum
+        brief: { tr: "adım tipi: butot (toplam burnup), daystep (gün aralığı), decstep (soğuma)...", en: "step type: butot (total burnup), daystep (interval in days), decstep (cooling)..." }
+        hint: { tr: "adım tipi, ör. butot, bustep, daystep, decstep", en: "step type, e.g. butot, bustep, daystep, decstep" }
+        values:
+          - value: bustep
+            description: { tr: "Burnup adımı, her değer bir aralık (MWd/kgHM).", en: "Burnup steps, each value is an interval (MWd/kgHM)." }
+          - value: butot
+            description: { tr: "Burnup adımı, değerler baştan beri toplam (MWd/kgHM).", en: "Burnup steps, values are totals from the start (MWd/kgHM)." }
+          - value: daystep
+            description: { tr: "Zaman adımı, her değer bir aralık (gün).", en: "Time steps, each value is an interval (days)." }
+          - value: daytot
+            description: { tr: "Zaman adımı, değerler baştan beri toplam (gün).", en: "Time steps, values are totals from the start (days)." }
+          - value: decstep
+            description: { tr: "Yalnız bozunma, her değer bir aralık (gün). Transport koşulmaz.", en: "Decay only, each value is an interval (days). No transport is run." }
+          - value: dectot
+            description: { tr: "Yalnız bozunma, değerler toplam (gün). Transport koşulmaz.", en: "Decay only, values are totals (days). No transport is run." }
+          - value: actstep
+            description: { tr: "Aktivasyon, her değer bir aralık (gün). Transport bir kez koşulur.", en: "Activation, each value is an interval (days). Transport is run once." }
+          - value: acttot
+            description: { tr: "Aktivasyon, değerler toplam (gün). Transport bir kez koşulur.", en: "Activation, values are totals (days). Transport is run once." }
+        description:
+          tr: Adım tipi. "step" ile bitenler aralık, "tot" ile bitenler baştan beri toplam değer ister.
+          en: "Step type. Those ending in \"step\" take intervals, those ending in \"tot\" take totals from the start."
+    repeat: &steps
+      min: 1
+      params:
+        - name: STEP
+          brief: { tr: "adımlar; bu* için MWd/kgHM, diğerleri gün", en: "steps; MWd/kgHM for bu*, days for the others" }
+          rules:
+            - tr: "Burnup = güç yoğunluğu × süre."
+              en: Burnup = power density × time.
+            - tr: "İlk adımlar küçük tutulur (ör. 0.1, 0.5), çünkü xenon başta hızlı birikir."
+              en: "Keep the first steps small (e.g. 0.1, 0.5), because xenon builds up quickly at the start."
+          type: real
+          hint: { tr: "adımlar: bu* için MWd/kgHM, diğerleri gün", en: "steps: MWd/kgHM for bu*, days for the others" }
+          description:
+            tr: Adım değeri. Birimi adım tipine bağlı; "tot" tiplerinde artarak gider.
+            en: "Step value. Its unit depends on the step type; \"tot\" types must increase."
+  - syntax: "dep bra BRANCH"
+    example: |
+      dep bra BRANCH
+    summary:
+      tr: Branch hesabını (ör. sıcaklık, bor değişimi) burnup adımlarına bağlar.
+      en: Ties a branch calculation (e.g. a temperature or boron change) to the burnup steps.
+    match:
+      - index: 0
+        values: [bra]
+    params:
+      - name: bra
+        type: keyword
+        values:
+          - value: bra
+            description:
+              tr: Branch kullan.
+              en: Use a branch.
+        description:
+          tr: Arkasından branch'in adı gelir.
+          en: The name of the branch follows.
+      - name: BRANCH
+        type: ref
+        refers: [branch]
+        brief: { tr: "branch card'ındaki adın kendisi", en: "the name given in the branch card" }
+        wiki: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#branch_.28branch_definition.29
+        hint: { tr: "branch adı", en: "branch name" }
+        description:
+          tr: "Koşulacak branch'in adı; branch card'ında tanımladığın adın aynısı."
+          en: "Name of the branch to run, exactly as in its branch card."
+  - syntax: "dep STYPE STEP1 STEP2 ..."
+    example: |
+      dep STYPE STEP1 STEP2 ...   % STYPE: butot, bustep, daytot, daystep ...
+    summary:
+      tr: Sıradan burnup hesabı. Adımlar burnup ya da gün olarak, aralık ya da toplam verilir.
+      en: "An ordinary burnup calculation. Steps are given in burnup or days, as intervals or totals."
+    params:
+      - *stype
+    repeat: *steps
+notes:
+  - tr: Yakılacak malzemelerde burn 1 olmalı; hacimleri mat vol, set mvol ya da set mcvol ile verilir.
+    en: "Materials to burn need burn 1; their volumes come from mat vol, set mvol or set mcvol."
+  - tr: Birden çok dep card'ı art arda çalışır (ör. yakma, sonra decstep ile soğuma).
+    en: "Several dep cards run one after another (e.g. burn, then cool down with decstep)."
+  - tr: Burnup hesabında güç set power ya da set powdens ile verilir.
+    en: In a burnup calculation the power is given with set power or set powdens.
+
+

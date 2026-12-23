@@ -1,0 +1,69 @@
+card: pin
+summary:
+  tr: "İç içe silindirlerden bir universe kurar (yakıt çubuğu, control rod, guide tube...)."
+  en: "Builds a universe from nested cylinders (fuel rod, control rod, guide tube...)."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#pin_.28pin_geometry_definition.29
+forms:
+  - syntax: "pin UNI  MAT1 R1  MAT2 R2  ...  MATN"
+    example: |
+      pin UNI
+      MAT1  R1     % merkezden R1'e kadar
+      MAT2  R2     % R1 ile R2 arası
+      ...          % istediğin kadar bölge
+      MATN         % dışarısı, yarıçap yazılmaz
+    exampleEn: |
+      pin UNI
+      MAT1  R1     % from the centre to R1
+      MAT2  R2     % between R1 and R2
+      ...          % as many regions as you like
+      MATN         % outside, no radius
+    params:
+      - name: UNI
+        type: name
+        brief: { tr: "pin'e verdiğin ad; lat ve fill bu adla çağırır", en: "your name for the pin; lat and fill refer to it" }
+        hint: { tr: "pin adı (universe)", en: "pin name (universe)" }
+        defines: uni
+        description:
+          tr: Pin bir universe'tür; bu onun adı. lat içinde ya da cell fill'de bu adla çağrılır.
+          en: A pin is a universe; this is its name. lat or cell fill refers to it.
+    repeat:
+      params:
+        - name: MAT
+          brief: { tr: "bu halkanın malzemesi; boşsa void", en: "material of this ring; void if empty" }
+          type: ref
+          hint: { tr: "bölgenin malzemesi", en: "material of the region" }
+          refers: [mat]
+          description:
+            tr: >-
+              Halkadaki malzeme. void yazılırsa boştur; malzeme yerine "fill UNI"
+              yazılırsa halka başka bir universe ile doldurulur.
+            en: >-
+              Material of the ring. With void it is empty; with "fill UNI" in place of a
+              material, another universe fills the ring.
+        - name: R
+          brief: { tr: "bölgenin dış yarıçapı, cm", en: "outer radius of the region, cm" }
+          rules:
+            - tr: "Merkezden uzaklık, yani çapın yarısı. Her bölge bir öncekinin bittiği yerden başlar."
+              en: "Distance from the centre, i.e. half the diameter. Each region starts where the previous one ends."
+          type: real
+          hint: { tr: "dış yarıçap, cm", en: "outer radius, cm" }
+          unit: cm
+          description:
+            tr: Bölgenin dış yarıçapı. Yarıçaplar içten dışa artarak verilir.
+            en: Outer radius of the region. Radii increase from the inside out.
+      last:
+        - name: MATN
+          brief: { tr: "en dıştaki malzeme (genelde su); yarıçap yazılmaz", en: "the outermost material (usually water); no radius is written" }
+          type: ref
+          hint: { tr: "en dış malzeme, yarıçapı yok", en: "outermost material, no radius" }
+          refers: [mat]
+          description:
+            tr: En dış bölgenin malzemesi. Yarıçapı yoktur, sonsuza uzanır.
+            en: Material of the outermost region. It has no radius and extends to infinity.
+notes:
+  - tr: Silindirler z yönünde sonsuz, en dış bölge her yöne sonsuz. Pin'in nerede biteceğini onu yerleştiren lat ya da cell belirler.
+    en: >-
+      The cylinders are infinite in z and the outermost region is infinite in every
+      direction. Where the pin ends is set by the lat or cell that holds it.
+  - tr: Son malzemeden sonra yarıçap yazılmaz.
+    en: "No radius after the last material."

@@ -1,0 +1,99 @@
+card: set usym
+summary:
+  tr: "Universe simetrisi: bir dilimi (ör. çeyrek core) yazarsın, Serpent kalanını yansıtarak ya da döndürerek tamamlar."
+  en: "Universe symmetry: you write one slice (e.g. a quarter core) and Serpent completes the rest by reflecting or rotating it."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_usym
+forms:
+  - syntax: "set usym UNI AX BC X0 Y0 θ0 θw [OPT]"
+    example: |
+      set usym UNI AX BC X0 Y0 θ0 θw   % AX 3: z ekseni; θw 90: dörtte bir
+    exampleEn: |
+      set usym UNI AX BC X0 Y0 θ0 θw   % AX 3: z axis; θw 90: a quarter
+    params:
+      - name: UNI
+        type: ref
+        brief: { tr: "simetrinin uygulanacağı universe", en: "universe the symmetry applies to" }
+        refers: [uni]
+        description:
+          tr: Simetrinin uygulandığı universe. Kök universe (0) de olabilir.
+          en: The universe the symmetry applies to. It can be the root universe (0).
+      - name: AX
+        type: enum
+        brief: { tr: "simetri ekseni; radyal simetri için 3 (z)", en: "symmetry axis; 3 (z) for radial symmetry" }
+        values:
+          - {value: 1, description: {tr: x ekseni., en: "x axis."}}
+          - {value: 2, description: {tr: y ekseni., en: "y axis."}}
+          - {value: 3, description: {tr: z ekseni., en: "z axis."}}
+          - {value: x, description: {tr: 1 ile aynı., en: "Same as 1."}}
+          - {value: y, description: {tr: 2 ile aynı., en: "Same as 2."}}
+          - {value: z, description: {tr: 3 ile aynı., en: "Same as 3."}}
+        description:
+          tr: Dilimin etrafında döndüğü eksen. Core'da radyal dilim için z (3).
+          en: The axis the slice turns around. z (3) for a radial slice of a core.
+      - name: BC
+        type: enum
+        brief: { tr: "dilim kenarı: 2 = yansıtır (reflective), 3 = döndürür (periodic)", en: "edge of the slice: 2 = reflects (reflective), 3 = rotates (periodic)" }
+        wiki: https://serpent.vtt.fi/mediawiki/index.php/Universe_symmetries
+        values:
+          - {value: 2, description: {tr: Reflective., en: "Reflective."}}
+          - {value: 3, description: {tr: Periodic., en: "Periodic."}}
+          - {value: reflective, description: {tr: 2 ile aynı., en: "Same as 2."}}
+          - {value: periodic, description: {tr: 3 ile aynı., en: "Same as 3."}}
+        description:
+          tr: Dilimin kenarında ne olur. Reflective ayna gibi yansıtır; periodic, bir kenardan çıkanı öbür kenardan sokar (dönel simetri).
+          en: >-
+            What happens at the edge of the slice. Reflective works like a mirror;
+            periodic brings a particle that leaves through one edge in through the other
+            (rotational symmetry).
+      - name: X0
+        type: real
+        brief: { tr: "simetri merkezinin x'i, cm", en: "x of the symmetry centre, cm" }
+        unit: cm
+        description:
+          tr: Simetri merkezinin x koordinatı.
+          en: x coordinate of the symmetry centre.
+      - name: Y0
+        type: real
+        brief: { tr: "simetri merkezinin y'si, cm", en: "y of the symmetry centre, cm" }
+        unit: cm
+        description:
+          tr: Simetri merkezinin y koordinatı.
+          en: "y coordinate of the symmetry centre."
+      - name: θ0
+        type: real
+        brief: { tr: "dilimin başladığı açı, derece", en: "angle where the slice starts, degrees" }
+        unit: derece
+        description:
+          tr: Dilimin başladığı açı. Dilimi döndürmek (ör. 45° eğik yarım) için değiştirilir.
+          en: The angle where the slice starts. Change it to rotate the slice (e.g. a half tilted by 45°).
+      - name: θw
+        type: real
+        brief: { tr: "dilimin genişliği, derece: çeyrek için 90, altıda bir için 60", en: "width of the slice, degrees: 90 for a quarter, 60 for a sixth" }
+        unit: derece
+        description:
+          tr: Dilimin açısal genişliği. Kare core'da çeyrek için 90, altıgen core'da altıda bir için 60.
+          en: "Angular width of the slice. 90 for a quarter of a square core, 60 for a sixth of a hexagonal core."
+      - name: OPT
+        type: enum
+        brief: { tr: "nasıl uygulanır", en: "how it is applied" }
+        required: false
+        default: 0
+        values:
+          - {value: 0, description: {tr: Koordinat dönüşümü (varsayılan)., en: "Coordinate transformation (default)."}}
+          - {value: 1, description: {tr: Gerçek yansıma ve öteleme., en: "Real reflection and translation."}}
+        description:
+          tr: >-
+            Varsayılan (0) koordinat dönüşümüdür; parçacığın kendisine dokunulmaz.
+            1 yazılırsa parçacık gerçekten yansıtılır ve taşınır.
+          en: >-
+            The default (0) is a coordinate transformation; the particle itself is not
+            touched. With 1 the particle is really reflected and moved.
+notes:
+  - tr: Serpent'in kendi hesapladığı hacimler yalnız yazılan dilime ait olur; doğru hacmi set mvol ile elle ver.
+    en: Volumes that Serpent calculates itself are only those of the slice you wrote; give the right volume by hand with set mvol.
+
+  - tr: Dilimin dışında kalan lattice konumlarına yakıt pin'i koyma; boşuna bellek harcar.
+    en: Do not put fuel pins in lattice positions outside the slice; they only waste memory.
+  - tr: Burnup'ta yanan bölge sayısını da azaltır.
+    en: In burnup it also reduces the number of burned zones.
+

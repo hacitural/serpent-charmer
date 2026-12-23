@@ -1,0 +1,37 @@
+% Test input written for serpent-lsp (not a real model)
+/* block
+   comment */
+set title "pin cell test"
+set acelib "/data/endfb7/sss_endfb7u.xsdata"
+set pop 10000 100 20
+set bc 2
+set nosuch 1
+
+mat fuel -10.4 tmp 900 rgb 255 0 0
+  92235.09c 0.03
+  92238.09c 0.97
+   8016.09c 2.0
+mat water -0.74 moder lwtr 1001
+  1001.06c 2  8016.06c 1
+therm lwtr lwj3.11t
+
+surf s1 cyl 0.0 0.0 0.41
+surf s2 sqc 0.0 0.0 0.63
+surf s3 badtype 1 2
+
+pin p1
+fuel 0.41
+water
+
+cell c1 0 fill 10 -s2
+cell c2 0 outside s2
+cell c3 10 water -s1 : (s2 #c1)
+
+lat 20 1 0.0 0.0 2 2 1.26
+p1 p1
+p1 p1
+
+ene egrid 4 wms69
+det flux dr -6 void de egrid dx -1 1 4 dt -4 dv 1.0
+trans S s1 1.0 0.0 0.0
+plot 3 500 500

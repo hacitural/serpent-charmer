@@ -1,0 +1,402 @@
+card: lat
+summary:
+  tr: "Universe'leri düzenli bir ızgaraya dizer: kare, altıgen, dairesel ya da üst üste katmanlar. Assembly ve core bununla kurulur."
+  en: "Arranges universes in a regular grid: square, hexagonal, circular or stacked layers. Assemblies and cores are built with it."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#lat_.28regular_lattice_definition.29
+forms:
+  - syntax: "lat UNI TYPE X0 Y0 NX NY PITCH  UNI1 UNI2 ..."
+    example: |
+      lat UNI TYPE X0 Y0 NX NY PITCH   % TYPE 1: kare
+      UNI1 UNI2 ...                     % her satırda NX universe; ilk satır en alt sıra
+      UNI1 UNI2 ...
+      ...                               % toplam NY satır
+    exampleEn: |
+      lat UNI TYPE X0 Y0 NX NY PITCH   % TYPE 1: square
+      UNI1 UNI2 ...                     % NX universes per line; the first line is the bottom row
+      UNI1 UNI2 ...
+      ...                               % NY lines in total
+    summary:
+      tr: Sonlu 2D ızgara (kare ya da altıgen), z yönünde sonsuz. Pin'lerden assembly, assembly'lerden core kurmak için.
+      en: "Finite 2D grid (square or hexagonal), infinite in z. For building an assembly from pins and a core from assemblies."
+    match:
+      - index: 1
+        values: [1, 2, 3, 14]
+    params:
+      - &uni
+        name: UNI
+        type: name
+        brief: { tr: "lattice'e verdiğin ad; fill ile bu adla yerleştirilir", en: "your name for the lattice; fill places it by this name" }
+        hint: { tr: "lattice adı (universe)", en: "lattice name (universe)" }
+        defines: uni
+        description:
+          tr: Lattice bir universe'tür; bu onun adı. Bir cell'e fill ile yerleştirilir.
+          en: A lattice is a universe; this is its name. It is placed in a cell with fill.
+      - name: TYPE
+        type: enum
+        brief: { tr: "ızgara şekli: 1 = kare, 2 = hex X-type, 3 = hex Y-type", en: "grid shape: 1 = square, 2 = X-type hex, 3 = Y-type hex" }
+        hint: { tr: "tip: 1 = kare, 2 = hex X-type, 3 = hex Y-type", en: "type: 1 = square, 2 = X-type hex, 3 = Y-type hex" }
+        values:
+          - value: 1
+            description:
+              tr: Kare ızgara.
+              en: Square grid.
+          - value: 2
+            description:
+              tr: Altıgen ızgara, X-type.
+              en: "Hexagonal grid, X-type."
+          - value: 3
+            description:
+              tr: Altıgen ızgara, Y-type.
+              en: "Hexagonal grid, Y-type."
+          - value: 14
+            since: "2.2"
+            description:
+              tr: Üçgen ızgara, X-type.
+              en: "Triangular grid, X-type."
+        description:
+          tr: Izgaranın şekli. X-type ile Y-type'ta eksenlerin yönü farklı; geometry plot ile kontrol et.
+          en: Shape of the grid. The axes of X-type and Y-type point in different directions; check with a geometry plot.
+      - &x0
+        name: X0
+        type: real
+        brief: { tr: "ızgara merkezinin x'i, cm", en: "x of the grid centre, cm" }
+        hint: { tr: "merkez x, cm", en: "centre x, cm" }
+        unit: cm
+        description:
+          tr: Izgara merkezinin x koordinatı. Genelde 0.
+          en: x coordinate of the grid centre. Usually 0.
+      - &y0
+        name: Y0
+        type: real
+        brief: { tr: "ızgara merkezinin y'si, cm", en: "y of the grid centre, cm" }
+        hint: { tr: "merkez y, cm", en: "centre y, cm" }
+        unit: cm
+        description:
+          tr: Izgara merkezinin y koordinatı. Genelde 0.
+          en: "y coordinate of the grid centre. Usually 0."
+      - name: NX
+        type: int
+        brief: { tr: "bir satırdaki eleman sayısı (x yönü)", en: "number of elements in a row (x direction)" }
+        hint: { tr: "x yönünde eleman sayısı", en: "number of elements in x" }
+        description:
+          tr: "Bir satırdaki eleman sayısı (x yönü)."
+          en: Number of elements in a row (x direction).
+      - name: NY
+        type: int
+        brief: { tr: "satır sayısı (y yönü)", en: "number of rows (y direction)" }
+        hint: { tr: "y yönünde eleman sayısı", en: "number of elements in y" }
+        description:
+          tr: y yönündeki eleman sayısı.
+          en: Number of elements in y.
+      - name: PITCH
+        brief: { tr: "iki elemanın merkezleri arası, cm", en: "distance between the centres of two elements, cm" }
+        rules:
+          - tr: "Yan yana iki elemanın merkezleri arasındaki uzaklık."
+            en: Centre-to-centre distance of two neighbouring elements.
+          - tr: "Elemanı saran kare ya da altıgen surface'in d'si bunun yarısıdır."
+            en: The d of the square or hexagonal surface around an element is half of this.
+        type: real
+        hint: { tr: "pitch, cm", en: "pitch, cm" }
+        unit: cm
+        description:
+          tr: Eleman aralığı (pitch).
+          en: Distance between elements (pitch).
+    repeat:
+      count: "NX*NY"
+      params:
+        - name: UNIn
+          brief: { tr: "her konuma gelen universe; ilk satır en alttaki sıradır", en: "the universe at each position; the first row is the bottom one" }
+          rules:
+            - tr: "Toplam NX × NY ad yazılır."
+              en: NX × NY names in total.
+            - tr: "Altıgen ızgarada boş kalan köşelere de bir universe (ör. yalnız su) yazılır."
+              en: In a hexagonal grid the empty corners need a universe too (e.g. only water).
+          type: ref
+          hint: { tr: "universe adı, en alt satırdan başlayarak", en: "universe name, starting from the bottom row" }
+          refers: [uni]
+          description:
+            tr: >-
+              Konumu dolduran universe. İlk satır en alttaki sıradır (en küçük
+              y), her satır soldan sağa yazılır. Satır sonları yalnız okumayı
+              kolaylaştırır.
+            en: >-
+              The universe that fills the position. The first row is the bottom one
+              (smallest y), each row goes from left to right. Line breaks only make it
+              easier to read.
+  - syntax: "lat UNI TYPE X0 Y0 PITCH UNI1"
+    example: |
+      lat UNI TYPE X0 Y0 PITCH UNI1   % UNI1 her yöne PITCH arayla sonsuz tekrar eder
+    exampleEn: |
+      lat UNI TYPE X0 Y0 PITCH UNI1   % UNI1 repeats without end, PITCH apart
+    summary:
+      tr: Sonsuz 2D ızgara; her konumda aynı universe. Sonsuz lattice hesabı için.
+      en: Infinite 2D grid with the same universe at every position. For infinite lattice calculations.
+    match:
+      - index: 1
+        values: [6, 7, 8]
+    params:
+      - *uni
+      - name: TYPE
+        type: enum
+        brief: { tr: "ızgara şekli: 6 = kare, 7 = hex Y-type, 8 = hex X-type", en: "grid shape: 6 = square, 7 = Y-type hex, 8 = X-type hex" }
+        hint: { tr: "tip: 6 = kare, 7 = hex Y-type, 8 = hex X-type", en: "type: 6 = square, 7 = Y-type hex, 8 = X-type hex" }
+        values:
+          - value: 6
+            description:
+              tr: Sonsuz kare ızgara.
+              en: Infinite square grid.
+          - value: 7
+            description:
+              tr: Sonsuz altıgen ızgara, Y-type.
+              en: "Infinite hexagonal grid, Y-type."
+          - value: 8
+            description:
+              tr: Sonsuz altıgen ızgara, X-type.
+              en: "Infinite hexagonal grid, X-type."
+        description:
+          tr: Izgaranın şekli. Dikkat, X/Y numaraları sonlu ızgaradakinin tersi.
+          en: Shape of the grid. Note that the X/Y numbers are the reverse of those of a finite grid.
+      - *x0
+      - *y0
+      - name: PITCH
+        brief: { tr: "iki elemanın merkezleri arası, cm", en: "distance between the centres of two elements, cm" }
+        rules:
+          - tr: "Yan yana iki elemanın merkezleri arasındaki uzaklık."
+            en: Centre-to-centre distance of two neighbouring elements.
+        type: real
+        hint: { tr: "pitch, cm", en: "pitch, cm" }
+        unit: cm
+        description:
+          tr: Eleman aralığı (pitch).
+          en: Distance between elements (pitch).
+      - name: UNI1
+        type: ref
+        brief: { tr: "her konuma gelen tek universe", en: "the single universe at every position" }
+        refers: [uni]
+        description:
+          tr: Bütün konumları dolduran universe.
+          en: The universe that fills all positions.
+  - syntax: "lat UNI 4 X0 Y0 NR  NS1 R1 θ1 UNI... NS2 R2 θ2 UNI... ..."
+    example: |
+      lat UNI 4 X0 Y0 NR      % NR halka
+      NS1 R1 θ1  UNI ...      % R1 yarıçapta NS1 universe, ilki θ1 açısında
+      NS2 R2 θ2  UNI ...
+      ...
+    exampleEn: |
+      lat UNI 4 X0 Y0 NR      % NR rings
+      NS1 R1 θ1  UNI ...      % NS1 universes at radius R1, the first at angle θ1
+      NS2 R2 θ2  UNI ...
+      ...
+    summary:
+      tr: Pin'leri halkalar halinde dizer. CANDU, AGR, RBMK demetleri ve TRIGA için.
+      en: "Arranges pins in rings. For CANDU, AGR and RBMK bundles and TRIGA."
+    match:
+      - index: 1
+        values: [4]
+    params:
+      - *uni
+      - name: TYPE
+        type: enum
+        brief: { tr: "4 = dairesel küme", en: "4 = circular cluster" }
+        values:
+          - value: 4
+            description:
+              tr: Dairesel küme (circular cluster).
+              en: Circular cluster.
+        description:
+          tr: Lattice tipi.
+          en: Lattice type.
+      - *x0
+      - *y0
+      - name: NR
+        type: int
+        brief: { tr: "halka sayısı (merkezdeki tek pin de bir halka)", en: "number of rings (a single pin at the centre counts as one)" }
+        description:
+          tr: "Halka sayısı. Merkezdeki tek pin de bir halka sayılır."
+          en: Number of rings. A single pin at the centre also counts as a ring.
+    repeat:
+      params:
+        - name: RING
+          type: string
+          brief: { tr: "her halka: NS R θ, sonra NS tane universe", en: "each ring: NS R θ, then NS universes" }
+          hint: { tr: "her halka için: NS R θ ve NS adet universe", en: "for each ring: NS R θ and NS universes" }
+          description:
+            tr: |-
+              Bir halka. NR halkanın her biri için sırayla yazılır:
+
+              - `NS`: halkadaki eleman sayısı
+              - `R`: eleman merkezlerinin oturduğu yarıçap, cm
+              - `θ`: halkanın dönme açısı, derece
+              - ardından NS tane universe adı
+            en: |-
+              One ring. Written in turn for each of the NR rings:
+
+              - `NS`: number of elements in the ring
+              - `R`: radius on which the element centres lie, cm
+              - `θ`: rotation angle of the ring, degrees
+              - then NS universe names
+  - syntax: "lat UNI 9 X0 Y0 NL  Z1 UNI1  Z2 UNI2 ..."
+    example: |
+      lat UNI 9 X0 Y0 NL   % NL katman
+      Z1  UNI1             % Z1'den Z2'ye kadar UNI1
+      Z2  UNI2             % Z2'den yukarısı UNI2
+    exampleEn: |
+      lat UNI 9 X0 Y0 NL   % NL layers
+      Z1  UNI1             % UNI1 from Z1 to Z2
+      Z2  UNI2             % UNI2 above Z2
+    summary:
+      tr: Universe'leri z yönünde üst üste koyar. Eksenel bölgeler (alt plenum, yakıt, üst plenum) için.
+      en: "Stacks universes on top of each other in z. For axial regions (lower plenum, fuel, upper plenum)."
+    match:
+      - index: 1
+        values: [9]
+    params:
+      - *uni
+      - name: TYPE
+        type: enum
+        brief: { tr: "9 = dikey yığın", en: "9 = vertical stack" }
+        values:
+          - value: 9
+            description:
+              tr: Dikey yığın (vertical stack).
+              en: Vertical stack.
+        description:
+          tr: Lattice tipi.
+          en: Lattice type.
+      - *x0
+      - *y0
+      - name: NL
+        type: int
+        brief: { tr: "katman sayısı", en: "number of layers" }
+        description:
+          tr: Eksenel katman sayısı.
+          en: Number of axial layers.
+    repeat:
+      count: "NL"
+      params:
+        - name: Z
+          type: real
+          brief: { tr: "katmanın alt sınırı, cm; aşağıdan yukarı artarak", en: "lower boundary of the layer, cm; increasing from bottom to top" }
+          unit: cm
+          description:
+            tr: >-
+              Katmanın alt sınırı. Artan sırada yazılır. En alttakinin altı
+              tanımsızdır, en üstteki yukarı doğru sonsuza gider.
+            en: >-
+              Lower boundary of the layer, in increasing order. Below the lowest one is
+              undefined; the top layer continues upwards to infinity.
+          rules:
+            - tr: "Modelin dışı tanımsız kalmasın: en alt Z, modeli kapatan alt surface'ten aşağıda olmalı."
+              en: "Leave nothing undefined inside the model: the lowest Z must be below the bottom surface that closes the model."
+        - name: UNI
+          type: ref
+          brief: { tr: "o katmanı dolduran universe", en: "the universe that fills the layer" }
+          refers: [uni]
+          description:
+            tr: Katmanı dolduran universe.
+            en: The universe that fills the layer.
+  - syntax: "lat UNI 11 X0 Y0 Z0 NX NY NZ PITCHX PITCHY PITCHZ  UNI1 UNI2 ..."
+    example: |
+      lat UNI 11 X0 Y0 Z0 NX NY NZ PITCHX PITCHY PITCHZ   % NX×NY×NZ kutu
+      UNI1 UNI2 ...                                       % toplam NX×NY×NZ universe
+    exampleEn: |
+      lat UNI 11 X0 Y0 Z0 NX NY NZ PITCHX PITCHY PITCHZ   % NX×NY×NZ boxes
+      UNI1 UNI2 ...                                       % NX×NY×NZ universes in total
+    summary:
+      tr: 3D ızgara (kutu ya da altıgen prizma elemanlar).
+      en: "3D grid (boxes or hexagonal prisms)."
+    match:
+      - index: 1
+        values: [11, 12, 13]
+    params:
+      - *uni
+      - name: TYPE
+        type: enum
+        brief: { tr: "11 = kutu, 12 = hex prizma X-type, 13 = hex prizma Y-type", en: "11 = box, 12 = X-type hex prism, 13 = Y-type hex prism" }
+        hint: { tr: "tip: 11 = cuboid, 12 = hex prizma X-type, 13 = hex prizma Y-type", en: "type: 11 = cuboid, 12 = X-type hex prism, 13 = Y-type hex prism" }
+        values:
+          - value: 11
+            description:
+              tr: Kutu (cuboid) elemanlar.
+              en: Box (cuboid) elements.
+          - value: 12
+            description:
+              tr: Altıgen prizma, X-type.
+              en: "Hexagonal prism, X-type."
+          - value: 13
+            description:
+              tr: Altıgen prizma, Y-type.
+              en: "Hexagonal prism, Y-type."
+        description:
+          tr: Elemanların şekli.
+          en: Shape of the elements.
+      - *x0
+      - *y0
+      - name: Z0
+        type: real
+        brief: { tr: "ızgara merkezinin z'si, cm", en: "z of the grid centre, cm" }
+        hint: { tr: "merkez z, cm", en: "centre z, cm" }
+        unit: cm
+        description:
+          tr: Izgara merkezinin z koordinatı.
+          en: z coordinate of the grid centre.
+      - name: NX
+        type: int
+        brief: { tr: "x yönünde eleman sayısı", en: "number of elements in x" }
+        description:
+          tr: x yönündeki eleman sayısı.
+          en: Number of elements in x.
+      - name: NY
+        type: int
+        brief: { tr: "y yönünde eleman sayısı", en: "number of elements in y" }
+        description:
+          tr: y yönündeki eleman sayısı.
+          en: Number of elements in y.
+      - name: NZ
+        type: int
+        brief: { tr: "z yönünde eleman sayısı", en: "number of elements in z" }
+        description:
+          tr: z yönündeki eleman sayısı.
+          en: Number of elements in z.
+      - name: PITCHX
+        type: real
+        brief: { tr: "x yönünde pitch, cm", en: "pitch in x, cm" }
+        unit: cm
+        description:
+          tr: x yönündeki eleman aralığı.
+          en: Distance between elements in x.
+      - name: PITCHY
+        type: real
+        brief: { tr: "y yönünde pitch, cm", en: "pitch in y, cm" }
+        unit: cm
+        description:
+          tr: y yönündeki eleman aralığı. Altıgen prizmada PITCHX ile aynı olmalı.
+          en: Distance between elements in y. In a hexagonal prism it must equal PITCHX.
+      - name: PITCHZ
+        type: real
+        brief: { tr: "z yönünde pitch (eleman yüksekliği), cm", en: "pitch in z (element height), cm" }
+        unit: cm
+        description:
+          tr: "z yönündeki eleman aralığı, yani bir elemanın yüksekliği."
+          en: "Distance between elements in z, i.e. the height of one element."
+    repeat:
+      count: "NX*NY*NZ"
+      params:
+        - name: UNIn
+          brief: { tr: "her konuma gelen universe", en: "the universe at each position" }
+          rules:
+            - tr: "Toplam NX × NY × NZ ad yazılır."
+              en: NX × NY × NZ names in total.
+          type: ref
+          hint: { tr: "universe adı", en: "universe name" }
+          refers: [uni]
+          description:
+            tr: Konumu dolduran universe.
+            en: The universe that fills the position.
+notes:
+  - tr: "Dosyadaki ilk satır modelin en alt sırasıdır: yazdığın harita plot'ta y yönünde ters görünür."
+    en: "The first line in the file is the bottom row of the model: the map you write looks upside down in y compared with the plot."
+  - tr: Universe sayısı ızgaradaki konum sayısını tutmalı.
+    en: The number of universes must match the number of grid positions.
+  - tr: Altıgen ızgaralarda eksen yönlerini geometry plot ile kontrol et.
+    en: "In hexagonal grids, check the directions of the axes with a geometry plot."

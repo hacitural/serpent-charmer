@@ -1,0 +1,33 @@
+card: set mcvol
+summary:
+  tr: "Hesaptan önce geometriye rastgele noktalar atıp malzeme hacimlerini bulur. Elle hesaplaması zor geometriler için."
+  en: Finds material volumes before the calculation by throwing random points into the geometry. For geometries that are hard to work out by hand.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_mcvol
+forms:
+  - syntax: 'set mcvol NP [DENS]'
+    example: |
+      set mcvol NP   % NP noktayla hacimleri hesaplar
+    exampleEn: |
+      set mcvol NP   % calculates the volumes with NP points
+    params:
+      - name: NP
+        rules:
+          - tr: "Çok nokta daha doğru hacim, ama daha uzun süre demek."
+            en: "More points give a more accurate volume, but take longer."
+        type: int
+        brief: { tr: "atılacak nokta sayısı, ör. 10000000", en: "number of points, e.g. 10000000" }
+        hint: { tr: "örneklenen nokta sayısı", en: "number of sampled points" }
+        description:
+          tr: Geometride örneklenen nokta sayısı. Çok nokta, küçük hacimlerde daha az hata demektir.
+          en: Number of points sampled in the geometry. More points mean a smaller error in small volumes.
+      - name: DENS
+        type: string
+        brief: { tr: "yoğunluk düzeltmesi", en: "density correction" }
+        required: false
+        description:
+          tr: Yoğunluğu verilen ve bulunan hacmin oranıyla düzeltir (1/yes, 0/no; yeni sürümlerde).
+          en: "Corrects the density by the ratio of the given and found volumes (1/yes, 0/no; in newer versions)."
+notes:
+  - tr: Elle verilen bütün hacimlerin (vol, set mvol) yerine bulunan hacimler geçer.
+    en: "The volumes found replace all volumes given by hand (vol, set mvol)."
+

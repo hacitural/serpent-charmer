@@ -1,0 +1,4 @@
+node_modules/
+out/
+editors/vscode/out/
+*.vsix

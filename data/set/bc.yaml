@@ -1,0 +1,79 @@
+card: set bc
+summary:
+  tr: "Modelin dış sınırına gelen nötrona ne olacağı: kaçar, yansır ya da karşıdan girer."
+  en: "What happens to a neutron at the outer boundary of the model: it escapes, is reflected, or enters from the opposite side."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_bc
+forms:
+  - syntax: "set bc MODE [ALB]"
+    example: |
+      set bc MODE   % 1 black, 2 reflective, 3 periodic
+    summary:
+      tr: Bütün yönlerde aynı sınır. Sonsuz lattice (pin-cell, assembly) için set bc 2.
+      en: "The same boundary in every direction. For an infinite lattice (pin-cell, assembly) set bc 2."
+    match:
+      - count: 1
+      - count: 2
+    params:
+      - &mode
+        name: MODE
+        type: enum
+        brief: { tr: "1 = vacuum (kaçar), 2 = reflective (yansır), 3 = periodic (karşıdan girer)", en: "1 = vacuum (escapes), 2 = reflective, 3 = periodic (enters from the opposite side)" }
+        hint: { tr: "sınır koşulu: 1 = vacuum, 2 = reflective, 3 = periodic", en: "boundary condition: 1 = vacuum, 2 = reflective, 3 = periodic" }
+        default: 1
+        values: &bcv
+          - value: 1
+            description:
+              tr: Vacuum (varsayılan). Çıkan parçacık kaybolur.
+              en: Vacuum (default). A particle that leaves is lost.
+          - value: 2
+            description:
+              tr: Reflective. Parçacık yansır.
+              en: Reflective. The particle is reflected.
+          - value: 3
+            description:
+              tr: Periodic. Parçacık karşı yüzden geri girer.
+              en: Periodic. The particle re-enters from the opposite face.
+          - value: black
+            description:
+              tr: 1 ile aynı (vacuum).
+              en: Same as 1 (vacuum).
+          - value: reflective
+            description:
+              tr: 2 ile aynı.
+              en: Same as 2.
+          - value: periodic
+            description:
+              tr: 3 ile aynı.
+              en: Same as 3.
+        description:
+          tr: Dış sınıra gelen nötrona ne olacağı, bütün yönlerde.
+          en: "What happens to a neutron at the outer boundary, in every direction."
+      - &alb
+        name: ALB
+        type: real
+        brief: { tr: "albedo", en: "albedo" }
+        required: false
+        description:
+          tr: Albedo. Reflective ya da periodic sınıra her çarpışta parçacığın ağırlığı bununla çarpılır; 1'den küçükse kısmi yansıma olur.
+          en: Albedo. The particle weight is multiplied by it at every hit on a reflective or periodic boundary; below 1 the reflection is partial.
+  - syntax: "set bc MODEX MODEY MODEZ [ALB]"
+    example: |
+      set bc MODEX MODEY MODEZ   % her yön için ayrı
+    exampleEn: |
+      set bc MODEX MODEY MODEZ   % each direction on its own
+    summary:
+      tr: Her yön için ayrı sınır. Radyal sonsuz, eksenel sonlu model için ör. 2 2 1.
+      en: "A separate boundary for each direction. For a model that is infinite radially and finite axially, e.g. 2 2 1."
+    params:
+      - {name: MODEX, type: enum, brief: {tr: "x yönündeki sınır: 1, 2 ya da 3", en: "boundary in x: 1, 2 or 3"}, hint: {tr: "x sınırı: 1 = vacuum, 2 = reflective, 3 = periodic", en: "x boundary: 1 = vacuum, 2 = reflective, 3 = periodic"}, values: *bcv, description: {tr: x yönündeki boundary tipi., en: "Boundary type in x."}}
+      - {name: MODEY, type: enum, brief: {tr: "y yönündeki sınır", en: "boundary in y"}, hint: {tr: "y sınırı: 1 = vacuum, 2 = reflective, 3 = periodic", en: "y boundary: 1 = vacuum, 2 = reflective, 3 = periodic"}, values: *bcv, description: {tr: y yönündeki boundary tipi., en: "Boundary type in y."}}
+      - {name: MODEZ, type: enum, brief: {tr: "z yönündeki sınır", en: "boundary in z"}, hint: {tr: "z sınırı: 1 = vacuum, 2 = reflective, 3 = periodic", en: "z boundary: 1 = vacuum, 2 = reflective, 3 = periodic"}, values: *bcv, description: {tr: z yönündeki boundary tipi., en: "Boundary type in z."}}
+      - *alb
+notes:
+  - tr: Varsayılan her yönde vacuum (1).
+    en: The default is vacuum (1) in every direction.
+  - tr: Sınır, outside cell'in ilk surface'ine uygulanır.
+    en: The boundary is applied to the first surface of the outside cell.
+  - tr: Reflective ve periodic yalnız düzenli prizma surface'lerle çalışır (sqc, hexxc, hexyc, rect, cube, cuboid).
+    en: "Reflective and periodic only work with regular prism surfaces (sqc, hexxc, hexyc, rect, cube, cuboid)."
+

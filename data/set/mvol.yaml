@@ -1,0 +1,49 @@
+card: set mvol
+summary:
+  tr: "Malzeme hacimlerini elle verir. Burnup ve hacme bölünen sonuçlar için doğru hacim gerekir."
+  en: Gives material volumes by hand. Burnup and results divided by volume need the right volume.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_mvol
+forms:
+  - syntax: "set mvol MAT1 ZONE1 VOL1  MAT2 ZONE2 VOL2 ..."
+    example: |
+      set mvol MAT1 ZONE1 VOL1  MAT2 ZONE2 VOL2 ...   % VOL cm³; div yoksa ZONE 0
+    exampleEn: |
+      set mvol MAT1 ZONE1 VOL1  MAT2 ZONE2 VOL2 ...   % VOL cm³; ZONE 0 without div
+    params: []
+    repeat:
+      min: 1
+      params:
+        - name: MAT
+          brief: { tr: "malzeme adı", en: "material name" }
+          type: ref
+          refers: [mat]
+          description:
+            tr: Hacmi verilen malzeme.
+            en: The material whose volume is given.
+        - name: ZONE
+          brief: { tr: "div bölge numarası; div yoksa 0", en: "div zone number; 0 without div" }
+          type: int
+          description:
+            tr: div card'ı ile oluşan bölge indeksi; div kullanılmıyorsa 0.
+            en: Index of the zone made by the div card; 0 if div is not used.
+        - name: VOL
+          brief: { tr: "hacim, cm³ (2D'de alan, cm²)", en: "volume, cm³ (area in 2D, cm²)" }
+          rules:
+            - tr: "Silindir için π × r² × yükseklik; kaç tane varsa onunla çarpılır."
+              en: "For a cylinder π × r² × height, times the number of them."
+            - tr: "2D modelde yükseklik yok, yalnız alan (cm²)."
+              en: "A 2D model has no height, only an area (cm²)."
+            - tr: "div ile bölündüyse tek bölgenin hacmi yazılır."
+              en: "If the material is divided with div, the volume of a single zone."
+          type: real
+          unit: "cm³ (3D) veya cm² (2D)"
+          wiki: https://serpent.vtt.fi/mediawiki/index.php/Defining_material_volumes
+          description:
+            tr: Bölgenin hacmi.
+            en: Volume of the zone.
+notes:
+  - tr: Monte Carlo hacim kontrolü (-checkvolumes) bu card'ı hazır olarak yazar.
+    en: The Monte Carlo volume check (-checkvolumes) writes this card for you.
+
+  - tr: Alternatif olarak mat card'ında vol kullanılabilir.
+    en: vol in the mat card can be used instead.

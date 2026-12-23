@@ -1,0 +1,1387 @@
+# Serpent surface types. Wording is our own; see source for the full page.
+source: https://serpent.vtt.fi/mediawiki/index.php/Surface_types
+notes:
+- tr: Tüm uzunluklar cm cinsindendir.
+  en: All lengths are in cm.
+- tr: sqc, hexxc, hexyc ve cross için son parametre olarak köşe yuvarlatma yarıçapı verilebilir.
+  en: "sqc, hexxc, hexyc and cross can take a corner rounding radius as the last parameter."
+- tr: '2.1.30 binary''sinde bulunmayan tipler since: 2.2 ile işaretlidir.'
+  en: "Types missing from the 2.1.30 binary are marked with since: 2.2."
+types:
+- type: px
+  example: "surf NAME px x0   % x = x0 düzlemi"
+  exampleEn: "surf NAME px x0   % plane x = x0"
+  group: Düzlemler
+  summary:
+    tr: x eksenine dik düzlem
+    en: Plane perpendicular to the x axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Düzlemin x konumu
+        en: x position of the plane
+- type: py
+  example: "surf NAME py y0   % y = y0 düzlemi"
+  exampleEn: "surf NAME py y0   % plane y = y0"
+  group: Düzlemler
+  summary:
+    tr: y eksenine dik düzlem
+    en: Plane perpendicular to the y axis
+  forms:
+  - params:
+    - name: y0
+      unit: cm
+      description:
+        tr: Düzlemin y konumu
+        en: "y position of the plane"
+- type: pz
+  example: "surf NAME pz z0   % z = z0 düzlemi"
+  exampleEn: "surf NAME pz z0   % plane z = z0"
+  group: Düzlemler
+  summary:
+    tr: z eksenine dik düzlem
+    en: Plane perpendicular to the z axis
+  forms:
+  - params:
+    - name: z0
+      unit: cm
+      description:
+        tr: Düzlemin z konumu
+        en: z position of the plane
+- type: plane
+  example: "surf NAME plane A B C D   % Ax + By + Cz = D düzlemi"
+  exampleEn: "surf NAME plane A B C D   % plane Ax + By + Cz = D"
+  group: Düzlemler
+  summary:
+    tr: 'Genel düzlem: 4 değerle Ax+By+Cz=D, 9 değerle üç noktadan'
+    en: "General plane: Ax+By+Cz=D with 4 values, through three points with 9 values"
+  forms:
+  - params:
+    - name: A
+      description:
+        tr: Ax + By + Cz = D denkleminin A katsayısı
+        en: Coefficient A of the equation Ax + By + Cz = D
+    - name: B
+      description:
+        tr: Ax + By + Cz = D denkleminin B katsayısı
+        en: Coefficient B of the equation Ax + By + Cz = D
+    - name: C
+      description:
+        tr: Ax + By + Cz = D denkleminin C katsayısı
+        en: Coefficient C of the equation Ax + By + Cz = D
+    - name: D
+      description:
+        tr: Ax + By + Cz = D denkleminin D katsayısı
+        en: Coefficient D of the equation Ax + By + Cz = D
+  - params:
+    - name: x1
+      unit: cm
+      description:
+        tr: 1. noktanın x koordinatı
+        en: x coordinate of the 1st point
+    - name: y1
+      unit: cm
+      description:
+        tr: 1. noktanın y koordinatı
+        en: "y coordinate of the 1st point"
+    - name: z1
+      unit: cm
+      description:
+        tr: 1. noktanın z koordinatı
+        en: z coordinate of the 1st point
+    - name: x2
+      unit: cm
+      description:
+        tr: 2. noktanın x koordinatı
+        en: x coordinate of the 2nd point
+    - name: y2
+      unit: cm
+      description:
+        tr: 2. noktanın y koordinatı
+        en: "y coordinate of the 2nd point"
+    - name: z2
+      unit: cm
+      description:
+        tr: 2. noktanın z koordinatı
+        en: z coordinate of the 2nd point
+    - name: x3
+      unit: cm
+      description:
+        tr: 3. noktanın x koordinatı
+        en: x coordinate of the 3rd point
+    - name: y3
+      unit: cm
+      description:
+        tr: 3. noktanın y koordinatı
+        en: "y coordinate of the 3rd point"
+    - name: z3
+      unit: cm
+      description:
+        tr: 3. noktanın z koordinatı
+        en: z coordinate of the 3rd point
+  note:
+    tr: Üç noktalı biçimde pozitif taraf noktaların sırasıyla belirlenir (sağ el kuralı).
+    en: In the three-point form the positive side follows from the order of the points (right-hand rule).
+- type: cylx
+  example: "surf NAME cylx y0 z0 r   % x eksenine paralel, merkezi (y0, z0), yarıçapı r"
+  exampleEn: "surf NAME cylx y0 z0 r   % parallel to the x axis, centre (y0, z0), radius r"
+  group: Silindirler
+  summary:
+    tr: x eksenine paralel silindir; 5 değerle x yönünde kesik
+    en: Cylinder parallel to the x axis; truncated in x with 5 values
+  forms:
+  - params:
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - &id001
+      name: r
+      unit: cm
+      description:
+        tr: Yarıçap
+        en: Radius
+  - params:
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - *id001
+    - name: x0
+      unit: cm
+      description:
+        tr: Alt x sınırı
+        en: Lower x limit
+    - name: x1
+      unit: cm
+      description:
+        tr: Üst x sınırı
+        en: Upper x limit
+- type: cyly
+  example: "surf NAME cyly x0 z0 r   % y eksenine paralel, merkezi (x0, z0), yarıçapı r"
+  exampleEn: "surf NAME cyly x0 z0 r   % parallel to the y axis, centre (x0, z0), radius r"
+  group: Silindirler
+  summary:
+    tr: y eksenine paralel silindir; 5 değerle y yönünde kesik
+    en: Cylinder parallel to the y axis; truncated in y with 5 values
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - *id001
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - *id001
+    - name: y0
+      unit: cm
+      description:
+        tr: Alt y sınırı
+        en: Lower y limit
+    - name: y1
+      unit: cm
+      description:
+        tr: Üst y sınırı
+        en: Upper y limit
+- type: cyl
+  example: "surf NAME cyl x0 y0 r   % merkezi (x0, y0), yarıçapı r"
+  exampleEn: "surf NAME cyl x0 y0 r   % centre (x0, y0), radius r"
+  aliases:
+  - cylz
+  group: Silindirler
+  summary:
+    tr: z eksenine paralel silindir; 5 değerle z yönünde kesik
+    en: Cylinder parallel to the z axis; truncated in z with 5 values
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - *id001
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - *id001
+    - name: z0
+      unit: cm
+      description:
+        tr: Alt z sınırı
+        en: Lower z limit
+    - name: z1
+      unit: cm
+      description:
+        tr: Üst z sınırı
+        en: Upper z limit
+- type: cylv
+  example: "surf NAME cylv x0 y0 z0 u0 v0 w0 r   % (x0, y0, z0)'dan geçer, (u0, v0, w0) yönünde"
+  exampleEn: "surf NAME cylv x0 y0 z0 u0 v0 w0 r   % through (x0, y0, z0), in direction (u0, v0, w0)"
+  group: Silindirler
+  summary:
+    tr: Herhangi bir yöne paralel sonsuz silindir
+    en: Infinite cylinder parallel to any direction
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - name: u0
+      description:
+        tr: Eksen yönünün x bileşeni
+        en: x component of the axis direction
+    - name: v0
+      description:
+        tr: Eksen yönünün y bileşeni
+        en: "y component of the axis direction"
+    - name: w0
+      description:
+        tr: Eksen yönünün z bileşeni
+        en: z component of the axis direction
+    - *id001
+- type: sph
+  example: "surf NAME sph x0 y0 z0 r   % merkezi (x0, y0, z0), yarıçapı r"
+  exampleEn: "surf NAME sph x0 y0 z0 r   % centre (x0, y0, z0), radius r"
+  group: İkinci derece
+  summary:
+    tr: Küre
+    en: Sphere
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - *id001
+- type: cone
+  example: "surf NAME cone x0 y0 z0 r h   % tabanda yarıçap r, tepesi h uzakta"
+  exampleEn: "surf NAME cone x0 y0 z0 r h   % radius r at the base, tip at distance h"
+  group: İkinci derece
+  summary:
+    tr: z eksenine paralel tek taraflı koni
+    en: One-sided cone parallel to the z axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Kesitin z konumu
+        en: z position of the base
+    - name: r
+      unit: cm
+      description:
+        tr: Kesitteki yarıçap
+        en: Radius at the base
+    - name: h
+      unit: cm
+      description:
+        tr: Kesitten tepe noktasına uzaklık
+        en: Distance from the base to the tip
+- type: quadratic
+  example: "surf NAME quadratic A B C D E F G H I J   % genel ikinci derece yüzey"
+  exampleEn: "surf NAME quadratic A B C D E F G H I J   % general quadratic surface"
+  group: İkinci derece
+  summary:
+    tr: Genel ikinci derece yüzey (Ax² + By² + Cz² + Dxy + Eyz + Fzx + Gx + Hy + Iz + J = 0)
+    en: General quadratic surface (Ax² + By² + Cz² + Dxy + Eyz + Fzx + Gx + Hy + Iz + J = 0)
+  forms:
+  - params:
+    - name: A
+      description:
+        tr: A katsayısı
+        en: Coefficient A
+    - name: B
+      description:
+        tr: B katsayısı
+        en: Coefficient B
+    - name: C
+      description:
+        tr: C katsayısı
+        en: Coefficient C
+    - name: D
+      description:
+        tr: D katsayısı
+        en: Coefficient D
+    - name: E
+      description:
+        tr: E katsayısı
+        en: Coefficient E
+    - name: F
+      description:
+        tr: F katsayısı
+        en: Coefficient F
+    - name: G
+      description:
+        tr: G katsayısı
+        en: Coefficient G
+    - name: H
+      description:
+        tr: H katsayısı
+        en: Coefficient H
+    - name: I
+      description:
+        tr: I katsayısı
+        en: Coefficient I
+    - name: J
+      description:
+        tr: J katsayısı
+        en: Coefficient J
+- type: torx
+  example: "surf NAME torx x0 y0 z0 R r1 r2   % R büyük yarıçap, r1 ve r2 küçük yarıçaplar"
+  exampleEn: "surf NAME torx x0 y0 z0 R r1 r2   % R major radius, r1 and r2 minor radii"
+  group: Torus
+  summary:
+    tr: x eksenine dik torus
+    en: Torus perpendicular to the x axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - name: R
+      unit: cm
+      description:
+        tr: Büyük yarıçap (dönme yarıçapı)
+        en: Major radius (radius of revolution)
+    - name: r1
+      unit: cm
+      description:
+        tr: x yönündeki küçük yarı eksen
+        en: Minor semi-axis in x
+    - name: r2
+      unit: cm
+      description:
+        tr: y/z yönündeki küçük yarı eksen
+        en: Minor semi-axis in y/z
+  note:
+    tr: r1 = r2 dairesel, farklı değerler eliptik torus verir.
+    en: "r1 = r2 gives a circular torus, different values an elliptical one."
+- type: tory
+  example: "surf NAME tory x0 y0 z0 R r1 r2   % R büyük yarıçap, r1 ve r2 küçük yarıçaplar"
+  exampleEn: "surf NAME tory x0 y0 z0 R r1 r2   % R major radius, r1 and r2 minor radii"
+  group: Torus
+  summary:
+    tr: y eksenine dik torus
+    en: Torus perpendicular to the y axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - name: R
+      unit: cm
+      description:
+        tr: Büyük yarıçap (dönme yarıçapı)
+        en: Major radius (radius of revolution)
+    - name: r1
+      unit: cm
+      description:
+        tr: y yönündeki küçük yarı eksen
+        en: Minor semi-axis in y
+    - name: r2
+      unit: cm
+      description:
+        tr: x/z yönündeki küçük yarı eksen
+        en: Minor semi-axis in x/z
+  note:
+    tr: r1 = r2 dairesel, farklı değerler eliptik torus verir.
+    en: "r1 = r2 gives a circular torus, different values an elliptical one."
+- type: torz
+  example: "surf NAME torz x0 y0 z0 R r1 r2   % R büyük yarıçap, r1 ve r2 küçük yarıçaplar"
+  exampleEn: "surf NAME torz x0 y0 z0 R r1 r2   % R major radius, r1 and r2 minor radii"
+  group: Torus
+  summary:
+    tr: z eksenine dik torus
+    en: Torus perpendicular to the z axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - name: R
+      unit: cm
+      description:
+        tr: Büyük yarıçap (dönme yarıçapı)
+        en: Major radius (radius of revolution)
+    - name: r1
+      unit: cm
+      description:
+        tr: z yönündeki küçük yarı eksen
+        en: Minor semi-axis in z
+    - name: r2
+      unit: cm
+      description:
+        tr: x/y yönündeki küçük yarı eksen
+        en: Minor semi-axis in x/y
+  note:
+    tr: r1 = r2 dairesel, farklı değerler eliptik torus verir.
+    en: "r1 = r2 gives a circular torus, different values an elliptical one."
+- type: sqc
+  example: "surf NAME sqc x0 y0 d   % kenarı 2d olan kare"
+  exampleEn: "surf NAME sqc x0 y0 d   % square with side 2d"
+  group: Prizmalar
+  summary:
+    tr: z eksenine paralel kare prizma
+    en: Square prism parallel to the z axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (merkezden kenara)
+        en: Half-width (centre to side)
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (merkezden kenara)
+        en: Half-width (centre to side)
+    - &id002
+      name: s
+      unit: cm
+      description:
+        tr: Köşe yuvarlatma yarıçapı
+        en: Corner rounding radius
+- type: rect
+  example: "surf NAME rect x0 x1 y0 y1   % x: x0..x1, y: y0..y1"
+  group: Prizmalar
+  summary:
+    tr: z eksenine paralel dikdörtgen prizma
+    en: Rectangular prism parallel to the z axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Alt x sınırı
+        en: Lower x limit
+    - name: x1
+      unit: cm
+      description:
+        tr: Üst x sınırı
+        en: Upper x limit
+    - name: y0
+      unit: cm
+      description:
+        tr: Alt y sınırı
+        en: Lower y limit
+    - name: y1
+      unit: cm
+      description:
+        tr: Üst y sınırı
+        en: Upper y limit
+- type: hexxc
+  example: "surf NAME hexxc x0 y0 d   % düz yüzler arası 2d"
+  exampleEn: "surf NAME hexxc x0 y0 d   % 2d between the flat faces"
+  group: Prizmalar
+  summary:
+    tr: z eksenine paralel hexagonal prizma, düz yüzü x eksenine dik
+    en: "Hexagonal prism parallel to the z axis, flat face perpendicular to the x axis"
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (merkezden düz yüze)
+        en: Half-width (centre to flat face)
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (merkezden düz yüze)
+        en: Half-width (centre to flat face)
+    - *id002
+- type: hexyc
+  example: "surf NAME hexyc x0 y0 d   % düz yüzler arası 2d"
+  exampleEn: "surf NAME hexyc x0 y0 d   % 2d between the flat faces"
+  group: Prizmalar
+  summary:
+    tr: z eksenine paralel hexagonal prizma, düz yüzü y eksenine dik
+    en: "Hexagonal prism parallel to the z axis, flat face perpendicular to the y axis"
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (merkezden düz yüze)
+        en: Half-width (centre to flat face)
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (merkezden düz yüze)
+        en: Half-width (centre to flat face)
+    - *id002
+- type: hexxprism
+  example: "surf NAME hexxprism x0 y0 d z0 z1   % düz yüzler arası 2d, z: z0..z1"
+  exampleEn: "surf NAME hexxprism x0 y0 d z0 z1   % 2d between the flat faces, z: z0..z1"
+  group: Prizmalar
+  summary:
+    tr: z yönünde kesik hexagonal prizma, düz yüzü x eksenine dik
+    en: "Hexagonal prism truncated in z, flat face perpendicular to the x axis"
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (merkezden düz yüze)
+        en: Half-width (centre to flat face)
+    - name: z0
+      unit: cm
+      description:
+        tr: Alt z sınırı
+        en: Lower z limit
+    - name: z1
+      unit: cm
+      description:
+        tr: Üst z sınırı
+        en: Upper z limit
+- type: hexyprism
+  example: "surf NAME hexyprism x0 y0 d z0 z1   % düz yüzler arası 2d, z: z0..z1"
+  exampleEn: "surf NAME hexyprism x0 y0 d z0 z1   % 2d between the flat faces, z: z0..z1"
+  group: Prizmalar
+  summary:
+    tr: z yönünde kesik hexagonal prizma, düz yüzü y eksenine dik
+    en: "Hexagonal prism truncated in z, flat face perpendicular to the y axis"
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (merkezden düz yüze)
+        en: Half-width (centre to flat face)
+    - name: z0
+      unit: cm
+      description:
+        tr: Alt z sınırı
+        en: Lower z limit
+    - name: z1
+      unit: cm
+      description:
+        tr: Üst z sınırı
+        en: Upper z limit
+- type: tric
+  example: "surf NAME tric x0 y0 d"
+  group: Prizmalar
+  summary:
+    tr: z eksenine paralel eşkenar üçgen prizma; 6 değerle kesik
+    en: Equilateral triangular prism parallel to the z axis; truncated with 6 values
+  since: '2.2'
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik
+        en: Half-width
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik
+        en: Half-width
+    - name: ori
+      description:
+        tr: 'Hizasız köşenin yönü: 1 = W, 2 = S, 3 = E, 4 = N (varsayılan)'
+        en: "Direction of the odd corner: 1 = W, 2 = S, 3 = E, 4 = N (default)"
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik
+        en: Half-width
+    - name: ori
+      description:
+        tr: Hizasız köşenin yönü (1–4)
+        en: Direction of the odd corner (1–4)
+    - name: z0
+      unit: cm
+      description:
+        tr: Alt z sınırı
+        en: Lower z limit
+    - name: z1
+      unit: cm
+      description:
+        tr: Üst z sınırı
+        en: Upper z limit
+- type: octa
+  example: "surf NAME octa x0 y0 d"
+  group: Prizmalar
+  summary:
+    tr: z eksenine paralel sekizgen prizma
+    en: Octagonal prism parallel to the z axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (d1 = d2)
+        en: Half-width (d1 = d2)
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d1
+      unit: cm
+      description:
+        tr: Eksenlere dik yüzlerin yarı genişliği
+        en: Half-width of the faces perpendicular to the axes
+    - name: d2
+      unit: cm
+      description:
+        tr: Çapraz yüzlerin yarı genişliği
+        en: Half-width of the diagonal faces
+- type: dode
+  example: "surf NAME dode x0 y0 d"
+  group: Prizmalar
+  summary:
+    tr: z eksenine paralel onikigen prizma
+    en: Dodecagonal prism parallel to the z axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik (d1 = d2)
+        en: Half-width (d1 = d2)
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d1
+      unit: cm
+      description:
+        tr: Birinci yüz takımının yarı genişliği
+        en: Half-width of the first set of faces
+    - name: d2
+      unit: cm
+      description:
+        tr: İkinci yüz takımının yarı genişliği
+        en: Half-width of the second set of faces
+- type: cube
+  example: "surf NAME cube x0 y0 z0 d   % kenarı 2d"
+  exampleEn: "surf NAME cube x0 y0 z0 d   % side 2d"
+  group: Çokyüzlüler
+  summary:
+    tr: Küp
+    en: Cube
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: z0
+      unit: cm
+      description:
+        tr: Merkez z koordinatı
+        en: z coordinate of the centre
+    - name: d
+      unit: cm
+      description:
+        tr: Yarı genişlik
+        en: Half-width
+- type: cuboid
+  example: "surf NAME cuboid x0 x1 y0 y1 z0 z1   % x0..x1, y0..y1, z0..z1 kutusu"
+  exampleEn: "surf NAME cuboid x0 x1 y0 y1 z0 z1   % box x0..x1, y0..y1, z0..z1"
+  group: Çokyüzlüler
+  summary:
+    tr: Dikdörtgenler prizması (kutu)
+    en: Cuboid (box)
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Alt x sınırı
+        en: Lower x limit
+    - name: x1
+      unit: cm
+      description:
+        tr: Üst x sınırı
+        en: Upper x limit
+    - name: y0
+      unit: cm
+      description:
+        tr: Alt y sınırı
+        en: Lower y limit
+    - name: y1
+      unit: cm
+      description:
+        tr: Üst y sınırı
+        en: Upper y limit
+    - name: z0
+      unit: cm
+      description:
+        tr: Alt z sınırı
+        en: Lower z limit
+    - name: z1
+      unit: cm
+      description:
+        tr: Üst z sınırı
+        en: Upper z limit
+- type: ppd
+  group: Çokyüzlüler
+  summary:
+    tr: Paralel yüzlü
+    en: Parallelepiped
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Köşenin x koordinatı
+        en: x coordinate of the corner
+    - name: y0
+      unit: cm
+      description:
+        tr: Köşenin y koordinatı
+        en: "y coordinate of the corner"
+    - name: z0
+      unit: cm
+      description:
+        tr: Köşenin z koordinatı
+        en: z coordinate of the corner
+    - name: Lx
+      unit: cm
+      description:
+        tr: Birinci kenar uzunluğu
+        en: Length of the first edge
+    - name: Ly
+      unit: cm
+      description:
+        tr: İkinci kenar uzunluğu
+        en: Length of the second edge
+    - name: Lz
+      unit: cm
+      description:
+        tr: Üçüncü kenar uzunluğu
+        en: Length of the third edge
+    - name: αx
+      unit: derece
+      description:
+        tr: x eksenine göre açı
+        en: Angle from the x axis
+    - name: αy
+      unit: derece
+      description:
+        tr: y eksenine göre açı
+        en: Angle from the y axis
+    - name: αz
+      unit: derece
+      description:
+        tr: z eksenine göre açı
+        en: Angle from the z axis
+  note:
+    tr: Wiki bu yüzeyin açıklamasının hatalı olabileceğini belirtiyor; plot ile kontrol edin.
+    en: The wiki notes that the description of this surface may be wrong; check it with a plot.
+- type: inf
+  example: "surf NAME inf  % bütün uzay"
+  exampleEn: "surf NAME inf  % all space"
+  group: Diğer
+  summary:
+    tr: Tüm uzay
+    en: All space
+  forms:
+  - params: []
+  note:
+    tr: Kök universe'te kullanılamaz.
+    en: Cannot be used in the root universe.
+- type: pad
+  example: "surf NAME pad x0 y0 r1 r2 α1 α2   % r1-r2 halkasının α1-α2 dilimi"
+  exampleEn: "surf NAME pad x0 y0 r1 r2 α1 α2   % sector α1-α2 of the ring r1-r2"
+  group: Diğer
+  summary:
+    tr: z eksenine paralel silindirik halka dilimi
+    en: Sector of a cylindrical ring parallel to the z axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: r1
+      unit: cm
+      description:
+        tr: İç yarıçap
+        en: Inner radius
+    - name: r2
+      unit: cm
+      description:
+        tr: Dış yarıçap
+        en: Outer radius
+    - name: α1
+      unit: derece
+      description:
+        tr: Başlangıç açısı
+        en: Starting angle
+    - name: α2
+      unit: derece
+      description:
+        tr: Bitiş açısı
+        en: Ending angle
+- type: cross
+  example: "surf NAME cross x0 y0 l d   % kol boyu l, kalınlığı 2d"
+  exampleEn: "surf NAME cross x0 y0 l d   % arm length l, thickness 2d"
+  group: Diğer
+  summary:
+    tr: z eksenine paralel artı (cruciform) prizma
+    en: Cruciform prism parallel to the z axis
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: l
+      unit: cm
+      description:
+        tr: Kol yarı uzunluğu
+        en: Half-length of an arm
+    - name: d
+      unit: cm
+      description:
+        tr: Kol yarı kalınlığı
+        en: Half-thickness of an arm
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: l
+      unit: cm
+      description:
+        tr: Kol yarı uzunluğu
+        en: Half-length of an arm
+    - name: d
+      unit: cm
+      description:
+        tr: Kol yarı kalınlığı
+        en: Half-thickness of an arm
+    - *id002
+- type: gcross
+  group: Diğer
+  summary:
+    tr: 'Genelleştirilmiş artı prizma: merkezden d1, d2, ... uzaklıktaki düzlemlerle'
+    en: "Generalized cruciform prism: planes at distances d1, d2, ... from the centre"
+  free: true
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: d1
+      unit: cm
+      description:
+        tr: Birinci düzlem uzaklığı
+        en: Distance of the first plane
+    - name: dn
+      unit: cm
+      description:
+        tr: Sonraki uzaklıklar
+        en: Further distances
+- type: hexxap
+  group: Diğer
+  summary:
+    tr: Hexagonal demet köşe parçası (angle piece), düz yüzü x eksenine dik
+    en: "Corner piece (angle piece) of a hexagonal bundle, flat face perpendicular to the x axis"
+  since: '2.2'
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: wd
+      unit: cm
+      description:
+        tr: Dış hexagon yarı genişliği
+        en: Half-width of the outer hexagon
+    - name: dw
+      unit: cm
+      description:
+        tr: Duvar kalınlığı
+        en: Wall thickness
+    - name: a
+      unit: cm
+      description:
+        tr: Köşe parçasının yarı kesit genişliği
+        en: Half-width of the corner piece section
+- type: hexyap
+  group: Diğer
+  summary:
+    tr: Hexagonal demet köşe parçası (angle piece), düz yüzü y eksenine dik
+    en: "Corner piece (angle piece) of a hexagonal bundle, flat face perpendicular to the y axis"
+  since: '2.2'
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: wd
+      unit: cm
+      description:
+        tr: Dış hexagon yarı genişliği
+        en: Half-width of the outer hexagon
+    - name: dw
+      unit: cm
+      description:
+        tr: Duvar kalınlığı
+        en: Wall thickness
+    - name: a
+      unit: cm
+      description:
+        tr: Köşe parçasının yarı kesit genişliği
+        en: Half-width of the corner piece section
+- type: involute
+  group: Diğer
+  summary:
+    tr: z eksenine paralel involute yüzey, iki silindirle sınırlı
+    en: "Involute surface parallel to the z axis, bounded by two cylinders"
+  since: '2.2'
+  forms:
+  - params:
+    - name: x0
+      unit: cm
+      description:
+        tr: Merkez x koordinatı
+        en: x coordinate of the centre
+    - name: y0
+      unit: cm
+      description:
+        tr: Merkez y koordinatı
+        en: "y coordinate of the centre"
+    - name: r0
+      unit: cm
+      description:
+        tr: Involute yarıçapı
+        en: Radius of the involute
+    - name: θ1
+      unit: radyan
+      description:
+        tr: Birinci involute açısı
+        en: First involute angle
+    - name: θ2
+      unit: radyan
+      description:
+        tr: İkinci involute açısı
+        en: Second involute angle
+    - name: r1
+      unit: cm
+      description:
+        tr: İç silindir yarıçapı
+        en: Radius of the inner cylinder
+    - name: r2
+      unit: cm
+      description:
+        tr: Dış silindir yarıçapı
+        en: Radius of the outer cylinder
+- type: box
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP BOX eşdeğeri
+    en: Equivalent of MCNP BOX
+  since: '2.2'
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP BOX kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP BOX card, in the same order"
+- type: ckx
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP K/X eşdeğeri
+    en: Equivalent of MCNP K/X
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP K/X kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP K/X card, in the same order"
+- type: cky
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP K/Y eşdeğeri
+    en: Equivalent of MCNP K/Y
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP K/Y kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP K/Y card, in the same order"
+- type: ckz
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP K/Z eşdeğeri
+    en: Equivalent of MCNP K/Z
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP K/Z kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP K/Z card, in the same order"
+- type: mplane
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP P (üç nokta) eşdeğeri
+    en: Equivalent of MCNP P (three points)
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP P (üç nokta) kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP P (three points) card, in the same order"
+- type: rcc
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP RCC eşdeğeri
+    en: Equivalent of MCNP RCC
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP RCC kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP RCC card, in the same order"
+- type: x
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP X eşdeğeri
+    en: Equivalent of MCNP X
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP X kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP X card, in the same order"
+- type: y
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP Y eşdeğeri
+    en: Equivalent of MCNP Y
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP Y kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP Y card, in the same order"
+- type: z
+  group: MCNP eşdeğerleri
+  summary:
+    tr: MCNP Z eşdeğeri
+    en: Equivalent of MCNP Z
+  free: true
+  forms:
+  - params:
+    - name: PARAMS
+      description:
+        tr: MCNP Z kartındaki parametreler, aynı sırayla
+        en: "The parameters of the MCNP Z card, in the same order"

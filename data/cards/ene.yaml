@@ -1,0 +1,173 @@
+card: ene
+summary:
+  tr: "Enerji grid'i tanımlar: sonuçları enerji aralıklarına (bin) bölmek için. Çoğunlukla detector'da de NAME ile kullanılır."
+  en: "Defines an energy grid: splits results into energy ranges (bins). Mostly used in a detector with de NAME."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#ene_.28energy_grid_definition.29
+forms:
+  - syntax: "ene NAME 1 E0 E1 ..."
+    example: |
+      ene NAME 1 E0 E1 E2 ...   % bin sınırları, MeV, küçükten büyüğe
+    exampleEn: |
+      ene NAME 1 E0 E1 E2 ...   % bin boundaries, MeV, in increasing order
+    summary:
+      tr: Bin sınırları elle verilir.
+      en: Bin boundaries given by hand.
+    match: [{ index: 1, values: [1] }]
+    params:
+      - &name
+        name: NAME
+        type: name
+        brief: { tr: "grid'e verdiğin ad; det'te de NAME ile çağrılır", en: "your name for the grid; det refers to it with de NAME" }
+        hint: { tr: "grid adı", en: "grid name" }
+        defines: ene
+        description:
+          tr: Grid'in adı. det card'ında de NAME ile çağrılır.
+          en: Name of the grid. The det card refers to it with de NAME.
+      - &type
+        name: TYPE
+        type: int
+        brief: { tr: "1 = sınırları elle, 2 = eşit aralık, 3 = eşit letarji, 4 = hazır yapı", en: "1 = boundaries by hand, 2 = equal energy width, 3 = equal lethargy width, 4 = predefined" }
+        values:
+          - value: 1
+            description:
+              tr: Sınırlar elle verilir.
+              en: Boundaries given by hand.
+          - value: 2
+            description:
+              tr: Eşit enerji aralıklı N bin.
+              en: "N bins of equal energy width."
+          - value: 3
+            description:
+              tr: Eşit letarji aralıklı N bin.
+              en: "N bins of equal lethargy width."
+          - value: 4
+            description:
+              tr: Hazır grup yapısı (wms69, cas2...).
+              en: "Predefined group structure (wms69, cas2...)."
+        description:
+          tr: Grid tipi.
+          en: Grid type.
+    repeat:
+      min: 2
+      params:
+        - name: E
+          brief: { tr: "bin sınırları, MeV, küçükten büyüğe", en: "bin boundaries, MeV, in increasing order" }
+          rules:
+            - tr: "MeV yazılır: 1 eV = 1E-6 MeV."
+              en: "In MeV: 1 eV = 1E-6 MeV."
+          type: real
+          unit: MeV
+          description:
+            tr: Bin sınırı. Sınırlar artan sırada yazılır; n sınır n−1 bin verir.
+            en: Bin boundary. Boundaries are written in increasing order; n boundaries give n−1 bins.
+  - syntax: "ene NAME 2 N EMIN EMAX"
+    example: |
+      ene NAME 2 N EMIN EMAX   % EMIN-EMAX arası eşit aralıklı N bin
+    exampleEn: |
+      ene NAME 2 N EMIN EMAX   % N bins of equal width between EMIN and EMAX
+    summary:
+      tr: Eşit enerji aralıklı bin'ler.
+      en: Bins of equal energy width.
+    match: [{ index: 1, values: [2] }]
+    params: &range
+      - *name
+      - *type
+      - name: N
+        type: int
+        brief: { tr: "bin sayısı", en: "number of bins" }
+        description:
+          tr: Bin sayısı.
+          en: Number of bins.
+      - name: EMIN
+        brief: { tr: "alt enerji, MeV", en: "lowest energy, MeV" }
+        rules:
+          - tr: "MeV yazılır: 1 eV = 1E-6 MeV."
+            en: "In MeV: 1 eV = 1E-6 MeV."
+        type: real
+        unit: MeV
+        description:
+          tr: Alt enerji sınırı. Tip 3'te (letarji) sıfır olamaz.
+          en: Lower energy limit. Cannot be zero in type 3 (lethargy).
+      - name: EMAX
+        type: real
+        brief: { tr: "üst enerji, MeV; genelde 20", en: "highest energy, MeV; usually 20" }
+        unit: MeV
+        description:
+          tr: Üst enerji sınırı. Genelde 20 MeV yazılır.
+          en: Upper energy limit. Usually 20 MeV.
+  - syntax: "ene NAME 3 N EMIN EMAX"
+    example: |
+      ene NAME 3 N EMIN EMAX   % letarjide eşit aralıklı N bin
+    exampleEn: |
+      ene NAME 3 N EMIN EMAX   % N bins of equal lethargy width
+    summary:
+      tr: Eşit letarji aralıklı bin'ler (geniş enerji aralığında spektrum için uygun).
+      en: Bins of equal lethargy width (good for a spectrum over a wide energy range).
+    match: [{ index: 1, values: [3] }]
+    params: *range
+  - syntax: "ene NAME 4 GRID"
+    example: |
+      ene NAME 4 GRID   % GRID: hazır grup yapısı, ör. nj18
+    exampleEn: |
+      ene NAME 4 GRID   % GRID: predefined group structure, e.g. nj18
+    summary:
+      tr: Serpent'te hazır bulunan bir grup yapısı.
+      en: A group structure built into Serpent.
+    match: [{ index: 1, values: [4] }]
+    params:
+      - *name
+      - *type
+      - name: GRID
+        type: enum
+        brief: { tr: "hazır grup yapısının adı, ör. cas2, wms69", en: "name of the predefined group structure, e.g. cas2, wms69" }
+        wiki: https://serpent.vtt.fi/mediawiki/index.php/Pre-defined_energy_group_structures
+        hint: { tr: "hazır grup yapısı, ör. wms69", en: "predefined group structure, e.g. wms69" }
+        values:
+          - { value: default2, description: { tr: "Varsayılan 2 grup (few-group constant'larla aynı).", en: "Default 2 groups (same as the few-group constants)." } }
+          - { value: defaultmg, description: { tr: "Varsayılan 70 grup.", en: "Default 70 groups." } }
+          - { value: nj2, description: { tr: "CSEWG 239 grup.", en: "CSEWG, 239 groups." } }
+          - { value: nj3, description: { tr: "LANL 30 grup.", en: "LANL, 30 groups." } }
+          - { value: nj4, description: { tr: "ANL 27 grup.", en: "ANL, 27 groups." } }
+          - { value: nj5, description: { tr: "RRD 50 grup.", en: "RRD, 50 groups." } }
+          - { value: nj8, description: { tr: "Laser-thermos 35 grup.", en: "Laser-thermos, 35 groups." } }
+          - { value: nj9, description: { tr: "EPRI-CPM 69 grup.", en: "EPRI-CPM, 69 groups." } }
+          - { value: nj11, description: { tr: "LANL 70 grup.", en: "LANL, 70 groups." } }
+          - { value: nj14, description: { tr: "Eurlib 100 grup.", en: "Eurlib, 100 groups." } }
+          - { value: nj16, description: { tr: "Vitamin-E 174 grup.", en: "Vitamin-E, 174 groups." } }
+          - { value: nj17, description: { tr: "Vitamin-J 175 grup.", en: "Vitamin-J, 175 groups." } }
+          - { value: nj18, description: { tr: "XMAS 172 grup.", en: "XMAS, 172 groups." } }
+          - { value: nj19, description: { tr: "ECCO 33 grup.", en: "ECCO, 33 groups." } }
+          - { value: nj20, description: { tr: "ECCO 1968 grup.", en: "ECCO, 1968 groups." } }
+          - { value: nj21, description: { tr: "Tripoli 315 grup.", en: "Tripoli, 315 groups." } }
+          - { value: nj22, description: { tr: "XMAS LWPC 172 grup.", en: "XMAS LWPC, 172 groups." } }
+          - { value: nj23, description: { tr: "VIT-J LWPC 175 grup.", en: "VIT-J LWPC, 175 groups." } }
+          - { value: wms69, description: { tr: "WIMS 69 grup.", en: "WIMS, 69 groups." } }
+          - { value: wms172, description: { tr: "WIMS 172 grup.", en: "WIMS, 172 groups." } }
+          - { value: cas70, description: { tr: "CASMO 70 grup.", en: "CASMO, 70 groups." } }
+          - { value: cas40, description: { tr: "CASMO 40 grup.", en: "CASMO, 40 groups." } }
+          - { value: cas25, description: { tr: "CASMO 25 grup.", en: "CASMO, 25 groups." } }
+          - { value: cas23, description: { tr: "CASMO 23 grup.", en: "CASMO, 23 groups." } }
+          - { value: cas18, description: { tr: "CASMO 18 grup.", en: "CASMO, 18 groups." } }
+          - { value: cas16, description: { tr: "CASMO 16 grup.", en: "CASMO, 16 groups." } }
+          - { value: cas14, description: { tr: "CASMO 14 grup.", en: "CASMO, 14 groups." } }
+          - { value: cas12, description: { tr: "CASMO 12 grup.", en: "CASMO, 12 groups." } }
+          - { value: cas9, description: { tr: "CASMO 9 grup.", en: "CASMO, 9 groups." } }
+          - { value: cas8, description: { tr: "CASMO 8 grup.", en: "CASMO, 8 groups." } }
+          - { value: cas7, description: { tr: "CASMO 7 grup.", en: "CASMO, 7 groups." } }
+          - { value: cas4, description: { tr: "CASMO 4 grup.", en: "CASMO, 4 groups." } }
+          - { value: cas3, description: { tr: "CASMO 3 grup.", en: "CASMO, 3 groups." } }
+          - { value: cas2, description: { tr: "CASMO 2 grup.", en: "CASMO, 2 groups." } }
+          - { value: mupo43, description: { tr: "MUPO 43 grup.", en: "MUPO, 43 groups." } }
+          - { value: scale44, description: { tr: "SCALE 44 grup.", en: "SCALE, 44 groups." } }
+          - { value: scale238, description: { tr: "SCALE 238 grup.", en: "SCALE, 238 groups." } }
+          - { value: scale56, since: "2.2", description: { tr: "SCALE 56 grup.", en: "SCALE, 56 groups." } }
+          - { value: scale252, since: "2.2", description: { tr: "SCALE 252 grup.", en: "SCALE, 252 groups." } }
+        description:
+          tr: Hazır grup yapısının adı.
+          en: Name of the predefined group structure.
+notes:
+  - tr: "Bütün enerjiler MeV: 0.625 eV = 0.625E-6."
+    en: "All energies are in MeV: 0.625 eV = 0.625E-6."
+  - tr: Aynı grid birden fazla detector'da kullanılabilir.
+    en: The same grid can be used in several detectors.
+

@@ -1,0 +1,191 @@
+card: div
+summary:
+  tr: "Bir malzemeyi burnup bölgelerine ayırır: her pin, her eksenel dilim ya da her halka kendi bileşimiyle ayrı yanar."
+  en: "Splits a material into burnup zones: each pin, axial slice or ring burns with its own composition."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#div_.28divisor_definition.29
+forms:
+  - syntax: "div MAT [sep LVL] [subx|suby|subz|subr N MIN MAX] [subs NS S0]"
+    example: |
+      div MAT sep LVL subz NZ ZMIN ZMAX   % MAT'ı ayrı bölgelere ve NZ eksenel dilime böler
+    exampleEn: |
+      div MAT sep LVL subz NZ ZMIN ZMAX   % divides MAT into separate zones and NZ axial slices
+    params:
+      - name: MAT
+        type: ref
+        brief: { tr: "bölünecek malzemenin adı", en: "name of the material to divide" }
+        hint: { tr: "bölünecek malzeme", en: "material to divide" }
+        refers: [mat]
+        description:
+          tr: Bölünecek malzemenin adı.
+          en: Name of the material to divide.
+    options:
+      - key: sep
+        wiki: https://serpent.vtt.fi/mediawiki/index.php/Automated_depletion_zone_division
+        brief: { tr: "her cell (ör. her pin) ayrı bölge", en: "a zone for each cell (e.g. each pin)" }
+        example: |
+          sep LVL
+        params:
+          - name: LVL
+            type: int
+            hint: { tr: "0 = bölme, 1 = son level, 2 = sondan ikinci", en: "0 = do not divide, 1 = last level, 2 = second to last" }
+            description:
+              tr: Hangi geometri level'ında ayrılacağı. 1 en içteki level (her pin ayrı), 2 bir üstü (ör. her assembly ayrı), 0 ayırmaz.
+              en: >-
+                The geometry level at which zones are separated. 1 is the innermost
+                level (each pin separate), 2 the one above (e.g. each assembly
+                separate), 0 does not separate.
+        description:
+          tr: Malzemenin bulunduğu her cell'i ayrı bölge yapar. Büyük core'da pin yerine assembly bazında ayırmak için LVL büyütülür.
+          en: "Makes each cell that contains the material a zone of its own. In a large core, increase LVL to separate by assembly instead of by pin."
+      - key: subx
+        brief: { tr: "x yönünde dilimler", en: "slices in x" }
+        example: |
+          subx NX XMIN XMAX   % XMIN-XMAX arası NX dilim
+        exampleEn: |
+          subx NX XMIN XMAX   % NX slices between XMIN and XMAX
+        params:
+          - name: NX
+            type: int
+            hint: { tr: "bölge sayısı", en: "number of zones" }
+            description:
+              tr: Bölge sayısı. Pozitifse eşit hacimli bölünür; negatifse ardından bütün sınırlar tek tek yazılır.
+              en: "Number of zones. If positive, zones have equal volume; if negative, all the boundaries follow one by one."
+          - { name: XMIN, type: real, unit: cm, hint: { tr: "alt sınır, cm", en: "lower limit, cm" }, description: { tr: "Alt sınır.", en: "Lower limit." } }
+          - { name: XMAX, type: real, unit: cm, hint: { tr: "üst sınır, cm", en: "upper limit, cm" }, description: { tr: "Üst sınır.", en: "Upper limit." } }
+        rest:
+          name: Xn
+          type: real
+          unit: cm
+          description:
+            tr: Bölge sayısı negatifse sıradaki sınır.
+            en: "Next boundary, if the number of zones is negative."
+        description:
+          tr: Malzemeyi x yönünde eşit hacimli bölgelere ayırır.
+          en: Divides the material into zones of equal volume in x.
+      - key: suby
+        brief: { tr: "y yönünde dilimler", en: "slices in y" }
+        example: |
+          suby NY YMIN YMAX   % YMIN-YMAX arası NY dilim
+        exampleEn: |
+          suby NY YMIN YMAX   % NY slices between YMIN and YMAX
+        params:
+          - name: NY
+            type: int
+            hint: { tr: "bölge sayısı", en: "number of zones" }
+            description:
+              tr: Bölge sayısı. Pozitifse eşit hacimli bölünür; negatifse ardından bütün sınırlar tek tek yazılır.
+              en: "Number of zones. If positive, zones have equal volume; if negative, all the boundaries follow one by one."
+          - { name: YMIN, type: real, unit: cm, hint: { tr: "alt sınır, cm", en: "lower limit, cm" }, description: { tr: "Alt sınır.", en: "Lower limit." } }
+          - { name: YMAX, type: real, unit: cm, hint: { tr: "üst sınır, cm", en: "upper limit, cm" }, description: { tr: "Üst sınır.", en: "Upper limit." } }
+        rest:
+          name: Yn
+          type: real
+          unit: cm
+          description:
+            tr: Bölge sayısı negatifse sıradaki sınır.
+            en: "Next boundary, if the number of zones is negative."
+        description:
+          tr: Malzemeyi y yönünde eşit hacimli bölgelere ayırır.
+          en: Divides the material into zones of equal volume in y.
+      - key: subz
+        brief: { tr: "eksenel dilimler", en: "axial slices" }
+        example: |
+          subz NZ ZMIN ZMAX   % ZMIN-ZMAX arası NZ eksenel dilim
+        exampleEn: |
+          subz NZ ZMIN ZMAX   % NZ axial slices between ZMIN and ZMAX
+        params:
+          - name: NZ
+            type: int
+            hint: { tr: "bölge sayısı", en: "number of zones" }
+            description:
+              tr: Bölge sayısı. Pozitifse eşit hacimli bölünür; negatifse ardından bütün sınırlar tek tek yazılır.
+              en: "Number of zones. If positive, zones have equal volume; if negative, all the boundaries follow one by one."
+          - { name: ZMIN, type: real, unit: cm, hint: { tr: "alt sınır, cm", en: "lower limit, cm" }, description: { tr: "Alt sınır.", en: "Lower limit." } }
+          - { name: ZMAX, type: real, unit: cm, hint: { tr: "üst sınır, cm", en: "upper limit, cm" }, description: { tr: "Üst sınır.", en: "Upper limit." } }
+        rest:
+          name: Zn
+          type: real
+          unit: cm
+          description:
+            tr: Bölge sayısı negatifse sıradaki sınır.
+            en: "Next boundary, if the number of zones is negative."
+        description:
+          tr: Malzemeyi z yönünde (eksenel) eşit hacimli bölgelere ayırır.
+          en: Divides the material into zones of equal volume in z (axially).
+      - key: subr
+        brief: { tr: "iç içe halkalar", en: "concentric rings" }
+        example: |
+          subr NR RMIN RMAX   % eşit hacimli NR halka
+        exampleEn: |
+          subr NR RMIN RMAX   % NR rings of equal volume
+        params:
+          - name: NR
+            type: int
+            hint: { tr: "bölge sayısı", en: "number of zones" }
+            description:
+              tr: Bölge sayısı. Pozitifse eşit hacimli bölünür; negatifse ardından bütün sınırlar tek tek yazılır.
+              en: "Number of zones. If positive, zones have equal volume; if negative, all the boundaries follow one by one."
+          - { name: RMIN, type: real, unit: cm, hint: { tr: "alt sınır, cm", en: "lower limit, cm" }, description: { tr: "Alt sınır.", en: "Lower limit." } }
+          - { name: RMAX, type: real, unit: cm, hint: { tr: "üst sınır, cm", en: "upper limit, cm" }, description: { tr: "Üst sınır.", en: "Upper limit." } }
+        rest:
+          name: Rn
+          type: real
+          unit: cm
+          description:
+            tr: Bölge sayısı negatifse sıradaki sınır.
+            en: "Next boundary, if the number of zones is negative."
+        description:
+          tr: Pin'i iç içe halkalara ayırır; burnable absorber'lı yakıtta gerekir.
+          en: Divides the pin into concentric rings; needed for fuel with burnable absorber.
+      - key: subs
+        brief: { tr: "açısal dilimler", en: "angular sectors" }
+        example: |
+          subs NS S0   % NS eşit sektör, S0 başlangıç açısı
+        exampleEn: |
+          subs NS S0   % NS equal sectors, S0 starting angle
+        params:
+          - name: NS
+            type: int
+            hint: { tr: "sektör sayısı", en: "number of sectors" }
+            description:
+              tr: Açısal sektör sayısı. Negatifse ardından bütün sınırlar yazılır.
+              en: "Number of angular sectors. If negative, all the boundaries follow."
+          - { name: S0, type: real, unit: derece, hint: { tr: "başlangıç açısı, derece", en: "starting angle, degrees" }, description: { tr: "Sektörlerin başladığı açı.", en: "The angle at which the sectors start." } }
+        rest:
+          name: Sn
+          type: real
+          unit: derece
+          description:
+            tr: Sektör sayısı negatifse sıradaki sınır; sınırlar 360 dereceyi kapsamalı.
+            en: "Next boundary, if the number of sectors is negative; the boundaries must cover 360 degrees."
+        description:
+          tr: Pin'i açısal dilimlere (pasta dilimi gibi) ayırır.
+          en: Divides the pin into angular sectors (like slices of a pie).
+      - key: peb
+        rare: true
+        brief: { tr: "pebble bed'de her parça ayrı bölge", en: "a zone for each unit of a pebble bed" }
+        since: "2.2"
+        params:
+          - { name: PBED, type: string, hint: { tr: "pbed adı", en: "pbed name" }, description: { tr: "Pebble bed yapısının adı.", en: "Name of the pebble bed structure." } }
+          - { name: NUNI, type: int, description: { tr: "Bağlanacak universe sayısı; 0 hepsi.", en: "Number of universes to link; 0 is all of them." } }
+        rest: { name: UNI, type: ref, refers: [uni], description: { tr: "Bağlanan universe.", en: "Linked universe." } }
+        description:
+          tr: Pebble bed'deki her parçayı ayrı bölge yapar.
+          en: Makes each unit of a pebble bed a zone of its own.
+      - key: lims
+        rare: true
+        brief: { tr: "sınır dışında kalan malzemeyi de katar", en: "also includes material outside the limits" }
+        since: "2.2"
+        params:
+          - { name: FLAG, type: string, hint: { tr: "1 = açık, 0 = kapalı", en: "1 = on, 0 = off" }, description: { tr: "Açık (1/yes) ya da kapalı (0/no).", en: "On (1/yes) or off (0/no)." } }
+        description:
+          tr: Sınırların dışında kalan malzemeyi de bölünmüş malzemeye katar.
+          en: Includes the material outside the limits in the divided material.
+notes:
+  - tr: Bölünen malzemenin hacmi elle (set mvol) ya da Monte Carlo ile (set mcvol, -checkvolumes) verilmeli.
+    en: "The volume of the divided material must be given by hand (set mvol) or by Monte Carlo (set mcvol, -checkvolumes)."
+  - tr: Bölmeler birlikte kullanılabilir (ör. sep 1 ile subz). subr, subs ve subz yalnız pin tipi bölgelerde çalışır.
+    en: "Divisions can be combined (e.g. sep 1 with subz). subr, subs and subz only work in pin-type regions."
+  - tr: div yazılmazsa malzemenin bütünü tek bölge olarak yanar.
+    en: Without div the whole material burns as a single zone.
+

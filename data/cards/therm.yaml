@@ -1,0 +1,106 @@
+card: therm
+aliases: [thermstoch]
+summary:
+  tr: "Moderatörler (su, graphite...) için thermal scattering S(α,β) verisini tanımlar. mat içindeki moder ile malzemeye bağlanır; yoksa termal spektrum yanlış çıkar."
+  en: >-
+    Defines thermal scattering S(α,β) data for moderators (water, graphite...). moder in
+    the mat card ties it to the material; without it the thermal spectrum comes out
+    wrong.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#therm_and_thermstoch_.28thermal_scattering.29
+forms:
+  - syntax: "therm NAME LIB"
+    example: |
+      therm NAME LIB
+    summary:
+      tr: Tek tablo, kendi sıcaklığında. En sık kullanılan yazım.
+      en: A single table at its own temperature. The most common form.
+    match:
+      - count: 2
+    params:
+      - &name
+        name: NAME
+        type: name
+        brief: { tr: "veriye verdiğin ad; mat'ta moder bu adı kullanır", en: "your name for the data; moder in the mat card uses it" }
+        hint: { tr: "thermal scattering adı", en: "thermal scattering name" }
+        defines: therm
+        description:
+          tr: Verinin adı. mat card'ındaki moder bu adı kullanır.
+          en: Name of the data. moder in the mat card uses it.
+      - name: LIB
+        brief: { tr: "tablonun kütüphanedeki adı, ör. lwj3.11t (sudaki H)", en: "name of the table in the library, e.g. lwj3.11t (H in water)" }
+        rules:
+          - tr: "Moderatörün sıcaklığına en yakın tablo seçilir."
+            en: Choose the table closest to the temperature of the moderator.
+        type: string
+        hint: { tr: "tablo kimliği, ör. lwj3.11t", en: "table ID, e.g. lwj3.11t" }
+        description:
+          tr: Tablo kimliği, acelib directory dosyasındaki adıyla (ör. lwj3.11t).
+          en: "Table ID, as in the acelib directory file (e.g. lwj3.11t)."
+  - syntax: "therm NAME 0 LIB1 LIB2 ..."
+    example: |
+      therm NAME 0 LIB1 LIB2 ...   % sıcaklığı malzemeden alır
+    exampleEn: |
+      therm NAME 0 LIB1 LIB2 ...   % takes the temperature from the material
+    summary:
+      tr: Sıcaklığı malzemeden alıp hesap sırasında interpolasyon yapar. Malzemede tms ya da multi-physics sıcaklığıyla birlikte.
+      en: Takes the temperature from the material and interpolates during the calculation. With tms or a multi-physics temperature in the material.
+    match:
+      - index: 1
+        values: [0]
+    params:
+      - *name
+      - name: "0"
+        type: keyword
+        values:
+          - value: 0
+            description:
+              tr: Sıcaklığı malzemeden al.
+              en: Take the temperature from the material.
+        description:
+          tr: 0 = sıcaklığı malzemeden al (on-the-fly).
+          en: "0 = take the temperature from the material (on-the-fly)."
+    repeat:
+      min: 2
+      params:
+        - name: LIB
+          type: string
+          brief: { tr: "tablolar; malzemenin bütün sıcaklık aralığını kapsamalı", en: "tables; they must cover the whole temperature range of the material" }
+          hint: { tr: "tablo kimliği, ör. lwj3.11t", en: "table ID, e.g. lwj3.11t" }
+          description:
+            tr: Tablo kimliği. Tablolar malzemelerin tüm sıcaklık aralığını kapsamalı.
+            en: Table ID. The tables must cover the whole temperature range of the materials.
+  - syntax: "therm NAME TEMP LIB1 LIB2"
+    example: |
+      therm NAME TEMP LIB1 LIB2   % iki tablodan TEMP'e interpolasyon
+    exampleEn: |
+      therm NAME TEMP LIB1 LIB2   % interpolates to TEMP between two tables
+    summary:
+      tr: Elindeki iki tablonun arasındaki bir sıcaklık için; Serpent ikisinden interpolasyon yapar.
+      en: For a temperature between two tables you have; Serpent interpolates between them.
+    params:
+      - *name
+      - name: TEMP
+        type: real
+        brief: { tr: "istenen sıcaklık, K; iki tablonun arasında", en: "wanted temperature, K; between the two tables" }
+        unit: K
+        description:
+          tr: İstenen sıcaklık. İki tablonun sıcaklıkları arasında olmalı.
+          en: The wanted temperature. It must lie between the temperatures of the two tables.
+      - name: LIB1
+        type: string
+        brief: { tr: "alt sıcaklıktaki tablo", en: "table at the lower temperature" }
+        description:
+          tr: Alt sıcaklıktaki tablo.
+          en: Table at the lower temperature.
+      - name: LIB2
+        type: string
+        brief: { tr: "üst sıcaklıktaki tablo", en: "table at the higher temperature" }
+
+        description:
+          tr: Üst sıcaklıktaki tablo.
+          en: Table at the higher temperature.
+notes:
+  - tr: Tablolar istenen sıcaklığı içine almalı; dışına extrapolation yapılmaz.
+    en: The tables must enclose the wanted temperature; there is no extrapolation beyond them.
+  - tr: thermstoch aynı yazımla stochastic mixing yöntemini kullanır; on-the-fly modda kullanılamaz.
+    en: thermstoch is written the same way and uses stochastic mixing; it cannot be used on-the-fly.

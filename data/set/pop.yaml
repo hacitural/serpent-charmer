@@ -1,0 +1,61 @@
+card: set pop
+summary:
+  tr: "Kritiklik (keff) hesabının boyutu: generation başına nötron sayısı ve kaç generation koşulacağı."
+  en: "Size of a criticality (keff) calculation: neutrons per generation and the number of generations."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_pop
+forms:
+  - syntax: "set pop NPG NGEN NSKIP [K0 [BTCH]]"
+    example: |
+      set pop NPG NGEN NSKIP   % NPG nötron, NGEN aktif + NSKIP inaktif generation
+    exampleEn: |
+      set pop NPG NGEN NSKIP   % NPG neutrons, NGEN active + NSKIP inactive generations
+    params:
+      - name: NPG
+        brief: { tr: "her generation'daki nötron sayısı", en: "neutrons in each generation" }
+        rules:
+          - tr: "Çok nötron az hata demek: 4 kat nötron hatayı yarıya indirir."
+            en: "More neutrons, less error: 4 times the neutrons halves the error."
+        type: int
+        hint: { tr: "generation başına nötron sayısı", en: "neutrons per generation" }
+        description:
+          tr: Her generation'daki nötron sayısı. Bellek kullanımını da belirler.
+          en: Number of neutrons in each generation. It also determines the memory use.
+      - name: NGEN
+        type: int
+        brief: { tr: "sonuç toplanan (aktif) generation sayısı", en: "generations that collect results (active)" }
+        hint: { tr: "aktif generation sayısı", en: "number of active generations" }
+        description:
+          tr: Aktif generation sayısı; sonuçlar yalnız bunlardan toplanır.
+          en: Number of active generations; results are collected only from these.
+      - name: NSKIP
+        brief: { tr: "baştan atılan (inaktif) generation sayısı", en: "generations skipped at the start (inactive)" }
+        rules:
+          - tr: "Fission source yerine otursun diye baştan atılan kısım. Büyük modelde daha çok gerekir."
+            en: Skipped so that the fission source can settle. A large model needs more.
+        type: int
+        hint: { tr: "inaktif generation sayısı", en: "number of inactive generations" }
+        description:
+          tr: İnaktif generation sayısı. Fission source yakınsasın diye sonuç toplanmadan koşulur.
+          en: Number of inactive generations. Run without collecting results so that the fission source converges.
+      - name: K0
+        type: real
+        brief: { tr: "keff için ilk tahmin", en: "initial guess for keff" }
+        required: false
+        default: 1.0
+        description:
+          tr: keff için ilk tahmin (varsayılan 1.0). Source yakınsamasını etkilemez; hesap ilk generation'da duruyorsa işe yarar.
+          en: Initial guess for keff (default 1.0). It does not affect source convergence; helps if the calculation stops in the first generation.
+      - name: BTCH
+        type: int
+        brief: { tr: "batch başına generation", en: "generations per batch" }
+        required: false
+        default: 1
+        description:
+          tr: Kaç generation'ın bir batch sayılacağı; istatistik bu batch'lerle hesaplanır.
+          en: How many generations count as one batch; statistics are calculated from these batches.
+notes:
+  - tr: set pop yazmak hesabı kritiklik moduna alır; dış kaynaklı hesap için set nps kullanılır.
+    en: set pop puts the calculation in criticality mode; use set nps for an external source.
+
+  - tr: Source yakınsaması Shannon entropy ile izlenebilir (set his, set entr).
+    en: "Source convergence can be followed with the Shannon entropy (set his, set entr)."

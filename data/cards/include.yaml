@@ -1,0 +1,23 @@
+card: include
+summary:
+  tr: "Başka bir input dosyasını bu noktada okur. Uzun input'u parçalamak için (geometri, malzemeler ayrı dosyada)."
+  en: Reads another input file at this point. For splitting a long input (geometry and materials in separate files).
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#include_.28read_another_input_file.29
+forms:
+  - syntax: "include \"FILE\""
+    example: |
+      include "FILE"   % dosyanın içeriği buraya yazılmış gibi okunur
+    exampleEn: |
+      include "FILE"   % the file is read as if written here
+    params:
+      - name: FILE
+        type: path
+        brief: { tr: "okunacak dosyanın yolu, tırnak içinde", en: "path of the file to read, in quotes" }
+        hint: { tr: "input dosyasının yolu", en: "path of the input file" }
+
+        description:
+          tr: Okunacak input dosyası. Dosya bitince asıl input kaldığı yerden sürer.
+          en: "The input file to read. When it ends, the main input goes on from where it was."
+notes:
+  - tr: Dosya tam card'lar içermeli; bir card'ın değerlerinin yarısı başka dosyada olamaz.
+    en: "The file must hold complete cards; half of a card's values cannot be in another file."

@@ -1,0 +1,62 @@
+card: coef
+summary:
+  tr: "Branch hesabının planı: hangi burnup noktalarında hangi branch'lerin koşulacağı. Listelerin bütün kombinasyonları koşulur."
+  en: "Plan of the branch calculation: which branches run at which burnup points. Every combination of the lists is run."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#coef_.28coefficient_matrix_definition.29
+forms:
+  - syntax: "coef NBU BU1 BU2 ... NBR BR1 BR2 ... [NBR BR1 BR2 ... ...]"
+    example: |
+      coef NBU BU1 BU2 ...
+        NBR BR1 BR2 ...   % 1. liste, ör. bor
+        NBR BR1 BR2 ...   % 2. liste, ör. yakıt sıcaklığı
+    exampleEn: |
+      coef NBU BU1 BU2 ...
+        NBR BR1 BR2 ...   % 1st list, e.g. boron
+        NBR BR1 BR2 ...   % 2nd list, e.g. fuel temperature
+    params: []
+    counted:
+      - count:
+          name: NBU
+          type: int
+          brief: { tr: "kaç burnup noktası yazacağın", en: "how many burnup points follow" }
+          hint: { tr: "burnup noktası sayısı", en: "number of burnup points" }
+          description:
+            tr: Ardından gelen burnup noktalarının sayısı.
+            en: Number of the burnup points that follow.
+        item:
+          name: BU
+          type: real
+          unit: MWd/kgU
+          brief: { tr: "burnup noktaları, MWd/kgU; eksi yazarsan gün", en: "burnup points, MWd/kgU; negative values are days" }
+          hint: { tr: "burnup, MWd/kgU", en: "burnup, MWd/kgU" }
+          means:
+            - { write: 10, text: { tr: "{} MWd/kgU burnup", en: "burnup of {} MWd/kgU" } }
+            - { write: -30, text: { tr: "{} gün", en: "{} days" } }
+          description:
+            tr: Branch'lerin koşulacağı burnup noktası.
+            en: Burnup point at which the branches run.
+      - count:
+          name: NBR
+          type: int
+          brief: { tr: "bu listede kaç branch olduğu", en: "how many branches this list has" }
+          hint: { tr: "listedeki branch sayısı", en: "number of branches in the list" }
+          description:
+            tr: Ardından gelen branch adlarının sayısı. Her liste bir değişkendir (bor, sıcaklık, yoğunluk...).
+            en: "Number of the branch names that follow. Each list is one variable (boron, temperature, density...)."
+        item:
+          name: BR
+          type: ref
+          refers: [branch]
+          brief: { tr: "branch card'larının adları", en: "names of branch cards" }
+          hint: { tr: "branch adı", en: "branch name" }
+          description:
+            tr: branch card'ı ile tanımlanan branch.
+            en: A branch defined with the branch card.
+          rules:
+            - tr: "Koşu sayısı çarpımla büyür: 10 burnup noktası ve 3 branch'lik 3 liste, 10 × 3 × 3 × 3 = 270 koşu eder."
+              en: "The number of runs multiplies: 10 burnup points and 3 lists of 3 branches make 10 × 3 × 3 × 3 = 270 runs."
+notes:
+  - tr: Her listeye hiçbir şey değiştirmeyen bir branch (ör. nom) koy; yoksa nominal durum koşulmaz.
+    en: Put a branch that changes nothing (e.g. nom) in every list; otherwise the nominal state is not run.
+  - tr: Burnup hesabı (dep) ile birlikte kullanılır; her noktada malzemeler restart dosyasından okunur.
+    en: Used together with a burnup calculation (dep); the materials of each point are read from the restart file.

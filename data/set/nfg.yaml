@@ -1,0 +1,63 @@
+card: set nfg
+summary:
+  tr: "Group constant'ların enerji gruplarını seçer. Yazılmazsa 2 grup kullanılır, sınır 0.625 eV."
+  en: "Selects the energy groups of the group constants. Without it 2 groups are used, with the boundary at 0.625 eV."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_nfg
+forms:
+  - syntax: "set nfg ERG"
+    example: |
+      set nfg ERG   % ene card'ının adı ya da hazır grup yapısının adı
+    exampleEn: |
+      set nfg ERG   % name of an ene card or of a predefined group structure
+    summary:
+      tr: Grup yapısını adıyla ver.
+      en: Give the group structure by name.
+    match:
+      - count: 1
+    params:
+      - name: ERG
+        type: ref
+        refers: [ene]
+        brief: { tr: "ene card'ının adı ya da Serpent'in hazır grup yapısı", en: "name of an ene card or of a group structure built into Serpent" }
+        hint: { tr: "grup yapısının adı", en: "name of the group structure" }
+        values:
+          - { value: 1, description: { tr: "Serpent 1'den kalan hazır 1 grup.", en: "Built-in 1 group from Serpent 1." } }
+          - { value: 2, description: { tr: "Serpent 1'den kalan hazır 2 grup.", en: "Built-in 2 groups from Serpent 1." } }
+          - { value: 4, description: { tr: "Serpent 1'den kalan hazır 4 grup.", en: "Built-in 4 groups from Serpent 1." } }
+        description:
+          tr: Enerji grup yapısı. Kendi sınırların için ene card'ı yaz, burada adını ver.
+          en: Energy group structure. For your own boundaries write an ene card and give its name here.
+  - syntax: "set nfg NE E1 E2 ..."
+    example: |
+      set nfg NE E1 E2 ...   % NE grup, aralarındaki NE-1 sınır (MeV)
+    exampleEn: |
+      set nfg NE E1 E2 ...   % NE groups, the NE-1 boundaries between them (MeV)
+    summary:
+      tr: Grup sayısını ve sınırları doğrudan yaz. Eski yazım; yeni sürüm kılavuzu ene card'ını önerir.
+      en: Write the number of groups and the boundaries directly. The old form; the manual of newer versions recommends the ene card.
+    params:
+      - name: NE
+        type: int
+        brief: { tr: "grup sayısı, en az 2", en: "number of groups, at least 2" }
+        description:
+          tr: Enerji grubu sayısı. Ardından bundan bir eksik sayıda sınır yazılır.
+          en: Number of energy groups. One fewer boundaries follow.
+    repeat:
+      min: 1
+      params:
+        - name: E
+          type: real
+          unit: MeV
+          brief: { tr: "gruplar arası sınır, MeV, küçükten büyüğe", en: "boundary between groups, MeV, in increasing order" }
+          description:
+            tr: İki grubun arasındaki sınır. En alt ve en üst enerji yazılmaz.
+            en: Boundary between two groups. The lowest and highest energies are not written.
+          rules:
+            - tr: "MeV cinsinden: 0.625 eV = 0.625E-6."
+              en: "In MeV: 0.625 eV = 0.625E-6."
+notes:
+  - tr: Sınırlar Serpent'in ara (micro) grup yapısında da bulunmalı, yoksa hesap durur. Ara yapı varsayılan 70 gruptur, set micro ile değişir.
+    en: >-
+      The boundaries must also exist in Serpent's intermediate (micro) group structure,
+      or the calculation stops. It has 70 groups by default and is changed with set
+      micro.

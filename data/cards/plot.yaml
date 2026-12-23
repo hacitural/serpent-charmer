@@ -1,0 +1,119 @@
+card: plot
+summary:
+  tr: "Geometrinin bir kesitini png olarak çizer. Input'u kontrol etmenin en hızlı yolu: overlap ve tanımsız bölgeler renkle görünür."
+  en: "Draws a section of the geometry as a png. The quickest way to check an input: overlaps and undefined regions show up in colour."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#plot_.28geometry_plot_definition.29
+forms:
+  - syntax: "plot TYPE XPIX YPIX [POS [MIN1 MAX1 MIN2 MAX2]]"
+    example: |
+      plot TYPE XPIX YPIX POS   % TYPE 3: xy kesiti, POS: z konumu
+    exampleEn: |
+      plot TYPE XPIX YPIX POS   % TYPE 3: xy section, POS: z position
+    params:
+      - name: TYPE
+        type: int
+        brief: { tr: "hangi kesit: 3 = xy (üstten), 1 = yz, 2 = xz", en: "which section: 3 = xy (from above), 1 = yz, 2 = xz" }
+        hint: { tr: "düzlem: 1 = yz, 2 = xz, 3 = xy", en: "plane: 1 = yz, 2 = xz, 3 = xy" }
+        values:
+          - value: 1
+            description:
+              tr: yz düzlemi, malzeme sınırları.
+              en: "yz plane, material boundaries."
+          - value: 2
+            description:
+              tr: xz düzlemi, malzeme sınırları.
+              en: "xz plane, material boundaries."
+          - value: 3
+            description:
+              tr: xy düzlemi, malzeme sınırları.
+              en: "xy plane, material boundaries."
+          - value: 30
+            description:
+              tr: xy düzlemi, sınır çizgisi yok.
+              en: "xy plane, no boundary lines."
+          - value: 31
+            description:
+              tr: xy düzlemi, cell sınırları.
+              en: "xy plane, cell boundaries."
+          - value: 32
+            description:
+              tr: xy düzlemi, malzeme sınırları.
+              en: "xy plane, material boundaries."
+          - value: 33
+            description:
+              tr: xy düzlemi, cell ve malzeme sınırları.
+              en: "xy plane, cell and material boundaries."
+        description:
+          tr: |-
+            İki basamaklı kod: ilki düzlemi, ikincisi çizilecek sınırları seçer. Tek basamak yazılırsa malzeme sınırları çizilir.
+
+            - İlk basamak: 1 = yz, 2 = xz, 3 = xy
+            - İkinci basamak: 0 = yok, 1 = cell, 2 = malzeme, 3 = ikisi de
+          en: |-
+            A two-digit code: the first digit selects the plane, the second the boundaries to draw. With a single digit, material boundaries are drawn.
+
+            - First digit: 1 = yz, 2 = xz, 3 = xy
+            - Second digit: 0 = none, 1 = cell, 2 = material, 3 = both
+      - name: XPIX
+        type: int
+        brief: { tr: "resmin genişliği, piksel", en: "width of the picture, pixels" }
+        hint: { tr: "yatay piksel", en: "horizontal pixels" }
+        description:
+          tr: Resmin yatay boyutu (piksel).
+          en: Horizontal size of the picture (pixels).
+      - name: YPIX
+        type: int
+        brief: { tr: "resmin yüksekliği, piksel", en: "height of the picture, pixels" }
+        hint: { tr: "dikey piksel", en: "vertical pixels" }
+        description:
+          tr: Resmin dikey boyutu (piksel). En-boy oranı çizilen bölgeyle aynı olmalı, yoksa resim bozulur.
+          en: "Vertical size of the picture (pixels). The aspect ratio should match the region drawn, or the picture is distorted."
+      - name: POS
+        type: real
+        brief: { tr: "kesitin konumu: xy plot'ta z, cm", en: "position of the section: z in an xy plot, cm" }
+        unit: cm
+        required: false
+        description:
+          tr: Kesitin dik eksendeki konumu (xy plot için z, xz plot için y).
+          en: "Position of the section on the perpendicular axis (z in an xy plot, y in an xz plot)."
+      - name: MIN1
+        type: real
+        brief: { tr: "yatay alt sınır, cm; yazmazsan bütün geometri", en: "lower horizontal limit, cm; the whole geometry if left out" }
+        unit: cm
+        required: false
+        description:
+          tr: Yatay eksende alt sınır (xy plot'ta x). Sınır verilmezse bütün geometri çizilir.
+          en: Lower limit on the horizontal axis (x in an xy plot). Without limits the whole geometry is drawn.
+      - name: MAX1
+        type: real
+        brief: { tr: "yatay üst sınır, cm", en: "upper horizontal limit, cm" }
+        unit: cm
+        required: false
+        description:
+          tr: Yatay eksende üst sınır.
+          en: Upper limit on the horizontal axis.
+      - name: MIN2
+        type: real
+        brief: { tr: "dikey alt sınır, cm", en: "lower vertical limit, cm" }
+        unit: cm
+        required: false
+        description:
+          tr: Dikey eksende alt sınır.
+          en: Lower limit on the vertical axis.
+      - name: MAX2
+        type: real
+        brief: { tr: "dikey üst sınır, cm", en: "upper vertical limit, cm" }
+        unit: cm
+        required: false
+        description:
+          tr: Dikey eksende üst sınır.
+          en: Upper limit on the vertical axis.
+notes:
+  - tr: Siyah = void, kırmızı = overlap, yeşil = tanımsız bölge. Malzeme renkleri rastgele; sabitlemek için mat'a rgb yaz.
+    en: "Black = void, red = overlap, green = undefined region. Material colours are random; write rgb in the mat to fix them."
+  - tr: "-plot seçeneğiyle çalıştırınca Serpent yalnız resimleri çizip durur; -qp overlap aramadan hızlı çizer."
+    en: "Run with -plot and Serpent only draws the pictures and stops; -qp draws faster, without looking for overlaps."
+
+
+  - tr: n'inci plot card'ı [input]_geom[n].png dosyasına yazılır.
+    en: "The n-th plot card is written to [input]_geom[n].png."

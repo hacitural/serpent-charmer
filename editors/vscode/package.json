@@ -1,0 +1,459 @@
+{
+  "name": "serpent-charmer",
+  "displayName": "Serpent Charmer – Serpent 2 Language Support",
+  "description": "%extension.description%",
+  "version": "1.0.0",
+  "publisher": "hacitural",
+  "icon": "icons/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hacitural/serpent-charmer"
+  },
+  "bugs": {
+    "url": "https://github.com/hacitural/serpent-charmer/issues"
+  },
+  "preview": true,
+  "private": true,
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "serpent",
+    "serpent 2",
+    "monte carlo",
+    "neutronics",
+    "reactor physics",
+    "nuclear",
+    "neutron transport",
+    "burnup",
+    "language server"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onWebviewPanel:serpent.results",
+    "onWebviewPanel:serpent.guide"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "serpent",
+        "aliases": [
+          "Serpent",
+          "serpent"
+        ],
+        "extensions": [
+          ".sss",
+          ".sss2",
+          ".serp",
+          ".serpent"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/serpent-light.svg",
+          "dark": "./icons/serpent.svg"
+        }
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "seti-serpent",
+        "label": "Seti + Serpent",
+        "path": "./icons/seti-serpent-icon-theme.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "serpent",
+        "scopeName": "source.serpent",
+        "path": "./syntaxes/serpent.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Serpent Charmer",
+      "properties": {
+        "serpent.version": {
+          "type": "string",
+          "default": "2.1.30",
+          "description": "%setting.version%",
+          "order": 4
+        },
+        "serpent.inlayHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "%setting.inlayHints%",
+          "order": 5
+        },
+        "serpent.run.command": {
+          "type": "string",
+          "default": "serpent",
+          "scope": "machine",
+          "description": "%setting.run.command%",
+          "order": 1
+        },
+        "serpent.run.omp": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 0,
+          "description": "%setting.run.omp%",
+          "order": 2
+        },
+        "serpent.run.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "%setting.run.args%",
+          "order": 3
+        },
+        "serpent.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "tr",
+            "en"
+          ],
+          "enumDescriptions": [
+            "%setting.language.auto%",
+            "Türkçe",
+            "English"
+          ],
+          "default": "auto",
+          "description": "%setting.language%",
+          "order": 6
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "serpent.guide",
+        "title": "%command.guide%",
+        "category": "Serpent Charmer",
+        "icon": "$(book)"
+      },
+      {
+        "command": "serpent.shortcuts",
+        "title": "%command.shortcuts%",
+        "category": "Serpent Charmer",
+        "icon": "$(keyboard)"
+      },
+      {
+        "command": "serpent.walkthrough",
+        "title": "%command.walkthrough%",
+        "category": "Serpent Charmer",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "serpent.example",
+        "title": "%command.example%",
+        "category": "Serpent Charmer",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "serpent.settings",
+        "title": "%command.settings%",
+        "category": "Serpent Charmer",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "serpent.switchLanguage",
+        "title": "%command.switchLanguage%",
+        "category": "Serpent Charmer",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "serpent.setLanguage",
+        "title": "%command.setLanguage%",
+        "category": "Serpent Charmer",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "serpent.run",
+        "title": "%command.run%",
+        "category": "Serpent Charmer",
+        "icon": "$(play)"
+      },
+      {
+        "command": "serpent.check",
+        "title": "%command.check%",
+        "category": "Serpent Charmer",
+        "icon": "$(check)"
+      },
+      {
+        "command": "serpent.plot",
+        "title": "%command.plot%",
+        "category": "Serpent Charmer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "serpent.stop",
+        "title": "%command.stop%",
+        "category": "Serpent Charmer",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "serpent.omp",
+        "title": "%command.omp%",
+        "category": "Serpent Charmer",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "serpent.find",
+        "title": "%command.find%",
+        "category": "Serpent Charmer",
+        "icon": "$(search)"
+      },
+      {
+        "command": "serpent.lattice",
+        "title": "%command.lattice%",
+        "category": "Serpent Charmer",
+        "icon": "$(table)"
+      },
+      {
+        "command": "serpent.results",
+        "title": "%command.results%",
+        "category": "Serpent Charmer",
+        "icon": "$(graph-line)"
+      },
+      {
+        "command": "serpent.nextPlaceholder",
+        "title": "%command.nextPlaceholder%",
+        "category": "Serpent Charmer"
+      },
+      {
+        "command": "serpent.previousPlaceholder",
+        "title": "%command.previousPlaceholder%",
+        "category": "Serpent Charmer"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "serpent.run",
+          "when": "resourceLangId == serpent && !isInDiffEditor && !serpent.running",
+          "group": "1_run@1"
+        },
+        {
+          "command": "serpent.plot",
+          "when": "resourceLangId == serpent && !isInDiffEditor && !serpent.running",
+          "group": "1_run@2"
+        },
+        {
+          "command": "serpent.check",
+          "when": "resourceLangId == serpent && !isInDiffEditor && !serpent.running",
+          "group": "1_run@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "serpent.stop",
+          "when": "resourceLangId == serpent && !isInDiffEditor && serpent.running",
+          "group": "navigation@0"
+        },
+        {
+          "command": "serpent.omp",
+          "when": "resourceLangId == serpent && !isInDiffEditor",
+          "group": "navigation@1"
+        },
+        {
+          "command": "serpent.results",
+          "when": "!isInDiffEditor && (resourceLangId == serpent || resourceFilename =~ /_(res|dep|his\\d+|det\\d+)\\.m$/)",
+          "group": "navigation@2"
+        },
+        {
+          "command": "serpent.guide",
+          "when": "resourceLangId == serpent && !isInDiffEditor",
+          "group": "9_serpent@1"
+        },
+        {
+          "command": "serpent.shortcuts",
+          "when": "resourceLangId == serpent && !isInDiffEditor",
+          "group": "9_serpent@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "serpent.run",
+          "when": "editorLangId == serpent && !serpent.running"
+        },
+        {
+          "command": "serpent.plot",
+          "when": "editorLangId == serpent && !serpent.running"
+        },
+        {
+          "command": "serpent.check",
+          "when": "editorLangId == serpent && !serpent.running"
+        },
+        {
+          "command": "serpent.stop",
+          "when": "serpent.running"
+        },
+        {
+          "command": "serpent.lattice",
+          "when": "editorLangId == serpent"
+        },
+        {
+          "command": "serpent.nextPlaceholder",
+          "when": "editorLangId == serpent"
+        },
+        {
+          "command": "serpent.previousPlaceholder",
+          "when": "editorLangId == serpent"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "serpent.results",
+          "when": "resourceScheme == file && (explorerResourceIsFolder || resourceLangId == serpent || resourceFilename =~ /_(res|dep|his\\d+|det\\d+)\\.m$/)",
+          "group": "navigation@90"
+        }
+      ]
+    },
+    "taskDefinitions": [
+      {
+        "type": "serpent",
+        "properties": {
+          "mode": {
+            "type": "string"
+          }
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "serpent.setLanguage",
+        "key": "shift+alt+s",
+        "when": "editorTextFocus && !isInDiffEditor"
+      },
+      {
+        "command": "serpent.run",
+        "key": "f5",
+        "when": "editorTextFocus && editorLangId == serpent && !isInDiffEditor && !inDebugMode"
+      },
+      {
+        "command": "serpent.check",
+        "key": "ctrl+f5",
+        "when": "editorTextFocus && editorLangId == serpent && !isInDiffEditor && !inDebugMode"
+      },
+      {
+        "command": "serpent.plot",
+        "key": "alt+f5",
+        "when": "editorTextFocus && editorLangId == serpent && !isInDiffEditor && !inDebugMode"
+      },
+      {
+        "command": "serpent.stop",
+        "key": "shift+f5",
+        "when": "serpent.running && !inDebugMode"
+      },
+      {
+        "command": "serpent.results",
+        "key": "f9",
+        "when": "editorTextFocus && editorLangId == serpent && !isInDiffEditor && !inDebugMode"
+      },
+      {
+        "command": "serpent.nextPlaceholder",
+        "key": "alt+right",
+        "mac": "ctrl+alt+right",
+        "when": "editorTextFocus && editorLangId == serpent && serpent.hasPlaceholders"
+      },
+      {
+        "command": "serpent.previousPlaceholder",
+        "key": "alt+left",
+        "mac": "ctrl+alt+left",
+        "when": "editorTextFocus && editorLangId == serpent && serpent.hasPlaceholders"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "basla",
+        "title": "%tour.title%",
+        "description": "%tour.description%",
+        "icon": "icons/icon.png",
+        "steps": [
+          {
+            "id": "ac",
+            "title": "%tour.ac.title%",
+            "description": "%tour.ac.text%",
+            "media": {
+              "svg": "%tour.ac.picture%",
+              "altText": "%tour.ac.alt%"
+            },
+            "completionEvents": [
+              "onCommand:serpent.example",
+              "onLanguage:serpent"
+            ]
+          },
+          {
+            "id": "yaz",
+            "title": "%tour.yaz.title%",
+            "description": "%tour.yaz.text%",
+            "media": {
+              "svg": "%tour.yaz.picture%",
+              "altText": "%tour.yaz.alt%"
+            },
+            "completionEvents": [
+              "onCommand:serpent.nextPlaceholder",
+              "onCommand:serpent.shortcuts"
+            ]
+          },
+          {
+            "id": "hata",
+            "title": "%tour.hata.title%",
+            "description": "%tour.hata.text%",
+            "media": {
+              "svg": "%tour.hata.picture%",
+              "altText": "%tour.hata.alt%"
+            },
+            "completionEvents": [
+              "onCommand:workbench.actions.view.problems"
+            ]
+          },
+          {
+            "id": "calistir",
+            "title": "%tour.calistir.title%",
+            "description": "%tour.calistir.text%",
+            "media": {
+              "svg": "%tour.calistir.picture%",
+              "altText": "%tour.calistir.alt%"
+            },
+            "completionEvents": [
+              "onCommand:serpent.run",
+              "onCommand:serpent.check",
+              "onCommand:serpent.plot",
+              "onSettingChanged:serpent.run.command"
+            ]
+          },
+          {
+            "id": "sonuc",
+            "title": "%tour.sonuc.title%",
+            "description": "%tour.sonuc.text%",
+            "media": {
+              "svg": "%tour.sonuc.picture%",
+              "altText": "%tour.sonuc.alt%"
+            },
+            "completionEvents": [
+              "onCommand:serpent.results"
+            ]
+          },
+          {
+            "id": "kilavuz",
+            "title": "%tour.kilavuz.title%",
+            "description": "%tour.kilavuz.text%",
+            "media": {
+              "svg": "%tour.kilavuz.picture%",
+              "altText": "%tour.kilavuz.alt%"
+            },
+            "completionEvents": [
+              "onCommand:serpent.guide"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

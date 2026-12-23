@@ -1,0 +1,42 @@
+card: set dbrc
+summary:
+  tr: "Epithermal enerjide ağır nuclide'lardan (ör. U-238) saçılmayı, resonance'ları hesaba katarak düzeltir (DBRC)."
+  en: Corrects scattering from heavy nuclides (e.g. U-238) at epithermal energies by taking the resonances into account (DBRC).
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_dbrc
+forms:
+  - syntax: "set dbrc Emin Emax NUC1 [NUC2 ...]"
+    example: |
+      set dbrc Emin Emax NUC1 NUC2 ...   % NUC: 0 K tablosu
+    exampleEn: |
+      set dbrc Emin Emax NUC1 NUC2 ...   % NUC: 0 K table
+    params:
+      - name: Emin
+        type: real
+        unit: MeV
+        brief: { tr: "düzeltmenin başladığı enerji, MeV", en: "energy where the correction starts, MeV" }
+        description:
+          tr: Düzeltmenin uygulandığı en düşük enerji.
+          en: The lowest energy the correction is applied at.
+        rules:
+          - tr: "MeV cinsinden: 1 eV = 1E-6."
+            en: "In MeV: 1 eV = 1E-6."
+      - name: Emax
+        type: real
+        unit: MeV
+        brief: { tr: "düzeltmenin bittiği enerji, MeV", en: "energy where the correction ends, MeV" }
+        description:
+          tr: Düzeltmenin uygulandığı en yüksek enerji.
+          en: The highest energy the correction is applied at.
+    repeat:
+      min: 1
+      params:
+        - name: NUC
+          type: nuclide
+          brief: { tr: "nuclide'ın 0 K tablosu, ör. 92238.00c", en: "the 0 K table of the nuclide, e.g. 92238.00c" }
+          hint: { tr: "0 K tablosu, ör. 92238.00c", en: "0 K table, e.g. 92238.00c" }
+          description:
+            tr: Düzeltilecek nuclide'ın 0 K'deki tablosu. Malzemede kullandığın sıcak tablo değil.
+            en: "The 0 K table of the nuclide to correct, not the hot table used in the material."
+notes:
+  - tr: Kütüphanede 0 K tablosu yoksa ya da başka sıcaklıkta tablo yazılırsa Serpent durur.
+    en: Serpent stops if the library has no 0 K table or a table at another temperature is given.

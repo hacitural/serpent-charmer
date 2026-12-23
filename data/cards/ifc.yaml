@@ -1,0 +1,60 @@
+card: ifc
+summary:
+  tr: "Dışarıdan sıcaklık ve yoğunluk dağılımı okur (multi-physics interface). Termal-hidrolik kodla coupled hesap için."
+  en: Reads a temperature and density distribution from outside (multi-physics interface). For calculations coupled with a thermal-hydraulics code.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#ifc_.28interface_file.29
+forms:
+  - syntax: "ifc \"FILE\""
+    example: |
+      ifc "FILE"
+    params:
+      - name: FILE
+        type: path
+        brief: { tr: "interface dosyasının yolu, tırnak içinde", en: "path of the interface file, in quotes" }
+        hint: { tr: "interface dosyasının yolu", en: "path of the interface file" }
+        wiki: https://serpent.vtt.fi/mediawiki/index.php/Coupled_multi-physics_calculations
+        description:
+          tr: Interface dosyası. Sıcaklık ve yoğunluk buradan okunur; istenirse güç dağılımı geri yazılır. Dosyanın biçimi wiki'de.
+          en: >-
+            Interface file. Temperature and density are read from it; the power
+            distribution is written back if asked for. The file format is in the wiki.
+
+    options:
+      - key: setmat
+        rare: true
+        brief: { tr: "birden çok malzemeye bağlar", en: "links it to several materials" }
+        params:
+          - { name: NMAT, type: int, description: { tr: "Malzeme sayısı.", en: "Number of materials." } }
+        rest: &mat
+          name: MAT
+          type: ref
+          refers: [mat]
+          description:
+            tr: Interface'e bağlanan malzeme.
+            en: A material linked to the interface.
+        description:
+          tr: Aynı interface'i birden çok malzemeye bağlar (2.1.31'e kadarki ad; sonra setinmat).
+          en: Links the same interface to several materials (the name used up to 2.1.31; setinmat after that).
+      - key: setinmat
+        rare: true
+        brief: { tr: "sıcaklık ve yoğunluğu alan malzemeler", en: "materials that receive temperature and density" }
+        since: "2.1.32"
+        params:
+          - { name: NMAT, type: int, description: { tr: "Malzeme sayısı.", en: "Number of materials." } }
+        rest: *mat
+        description:
+          tr: Sıcaklık ve yoğunluğu bu interface'ten alan malzemeler.
+          en: Materials that take their temperature and density from this interface.
+      - key: setoutmat
+        rare: true
+        brief: { tr: "güç çıktısının toplandığı malzemeler", en: "materials the power output is collected from" }
+        since: "2.2"
+        params:
+          - { name: NMAT, type: int, description: { tr: "Malzeme sayısı.", en: "Number of materials." } }
+        rest: *mat
+        description:
+          tr: Power çıktısının toplandığı malzemeler.
+          en: Materials the power output is collected from.
+notes:
+  - tr: Birden çok malzeme bağlanırsa dosyadaki yoğunluklar 0–1 arası çarpan (density factor) olarak verilir.
+    en: "When several materials are linked, densities in the file are given as factors between 0 and 1 (density factors)."

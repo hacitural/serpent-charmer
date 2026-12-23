@@ -1,0 +1,30 @@
+card: set gcu
+summary:
+  tr: "Group constant'ların hangi universe'ler için üretileceğini seçer. Yazılmazsa kök universe (0) için üretilir."
+  en: Selects the universes in which group constants are generated. Without it they are generated for the root universe (0).
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_gcu
+forms:
+  - syntax: "set gcu UNI1 [UNI2 ...]"
+    example: |
+      set gcu UNI1 UNI2 ...   % kapatmak için: set gcu -1
+    exampleEn: |
+      set gcu UNI1 UNI2 ...   % to turn it off: set gcu -1
+    params: []
+    repeat:
+      min: 1
+      params:
+        - name: UNI
+          type: ref
+          refers: [uni]
+          brief: { tr: "group constant istenen universe; -1 = hiç üretme", en: "universe to generate group constants in; -1 = none at all" }
+          hint: { tr: "universe adı, ya da kapatmak için -1", en: "universe name, or -1 to turn it off" }
+          values:
+            - { value: -1, description: { tr: "Group constant üretimini kapatır. Tek başına yazılır.", en: "Turns group constant generation off. Written alone." } }
+          description:
+            tr: Group constant'ların üretileceği universe, ör. bir assembly'yi dolduran universe. Her universe için ayrı sonuç çıkar.
+            en: "The universe in which group constants are generated, e.g. the one that fills an assembly. Each universe gets its own results."
+notes:
+  - tr: Group constant'lara ihtiyacın yoksa set gcu -1 yaz; hesap hızlanabilir.
+    en: If you do not need group constants write set gcu -1; the calculation may run faster.
+  - tr: Sonuçlar _res.m dosyasındadır; enerji grupları set nfg ile seçilir.
+    en: Results are in the _res.m file; the energy groups are chosen with set nfg.

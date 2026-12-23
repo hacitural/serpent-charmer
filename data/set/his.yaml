@@ -1,0 +1,30 @@
+card: set his
+summary:
+  tr: "keff ve fission source entropy'nin her batch'teki değerini ayrı bir _his dosyasına yazdırır. Source'un yakınsadığını görmek için."
+  en: Writes keff and the fission source entropy of every batch to a separate _his file. For seeing whether the source has converged.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_his
+forms:
+  - syntax: "set his OPT"
+    example: |
+      set his OPT   % 1: yaz, 0: yazma
+    exampleEn: |
+      set his OPT   % 1: write, 0: do not write
+    params:
+      - &opt
+        name: OPT
+        type: enum
+        brief: { tr: "1 = yaz, 0 = yazma", en: "1 = write, 0 = do not write" }
+        default: 0
+        values:
+          - { value: 1, description: { tr: "Açık.", en: "On." } }
+          - { value: 0, description: { tr: "Kapalı (varsayılan).", en: "Off (default)." } }
+          - { value: "yes", description: { tr: "1 ile aynı.", en: "Same as 1." } }
+          - { value: "no", description: { tr: "0 ile aynı.", en: "Same as 0." } }
+        description:
+          tr: Batch geçmişinin yazılıp yazılmayacağı.
+          en: Whether the batch history is written.
+notes:
+  - tr: Entropy inaktif generation'lar bitmeden düzleşmeli; düzleşmiyorsa set pop'ta NSKIP'i artır.
+    en: "The entropy should level off before the inactive generations end; if it does not, increase NSKIP in set pop."
+  - tr: Shannon entropy hesabı da açılır; mesh'i set entr ile ayarlanır.
+    en: This also turns on the Shannon entropy calculation; its mesh is set with set entr.

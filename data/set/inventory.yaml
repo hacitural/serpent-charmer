@@ -1,0 +1,89 @@
+card: set inventory
+summary:
+  tr: "Burnup çıktısında (_dep.m) hangi nuclide ve element'lerin yer alacağını seçer."
+  en: Selects the nuclides and elements that appear in the burnup output (_dep.m).
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_inventory
+forms:
+  - syntax: 'set inventory top N PARA'
+    example: |
+      set inventory top N PARA   % PARA'sı en yüksek N nuclide, ör. activity
+    exampleEn: |
+      set inventory top N PARA   % the N nuclides with the highest PARA, e.g. activity
+    summary:
+      tr: Bir sonuca (aktivite, decay heat...) en çok katkı yapanları listelemek için.
+      en: "To list those that contribute most to a result (activity, decay heat...)."
+    match:
+      - index: 0
+        values: [top]
+    params:
+      - name: top
+        type: keyword
+        values:
+          - { value: top, description: { tr: "En çok katkı yapanları yaz.", en: "Write the largest contributors." } }
+        description:
+          tr: En çok katkı yapanları yaz.
+          en: Write the largest contributors.
+      - name: N
+        type: int
+        brief: { tr: "kaç nuclide listelensin", en: "how many nuclides to list" }
+        hint: { tr: "kaç nuclide", en: "number of nuclides" }
+        description:
+          tr: Kaç nuclide listeleneceği. Katkı zamanla değiştiği için çıktıda daha fazlası olabilir.
+          en: "Number of nuclides to list. The output may hold more, because contributions change with time."
+      - name: PARA
+        type: enum
+        brief: { tr: "neye göre sıralansın: activity, dh (decay heat), mass...", en: "what to rank by: activity, dh (decay heat), mass..." }
+        hint: { tr: "ölçüt, ör. activity, dh, mass", en: "quantity, e.g. activity, dh, mass" }
+        values:
+          - { value: mass, description: { tr: "Kütle.", en: "Mass." } }
+          - { value: activity, description: { tr: "Aktivite.", en: "Activity." } }
+          - { value: dh, description: { tr: "Decay heat.", en: "Decay heat." } }
+          - { value: sf, description: { tr: "Spontaneous fission.", en: "Spontaneous fission." } }
+          - { value: gsrc, description: { tr: "Gamma kaynağı.", en: "Gamma source." } }
+          - { value: ingtox, description: { tr: "Yutma toksisitesi.", en: "Ingestion toxicity." } }
+          - { value: inhtox, description: { tr: "Soluma toksisitesi.", en: "Inhalation toxicity." } }
+        description:
+          tr: Katkının neye göre sıralanacağı.
+          en: The quantity contributions are ranked by.
+  - syntax: 'set inventory ID1 ID2 ...'
+    example: |
+      set inventory ID1 ID2 ...   % nuclide ya da grup, ör. actinides
+    exampleEn: |
+      set inventory ID1 ID2 ...   % nuclide or group, e.g. actinides
+    summary:
+      tr: Belli nuclide'ları, element'leri ya da hazır bir listeyi yazdırmak için.
+      en: "To write particular nuclides, elements or a predefined list."
+    params: []
+    repeat:
+      min: 1
+      params:
+        - name: ID
+          brief: { tr: "nuclide (U-235), element (U) ya da hazır liste (actinides)", en: "nuclide (U-235), element (U) or predefined list (actinides)" }
+          rules:
+            - tr: "U-235 gibi adıyla yazmak yeterli. Sayıyla: Z×10000 + A×10, ör. 922350; son hane isomeric state (Am-242m = 952421)."
+              en: "A name such as U-235 is enough. As a number: Z×10000 + A×10, e.g. 922350; the last digit is the isomeric state (Am-242m = 952421)."
+          type: string
+          hint: { tr: "nuclide, ör. U-235, ya da hazır liste, ör. actinides", en: "nuclide, e.g. U-235, or a predefined list, e.g. actinides" }
+          values:
+            - { value: all, description: { tr: "Bütün nuclide'lar.", en: "All nuclides." } }
+            - { value: actinides, description: { tr: "Aktinitler (Z > 88).", en: "Actinides (Z > 88)." } }
+            - { value: minoractinides, description: { tr: "Minör aktinitler (Th, U ve Pu hariç).", en: "Minor actinides (without Th, U and Pu)." } }
+            - { value: lanthanides, description: { tr: "Lantanitler.", en: "Lanthanides." } }
+            - { value: burnupcredit, description: { tr: "Burnup credit analizinde kullanılanlar.", en: "Those used in burnup credit analysis." } }
+            - { value: burnupindicators, description: { tr: "Burnup göstergeleri.", en: "Burnup indicators." } }
+            - { value: longterm, description: { tr: "Uzun dönem atık analizi.", en: "Long-term waste analysis." } }
+            - { value: accident, description: { tr: "Kaza koşulunda önemli olanlar.", en: "Those that matter in accident conditions." } }
+            - { value: cosi6, description: { tr: "COSI6 listesi.", en: "COSI6 list." } }
+            - { value: fp, since: "2.2", description: { tr: "Fission ürünleri.", en: "Fission products." } }
+            - { value: dp, since: "2.2", description: { tr: "Aktinit bozunma ürünleri.", en: "Actinide decay products." } }
+            - { value: ng, since: "2.2", description: { tr: "Soy gazlar.", en: "Noble gases." } }
+          description:
+            tr: >-
+              Nuclide (U-235 ya da 922350), element (U ya da 92) veya hazır liste
+              adı. Element yazılırsa bütün izotoplarının toplamı çıkar.
+            en: >-
+              Nuclide (U-235 or 922350), element (U or 92) or the name of a predefined
+              list. An element gives the sum of all its isotopes.
+notes:
+  - tr: top yazımı -rdep komut satırı seçeneğiyle çalışmaz.
+    en: The top form does not work with the -rdep command line option.

@@ -1,0 +1,12 @@
+% Test input written for serpent-lsp (not a real model); a and b share common.sss
+set acelib "other.xsdata"
+include "common.sss"
+set pop 100 10 10
+mat own -2 1001.06c 1
+mat bonly -2 1001.06c 1
+pin b1
+own 0.3
+coolant
+cell b2 0 fill b1 -edge
+cell b3 0 fill rod -edge
+cell b4 0 bonly edge

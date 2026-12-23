@@ -1,0 +1,38 @@
+card: surf
+summary:
+  tr: "Yüzey tanımlar: silindir, düzlem, küre, kare prizma... cell'lerin sınırları bunlarla çizilir."
+  en: "Defines a surface: cylinder, plane, sphere, square prism... The boundaries of cells are drawn with them."
+source: https://serpent.vtt.fi/mediawiki/index.php/Surface_types
+forms:
+  - syntax: "surf NAME TYPE PARAM1 PARAM2 ..."
+    example: |
+      surf NAME TYPE PARAM1 PARAM2 ...   % PARAM'lar TYPE'a göre değişir
+    exampleEn: |
+      surf NAME TYPE PARAM1 PARAM2 ...   % the PARAMs depend on TYPE
+    params:
+      - name: NAME
+        type: name
+        brief: { tr: "surface'e verdiğin ad", en: "your name for the surface" }
+        hint: { tr: "surface adı", en: "surface name" }
+        defines: surf
+        description:
+          tr: Surface'in adı. cell card'larında bu adla çağrılır.
+          en: Name of the surface. cell cards refer to it by this name.
+      - name: TYPE
+        type: surface-type
+        brief: { tr: "yüzeyin şekli, ör. cyl, sqc, pz. Arkasından o şeklin ölçüleri gelir", en: "shape of the surface, e.g. cyl, sqc, pz. Its sizes follow" }
+        hint: { tr: "surface tipi, ör. cyl, sqc, pz", en: "surface type, e.g. cyl, sqc, pz" }
+        description:
+          tr: >-
+            Yüzeyin şekli (cyl, pz, sqc, hexyc...). Arkasından gelen sayılar bu
+            tipe göre değişir; tipin üstüne gelince hangi sayıların yazılacağı görünür.
+          en: >-
+            Shape of the surface (cyl, pz, sqc, hexyc...). The numbers after it depend
+            on the type; hover over the type to see which ones to write.
+notes:
+  - tr: Bütün ölçüler cm.
+    en: All sizes are in cm.
+  - tr: "cell içinde -s1 surface'in içi (negatif tarafı), s1 dışıdır."
+    en: "In a cell, -s1 is the inside of the surface (its negative side) and s1 the outside."
+  - tr: Bir surface'i kaydırmak ya da döndürmek için trans S kullanılır.
+    en: Use trans S to move or rotate a surface.

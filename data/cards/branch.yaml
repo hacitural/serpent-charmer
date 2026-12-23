@@ -1,0 +1,179 @@
+card: branch
+summary:
+  tr: "Burnup hesabının bir noktasında denenecek değişikliği tanımlar: başka bor, sıcaklık, yoğunluk ya da control rod konumu. coef card'ı bu adları kullanır."
+  en: >-
+    Defines a change to try at a point of the burnup calculation: another boron content,
+    temperature, density or control rod position. The coef card uses these names.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#branch_.28branch_definition.29
+forms:
+  - syntax: "branch NAME [options]"
+    example: |
+      branch NAME
+        repm MAT1 MAT2         % MAT1 yerine MAT2
+        stp MAT DENS TEMP      % yeni yoğunluk ve sıcaklık
+    exampleEn: |
+      branch NAME
+        repm MAT1 MAT2         % MAT2 in place of MAT1
+        stp MAT DENS TEMP      % new density and temperature
+    params:
+      - name: NAME
+        type: name
+        defines: branch
+        brief: { tr: "branch'e verdiğin ad; coef bu adı kullanır", en: "your name for the branch; coef uses it" }
+        hint: { tr: "branch adı", en: "branch name" }
+        description:
+          tr: Branch'in adı. Ardından hiçbir şey yazılmazsa nominal durumu gösterir.
+          en: "Name of the branch. With nothing written after it, it is the nominal state."
+    options:
+      - key: repm
+        repeatable: true
+        brief: { tr: "bir malzemenin yerine başkasını koyar (ör. bor değişimi)", en: "puts another material in place of one (e.g. a boron change)" }
+        example: repm MAT1 MAT2   % MAT1 yerine MAT2
+        exampleEn: "repm MAT1 MAT2   % MAT2 in place of MAT1"
+        params:
+          - { name: MAT1, type: ref, refers: [mat], description: { tr: "Geometride olan, değiştirilecek malzeme.", en: "The material in the geometry to replace." } }
+          - { name: MAT2, type: ref, refers: [mat], description: { tr: "Yerine geçecek malzeme. Geometride başka yerde kullanılamaz, yoksa Serpent durur.", en: "The material that takes its place. It cannot be used elsewhere in the geometry, or Serpent stops." } }
+        description:
+          tr: Bir malzemeyi başkasıyla değiştirir. MAT1, mix'lerin içinde de değişir; bu yüzden MAT2, MAT1'i içeren bir mix olamaz.
+          en: "Replaces a material with another one. MAT1 is also replaced inside mixes, so MAT2 cannot be a mix that contains MAT1."
+      - key: repu
+        repeatable: true
+        brief: { tr: "bir universe'ün yerine başkasını koyar (ör. 2D'de control rod)", en: "puts another universe in place of one (e.g. a control rod in 2D)" }
+        example: repu UNI1 UNI2   % UNI1 yerine UNI2
+        exampleEn: "repu UNI1 UNI2   % UNI2 in place of UNI1"
+        params:
+          - { name: UNI1, type: ref, refers: [uni], description: { tr: "Değiştirilecek universe, ör. boş guide tube.", en: "The universe to replace, e.g. an empty guide tube." } }
+          - { name: UNI2, type: ref, refers: [uni], description: { tr: "Yerine geçecek universe, ör. rod'lu guide tube.", en: "The universe that takes its place, e.g. a guide tube with a rod in it." } }
+        description:
+          tr: Bir universe'ü başkasıyla değiştirir.
+          en: Replaces a universe with another one.
+      - key: stp
+        repeatable: true
+        brief: { tr: "malzemenin yoğunluğunu ve sıcaklığını değiştirir", en: "changes the density and temperature of a material" }
+        example: stp MAT DENS TEMP THERM1 SABL1 SABH1   % son üçü yalnız moder'li malzemede
+        exampleEn: "stp MAT DENS TEMP THERM1 SABL1 SABH1   % the last three only for a material with moder"
+        params:
+          - { name: MAT, type: ref, refers: [mat], description: { tr: "Değiştirilecek malzeme.", en: "The material to change." } }
+          - name: DENS
+            type: real
+            means:
+              - { write: -0.7, text: { tr: "{} g/cm³", en: "{} g/cm³" } }
+              - { write: 0.07, text: { tr: "{} atom/(b·cm)", en: "{} atoms/(b·cm)" } }
+            values:
+              - { value: sum, description: { tr: "Nuclide yoğunluklarının toplamı.", en: "Sum of the nuclide densities." } }
+              - { value: original, since: "2.2.1", description: { tr: "Yoğunluğu değiştirme.", en: "Leave the density as it is." } }
+            description:
+              tr: Yeni yoğunluk. Eksi g/cm³, artı atom/(b·cm).
+              en: "New density. Negative is g/cm³, positive is atoms/(b·cm)."
+          - name: TEMP
+            type: real
+            unit: K
+            values:
+              - { value: -1, description: { tr: "Sıcaklığı değiştirme.", en: "Leave the temperature as it is." } }
+            description:
+              tr: Yeni sıcaklık; -1 yazarsan sıcaklık değişmez.
+              en: New temperature; with -1 it does not change.
+          - { name: THERM1, type: ref, refers: [therm], required: false, description: { tr: "Malzemenin moder ile bağlandığı therm adı. Yalnız böyle malzemelerde yazılır.", en: "Name of the therm that moder ties to the material. Only written for such materials." } }
+          - { name: SABL1, type: string, required: false, description: { tr: "Yeni sıcaklığın altındaki S(α,β) tablosu.", en: "The S(α,β) table below the new temperature." } }
+          - { name: SABH1, type: string, required: false, description: { tr: "Yeni sıcaklığın üstündeki S(α,β) tablosu.", en: "The S(α,β) table above the new temperature." } }
+        rest:
+          name: THERM_SABL_SABH
+          type: string
+          description:
+            tr: Başka therm verileri; her biri üç değer (therm adı, alt tablo, üst tablo).
+            en: "Further therm data, three values each (therm name, lower table, upper table)."
+        description:
+          tr: Malzemenin yoğunluğunu ve sıcaklığını değiştirir. Cross section'lar yeni sıcaklığa Doppler ile, S(α,β) iki tablo arasında interpolasyonla getirilir.
+          en: >-
+            Changes the density and temperature of a material. Cross sections are
+            Doppler-broadened to the new temperature; S(α,β) is interpolated between the
+            two tables.
+      - key: tra
+        repeatable: true
+        brief: { tr: "bir parçayı taşır ya da döndürür (ör. 3D'de control rod)", en: "moves or rotates a part (e.g. a control rod in 3D)" }
+        example: tra TGT TRANS
+        params:
+          - { name: TGT, type: ref, refers: [uni, surf, cell], description: { tr: "Taşınacak universe, surface ya da cell.", en: "The universe, surface or cell to move." } }
+          - { name: TRANS, type: string, description: { tr: "Uygulanacak trans card'ının adı (tip harfinden sonraki değer).", en: "Name of the trans card to apply (the value after its type letter)." } }
+        description:
+          tr: Bir parçaya trans card'ındaki dönüşümü uygular.
+          en: Applies the transformation of a trans card to a part.
+      - key: xenon
+        brief: { tr: "0 yazarsan Xe-135 sıfırlanır", en: "0 sets Xe-135 to zero" }
+        example: 'xenon OPT   % 0: sıfırla'
+        exampleEn: "xenon OPT   % 0: set to zero"
+        params:
+          - &poison
+            name: OPT
+            type: enum
+            values:
+              - { value: 0, description: { tr: "Sıfırla.", en: "Set to zero." } }
+              - { value: 1, description: { tr: "Restart dosyasındaki değeri kullan (varsayılan).", en: "Use the value in the restart file (default)." } }
+            description:
+              tr: 0 sıfırlar, 1 restart dosyasındaki değeri kullanır.
+              en: "0 sets it to zero, 1 uses the value in the restart file."
+        description:
+          tr: Branch'te Xe-135'in ne olacağı.
+          en: What happens to Xe-135 in the branch.
+      - key: samarium
+        brief: { tr: "0 yazarsan Sm-149 sıfırlanır", en: "0 sets Sm-149 to zero" }
+        example: 'samarium OPT   % 0: sıfırla'
+        exampleEn: "samarium OPT   % 0: set to zero"
+        params:
+          - *poison
+        description:
+          tr: Branch'te Sm-149'un ne olacağı.
+          en: What happens to Sm-149 in the branch.
+      - key: norm
+        rare: true
+        brief: { tr: "gücü bir çarpanla değiştirir", en: "scales the power by a factor" }
+        since: "2.2"
+        params:
+          - { name: NSF, type: real, description: { tr: "Normalizasyonun çarpılacağı sayı.", en: "The number the normalization is multiplied by." } }
+        description:
+          tr: Gücü (normalizasyonu) bu çarpanla değiştirir.
+          en: Multiplies the power (the normalization) by this factor.
+      - key: gcu
+        rare: true
+        brief: { tr: "group constant universe'ünü değiştirir", en: "changes the group constant universe" }
+        since: "2.2"
+        params:
+          - { name: UNI, type: ref, refers: [uni], description: { tr: "Group constant'ların üretileceği yeni universe.", en: "The new universe in which group constants are generated." } }
+        description:
+          tr: Group constant universe'ünü değiştirir. set gcu'da tek universe varsa çalışır.
+          en: Changes the group constant universe. Works when set gcu has a single universe.
+      - key: reptrc
+        rare: true
+        brief: { tr: "transport correction dosyasını değiştirir", en: "changes the transport correction file" }
+        since: "2.2"
+        params:
+          - { name: FILE1, type: path, description: { tr: "Değiştirilecek transport correction dosyası.", en: "The transport correction file to replace." } }
+          - { name: FILE2, type: path, description: { tr: "Yerine geçecek dosya.", en: "The file that takes its place." } }
+        description:
+          tr: Transport correction dosyasını (set trc) değiştirir.
+          en: Changes the transport correction file (set trc).
+      - key: var
+        repeatable: true
+        brief: { tr: "çıktıya not düşer (ör. bor değeri)", en: "adds a note to the output (e.g. the boron content)" }
+        example: var VNAME VAL
+        params:
+          - { name: VNAME, type: string, description: { tr: "Değişkenin adı.", en: "Name of the variable." } }
+          - { name: VAL, type: string, description: { tr: "Değeri.", en: "Its value." } }
+        description:
+          tr: Çıktı dosyasına ad ve değer yazar. Hesabı etkilemez; sonuçları işlerken hangi durum olduğunu bilmek içindir.
+          en: >-
+            Writes a name and a value to the output file. It does not affect the
+            calculation; it tells you which state a result belongs to when you process
+            the results.
+      - key: incl
+        rare: true
+        brief: { tr: "ek bir input dosyası katar", en: "adds another input file" }
+        since: "2.2"
+        params:
+          - { name: MODFILE, type: path, description: { tr: "Eklenecek input dosyası.", en: "The input file to add." } }
+        description:
+          tr: Bu branch'te input'a ek bir dosya katar.
+          en: Adds a file to the input in this branch.
+notes:
+  - tr: Aynı branch'te birden çok değişiklik yazılabilir.
+    en: One branch can hold several changes.

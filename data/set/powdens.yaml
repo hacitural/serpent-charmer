@@ -1,0 +1,34 @@
+card: set powdens
+summary:
+  tr: "Gücü ağır metal başına verir. Flux, reaction rate ve burnup bu güce göre ölçeklenir."
+  en: "Gives the power per heavy metal. Flux, reaction rates and burnup are scaled to it."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_powdens
+forms:
+  - syntax: "set powdens PDE [MAT]"
+    example: |
+      set powdens PDE   % kW/g
+    params:
+      - name: PDE
+        brief: { tr: "gram ağır metal başına güç, kW/g", en: "power per gram of heavy metal, kW/g" }
+        rules:
+          - tr: "Toplam güç / ağır metal (U, Pu) kütlesi. 40 W/g = 0.04."
+            en: "Total power / mass of heavy metal (U, Pu). 40 W/g = 0.04."
+        type: real
+        unit: kW/g
+        description:
+          tr: Güç yoğunluğu (ağır metal başına).
+          en: Power density (per heavy metal).
+      - name: MAT
+        brief: { tr: "yalnız bu malzeme için", en: "only for this material" }
+        type: ref
+
+        refers: [mat]
+        required: false
+        description:
+          tr: Gücün üretildiği malzeme. Yazılmazsa tüm sistem için geçerli.
+          en: "The material that produces the power. Without it, the whole system."
+notes:
+  - tr: "Hiç güç yazılmazsa sonuçlar gerçek güce göre değil, kaybolan bir nötron başına çıkar."
+    en: "If no power is given, results are per neutron lost, not for a real power level."
+  - tr: "Normalizasyon seçeneklerinden yalnız biri yazılır (power, powdens, flux, srcrate...)."
+    en: "Only one normalization option is written (power, powdens, flux, srcrate...)."

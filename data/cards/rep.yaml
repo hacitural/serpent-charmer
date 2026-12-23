@@ -1,0 +1,72 @@
+card: rep
+summary:
+  tr: "Burnup adımları arasında ya da sırasında malzeme taşır veya değiştirir (reprocessing): yakıt yenileme, rod değiştirme, MSR'da sürekli akış. dep pro ile çalıştırılır."
+  en: >-
+    Moves or replaces materials between or during burnup steps (reprocessing):
+    refuelling, changing a rod, continuous flow in an MSR. Run with dep pro.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#rep_.28reprocessor_definition.29
+forms:
+  - syntax: "rep NAME [rc SRC TGT MFLOW MODE] [rm MAT1 MAT2] [ru UNI1 UNI2]"
+    example: |
+      rep NAME
+        ru UNI1 UNI2   % UNI1 yerine UNI2
+    exampleEn: |
+      rep NAME
+        ru UNI1 UNI2   % UNI2 in place of UNI1
+    params:
+      - name: NAME
+        type: name
+        defines: rep
+        brief: { tr: "reprocessor'a verdiğin ad; dep pro bu adı kullanır", en: "your name for the reprocessor; dep pro uses it" }
+        hint: { tr: "reprocessor adı", en: "reprocessor name" }
+        description:
+          tr: "Reprocessor'ın adı. dep pro bu adı kullanır."
+          en: Name of the reprocessor. dep pro uses it.
+    options:
+      - key: rc
+        repeatable: true
+        brief: { tr: "bir malzemeden diğerine sürekli akış", en: "continuous flow from one material to another" }
+        example: rc SRC TGT MFLOW MODE
+        params:
+          - { name: SRC, type: ref, refers: [mat], description: { tr: "Akışın çıktığı malzeme.", en: "The material the flow leaves." } }
+          - { name: TGT, type: ref, refers: [mat], description: { tr: "Akışın gittiği malzeme.", en: "The material the flow goes to." } }
+          - { name: MFLOW, type: string, description: { tr: "Akışı veren mflow card'ının adı.", en: "Name of the mflow card that gives the flow." } }
+          - name: MODE
+            type: enum
+            values:
+              - { value: 0, description: { tr: "Kaynak azalmaz; hedefe hep başlangıçtaki miktara göre eklenir.", en: "The source does not decrease; the target always gains according to the initial amount." } }
+              - { value: 1, description: { tr: "Kaynaktan o anki miktarla orantılı çıkar, hedefe eklenir.", en: "Leaves the source in proportion to its current amount and is added to the target." } }
+              - { value: 2, description: { tr: "Kaynaktan adım başındaki miktarla orantılı çıkar, hedefe eklenir.", en: "Leaves the source in proportion to its amount at the start of the step and is added to the target." } }
+            description:
+              tr: Akışın burnup denklemlerine nasıl katılacağı.
+              en: How the flow enters the burnup equations.
+        description:
+          tr: Bir malzemeden diğerine sürekli akış. Hangi nuclide'ların ne hızda taşınacağını mflow card'ı verir.
+          en: Continuous flow from one material to another. The mflow card says which nuclides move and how fast.
+      - key: rm
+        repeatable: true
+        brief: { tr: "adımda bir malzemeyi başkasıyla değiştirir", en: "replaces a material with another one at the step" }
+        example: rm MAT1 MAT2   % MAT1 yerine MAT2
+        exampleEn: "rm MAT1 MAT2   % MAT2 in place of MAT1"
+        params:
+          - { name: MAT1, type: ref, refers: [mat], description: { tr: "Değiştirilecek malzeme.", en: "The material to change." } }
+          - { name: MAT2, type: ref, refers: [mat], description: { tr: "Yerine geçecek malzeme.", en: "The material that takes its place." } }
+        description:
+          tr: Bir malzemeyi başkasıyla değiştirir.
+          en: Replaces a material with another one.
+      - key: ru
+        repeatable: true
+        brief: { tr: "adımda bir universe'ü başkasıyla değiştirir", en: "replaces a universe with another one at the step" }
+        example: ru UNI1 UNI2   % UNI1 yerine UNI2
+        exampleEn: "ru UNI1 UNI2   % UNI2 in place of UNI1"
+        params:
+          - { name: UNI1, type: ref, refers: [uni], description: { tr: "Değiştirilecek universe.", en: "The universe to replace." } }
+          - { name: UNI2, type: ref, refers: [uni], description: { tr: "Yerine geçecek universe.", en: "The universe that takes its place." } }
+        description:
+          tr: Bir universe'ü başkasıyla değiştirir.
+          en: Replaces a universe with another one.
+notes:
+  - tr: "Çalışması için adımlar dep pro ile verilir: dep pro REP STYPE STEP1 ..."
+    en: "For it to work, give the steps with dep pro: dep pro REP STYPE STEP1 ..."
+  - tr: Bu card'ı 2.1.30 da tanır, ama ayrıntıları yalnız daha yeni sürümün kılavuzunda yazıyor.
+    en: "2.1.30 also knows this card, but its details are only in the manual of newer versions."

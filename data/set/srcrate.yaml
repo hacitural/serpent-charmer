@@ -1,0 +1,24 @@
+card: set srcrate
+summary:
+  tr: "Sonuçları kaynağın saniyedeki parçacık sayısına göre ölçekler. Dış kaynaklı (set nps) hesapta kullanılır."
+  en: Scales the results to the number of source particles per second. Used in external source (set nps) calculations.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_srcrate
+forms:
+  - syntax: 'set srcrate S'
+    example: |
+      set srcrate S   % saniyede S parçacık
+    exampleEn: |
+      set srcrate S   % S particles per second
+    params:
+      - name: S
+        type: real
+        brief: { tr: "kaynağın şiddeti, parçacık/s", en: "strength of the source, particles/s" }
+        hint: { tr: "source rate, parçacık/s", en: "source rate, particles/s" }
+
+        unit: parçacık/s
+        description:
+          tr: Toplam source rate.
+          en: Total source rate.
+notes:
+  - tr: Normalizasyon için tek bir seçenek kullanılır (power, powdens, srcrate, flux...).
+    en: "Only one normalization option is used (power, powdens, srcrate, flux...)."

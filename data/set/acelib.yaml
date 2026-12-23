@@ -1,0 +1,34 @@
+card: set acelib
+summary:
+  tr: "Cross section kütüphanesinin dizin dosyasını (.xsdata) verir. Her hesapta gerekir: nuclide'ların verisi buradan bulunur."
+  en: "Gives the directory file of the cross section library (.xsdata). Needed in every calculation: the data of the nuclides is found through it."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_acelib
+forms:
+  - syntax: "set acelib LIB1 [LIB2 ...]"
+    example: |
+      set acelib "LIB1"   % cross section kütüphanesi (.xsdata)
+    exampleEn: |
+      set acelib "LIB1"   % cross section library (.xsdata)
+    params:
+      - name: LIB1
+        type: path
+        brief: { tr: ".xsdata dosyasının yolu, tırnak içinde", en: "path of the .xsdata file, in quotes" }
+        hint: { tr: "acelib directory dosyasının yolu, .xsdata", en: "path of the acelib directory file, .xsdata" }
+        description:
+          tr: Dizin dosyasının yolu. Özel karakter varsa tırnak içinde yazılır.
+          en: Path of the directory file. In quotes if it has special characters.
+    repeat:
+      template: false
+      params:
+        - name: LIBn
+          brief: { tr: "ek dizin dosyası", en: "another directory file" }
+          type: path
+          description:
+            tr: "Ek dizin dosyası. İkinci bir kütüphane de kullanıyorsan yazılır."
+            en: "Another directory file, for when you also use a second library."
+notes:
+  - tr: Dosya verilen yolda bulunamazsa SERPENT_DATA klasörüne bakılır. SERPENT_ACELIB tanımlıysa card yazılmadığında o dosya kullanılır.
+    en: >-
+      If the file is not at the given path, the SERPENT_DATA folder is searched. If
+      SERPENT_ACELIB is defined, that file is used when the card is left out.
+

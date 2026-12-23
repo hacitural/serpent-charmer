@@ -1,0 +1,34 @@
+{
+  "name": "serpent-lsp",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Serpent 2 input editor support: card parameter help, completion, highlighting",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/validate.ts",
+    "build": "node tools/validate.ts && node tools/gen-textmate.ts",
+    "typecheck": "tsc -p .",
+    "test": "node tools/validate.ts && node test/lsp-smoke.ts && node test/textmate.ts && node test/results.ts && node test/guide.ts && node test/english.ts",
+    "serve": "node src/server.ts --stdio",
+    "gen:textmate": "node tools/gen-textmate.ts",
+    "check:texts": "node tools/check-texts.ts",
+    "gen:icons": "node tools/gen-icons.ts",
+    "build:vscode": "node tools/gen-textmate.ts && node tools/build-vscode.ts && cd editors/vscode && npx --yes @vscode/vsce package --no-dependencies --baseContentUrl https://github.com/hacitural/serpent-charmer/blob/master/editors/vscode --baseImagesUrl https://raw.githubusercontent.com/hacitural/serpent-charmer/master/editors/vscode -o serpent-charmer.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.150.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vscode-languageclient": "^12.0.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1",
+    "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "vscode-languageserver": "^11.0.2",
+    "vscode-languageserver-textdocument": "^1.0.16"
+  }
+}

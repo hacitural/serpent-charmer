@@ -1,0 +1,740 @@
+card: det
+summary:
+  tr: "Detector: seçtiğin yerde bir büyüklüğü ölçer (flux, fission hızı...). Ne sayılacağı (dr), nerede (dm, dc, dx...) ve hangi enerjide (de) ayarlarla verilir."
+  en: >-
+    Detector: measures a quantity where you choose (flux, fission rate...). Options say
+    what is scored (dr), where (dm, dc, dx...) and at which energies (de).
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#det_.28detector_definition.29
+forms:
+  - syntax: "det NAME [PART] [dr MT MAT] [dc CELL] [dm MAT] [dx ...] [de EGRID] ..."
+    example: |
+      det NAME dm MAT de EGRID   % MAT içindeki flux, EGRID'in enerji bin'lerinde
+    exampleEn: |
+      det NAME dm MAT de EGRID   % flux in MAT, in the energy bins of EGRID
+    params:
+      - name: NAME
+        type: name
+        brief: { tr: "detector'a verdiğin ad", en: "your name for the detector" }
+        hint: { tr: "detector adı", en: "detector name" }
+        defines: det
+        description:
+          tr: Detector'ın adı. Çıktıda DET<NAME> olarak yazılır; dt ile başka detector'lardan çağrılır.
+          en: "Name of the detector. It appears in the output as DET<NAME>; other detectors refer to it with dt."
+      - name: PART
+        type: enum
+        when: { tr: "nötron ve foton birlikte koşuluyorsa", en: "when neutrons and photons are run together" }
+        brief: { tr: "n = nötron, p = foton", en: "n = neutron, p = photon" }
+        required: false
+        values:
+          - value: n
+            description:
+              tr: Nötron.
+              en: Neutron.
+          - value: p
+            description:
+              tr: Foton.
+              en: Photon.
+        description:
+          tr: >-
+            Sayılacak parçacık. Tek tür parçacık koşuluyorsa yazmak gerekmez.
+          en: The particle to score. Not needed when only one kind of particle is run.
+    options:
+      - key: dr
+        brief: { tr: "neyi sayacak (fission, absorption...)", en: "what to score (fission, absorption...)" }
+        example: |
+          dr MT MAT   % MT: response, ör. -6 fission; MAT void: bulunduğu malzeme
+        exampleEn: |
+          dr MT MAT   % MT: response, e.g. -6 fission; MAT void: the material it is in
+        repeatable: true
+        params:
+          - name: MT
+            type: string
+            hint: { tr: "response numarası, ör. -6", en: "response number, e.g. -6" }
+            values:
+              - value: -1
+                description:
+                  tr: Makroskopik total cross section.
+                  en: Macroscopic total cross section.
+              - value: -2
+                description:
+                  tr: Makroskopik total absorption.
+                  en: Macroscopic total absorption.
+              - value: -3
+                description:
+                  tr: Makroskopik elastic scattering.
+                  en: Macroscopic elastic scattering.
+              - value: -4
+                description:
+                  tr: Makroskopik heating (MCNP F8 benzeri).
+                  en: Macroscopic heating (similar to MCNP F8).
+              - value: -5
+                description:
+                  tr: Makroskopik photon üretimi.
+                  en: Macroscopic photon production.
+              - value: -6
+                description:
+                  tr: Makroskopik fission.
+                  en: Macroscopic fission.
+              - value: -7
+                description:
+                  tr: Fission neutron üretimi (ν·Σf).
+                  en: Fission neutron production (ν·Σf).
+              - value: -8
+                description:
+                  tr: Fission enerji üretimi (güç).
+                  en: Fission energy production (power).
+              - value: -9
+                description:
+                  tr: Majorant cross section.
+                  en: Majorant cross section.
+              - value: -10
+                description:
+                  tr: Scattering recoil enerji üretimi.
+                  en: Scattering recoil energy production.
+              - value: -11
+                description:
+                  tr: Source rate.
+                  en: Source rate.
+              - value: -15
+                description:
+                  tr: Nötron yoğunluğu (flux / hız).
+                  en: Neutron density (flux / speed).
+              - value: -16
+                description:
+                  tr: Makroskopik scattering neutron üretimi.
+                  en: Macroscopic scattering neutron production.
+              - value: -30
+                description:
+                  tr: TMS sıcaklık majorant'ı.
+                  en: TMS temperature majorant.
+              - value: -100
+                description:
+                  tr: Kullanıcı tanımlı response fonksiyonu.
+                  en: User-defined response function.
+              - value: 1
+                description:
+                  tr: Mikroskopik total (ENDF MT 1).
+                  en: Microscopic total (ENDF MT 1).
+              - value: 2
+                description:
+                  tr: Mikroskopik elastic (MT 2).
+                  en: Microscopic elastic (MT 2).
+              - value: 4
+                description:
+                  tr: Mikroskopik inelastic (MT 4).
+                  en: Microscopic inelastic (MT 4).
+              - value: 16
+                description:
+                  tr: (n,2n) (MT 16).
+                  en: "(n,2n) (MT 16)."
+              - value: 18
+                description:
+                  tr: Mikroskopik fission (MT 18).
+                  en: Microscopic fission (MT 18).
+              - value: 101
+                description:
+                  tr: Nötron disappearance (MT 101).
+                  en: Neutron disappearance (MT 101).
+              - value: 102
+                description:
+                  tr: Radiative capture (n,γ) (MT 102).
+                  en: "Radiative capture (n,γ) (MT 102)."
+              - value: 103
+                description:
+                  tr: (n,p) (MT 103).
+                  en: "(n,p) (MT 103)."
+              - value: 107
+                description:
+                  tr: (n,α) (MT 107).
+                  en: "(n,α) (MT 107)."
+            description:
+              tr: >-
+                Response numarası. Negatif değer makroskopik (malzeme
+                yoğunluğuyla çarpılır), pozitif değer ENDF MT numarasıyla
+                mikroskopik cross section. Sonuna g ya da m eklenirse (102g,
+                102m) ground ya da isomeric state'e giden reaksiyon sayılır.
+              en: >-
+                Response number. Negative values are macroscopic (multiplied by the
+                material density), positive values are microscopic cross sections by
+                ENDF MT number. With g or m at the end (102g, 102m) only the reaction to
+                the ground or isomeric state is scored.
+          - name: MAT
+            type: ref
+            hint: { tr: "malzeme adı ya da void", en: "material name or void" }
+            refers: [mat]
+            values:
+              - value: void
+                description:
+                  tr: Çarpışma noktasındaki malzeme kullanılır.
+                  en: The material at the collision point is used.
+            description:
+              tr: >-
+                Response'un hesaplandığı malzeme. Mikroskopik response'ta tek
+                nuclide'lı bir malzeme olmalı. Bu, dm'deki sayım bölgesi
+                değildir.
+              en: >-
+                The material the response is calculated for. A microscopic response
+                needs a material with a single nuclide. This is not the scoring region
+                of dm.
+        description:
+          tr: >-
+            Detector response. Flux hangi cross section ile çarpılacak onu
+            seçer; yazılmazsa detector flux sayar. Birden fazla dr ayrı bin'ler
+            verir.
+          en: >-
+            Detector response. It selects the cross section the flux is multiplied by;
+            without it the detector scores flux. Several dr give separate bins.
+      - key: dv
+        brief: { tr: "sonucu hacme böler", en: "divides the result by the volume" }
+        example: |
+          dv VOL   % sonucu VOL'e (cm³) böler
+        exampleEn: |
+          dv VOL   % divides the result by VOL (cm³)
+        params:
+          - name: VOL
+            rules:
+              - tr: "Ortalama flux istiyorsan bölgenin hacmini yaz. Yazmazsan sonuç bölgenin toplamıdır."
+                en: "For an average flux, write the volume of the region. Without it the result is the total of the region."
+            type: real
+            hint: { tr: "hacim (2D'de kesit alanı), cm³", en: "volume (cross-sectional area in 2D), cm³" }
+            unit: "cm³ (3D) veya cm² (2D)"
+            description:
+              tr: Hacim; 2D geometride kesit alanı.
+              en: Volume; the cross-sectional area in 2D geometry.
+        description:
+          tr: Sonuçlar bu hacme bölünür. Yazılmazsa 1 alınır, yani sonuç hacim üzerinden toplamdır.
+          en: "Results are divided by this volume. Without it 1 is used, so the result is integrated over the volume."
+      - key: dc
+        brief: { tr: "hangi cell'de", en: "in which cell" }
+        example: |
+          dc CELL
+        repeatable: true
+        params:
+          - name: CELL
+            type: ref
+            refers: [cell]
+            description:
+              tr: Sayımın yapılacağı cell.
+              en: The cell to score in.
+        description:
+          tr: Sayımı bir cell ile sınırlar. Birden fazla dc ayrı bin'ler verir (dt -4 ile toplanabilir).
+          en: Limits scoring to a cell. Several dc give separate bins (dt -4 adds them up).
+      - key: du
+        rare: true
+        brief: { tr: "hangi universe'te", en: "in which universe" }
+        example: |
+          du UNI
+        repeatable: true
+        params:
+          - name: UNI
+            type: ref
+            refers: [uni]
+            description:
+              tr: Sayımın yapılacağı universe.
+              en: The universe to score in.
+        description:
+          tr: Sayımı bir universe ile sınırlar. Birden fazla du ayrı bin'ler verir.
+          en: Limits scoring to a universe. Several du give separate bins.
+      - key: dm
+        brief: { tr: "hangi malzemede", en: "in which material" }
+        example: |
+          dm MAT
+        repeatable: true
+        params:
+          - name: MAT
+            type: ref
+            refers: [mat]
+            description:
+              tr: Sayımın yapılacağı malzeme.
+              en: The material to score in.
+        description:
+          tr: >-
+            Sayımı bu malzemenin bulunduğu bölgelerle sınırlar (integrasyon
+            hacmi). dr'deki response malzemesiyle karıştırılmamalı. Birden
+            fazla dm ayrı bin'ler verir.
+          en: >-
+            Limits scoring to the regions of this material (the integration volume). Not
+            to be confused with the response material of dr. Several dm give separate
+            bins.
+      - key: dl
+        brief: { tr: "lattice'in her konumu ayrı", en: "each lattice position on its own" }
+        example: |
+          dl LAT   % her lattice konumu ayrı bin
+        exampleEn: |
+          dl LAT   % a bin for each lattice position
+        params:
+          - name: LAT
+            type: ref
+            refers: [uni]
+            description:
+              tr: Lattice'in adı.
+              en: Name of the lattice.
+        description:
+          tr: Sonuçları lattice'in her konumu için ayrı bin'lere böler.
+          en: Splits the results into one bin per lattice position.
+      - key: dx
+        brief: { tr: "x yönünde bin'ler (dy, dz aynı)", en: "bins in x (dy, dz work the same)" }
+        example: |
+          dx XMIN XMAX NX   % XMIN-XMAX arası NX bin, cm
+        exampleEn: |
+          dx XMIN XMAX NX   % NX bins between XMIN and XMAX, cm
+        params:
+          - name: XMIN
+            type: real
+            unit: cm
+            description:
+              tr: Mesh'in alt sınırı.
+              en: Lower limit of the mesh.
+          - name: XMAX
+            type: real
+            unit: cm
+            description:
+              tr: Mesh'in üst sınırı.
+              en: Upper limit of the mesh.
+          - name: NX
+            rules:
+              - tr: "Aralık bu kadar eşit parçaya bölünür. Çok bin daha ayrıntılı sonuç, ama her birinde daha çok hata demek."
+                en: "The range is split into this many equal parts. More bins show more detail, but each one has a larger error."
+            type: int
+            description:
+              tr: Bin sayısı (eşit aralıklı).
+              en: Number of bins (equal width).
+        description:
+          tr: Kartezyen mesh, x yönünde eşit bin'lere böler.
+          en: "Cartesian mesh, equal bins in x."
+      - key: dy
+        rare: true
+        brief: { tr: "y yönünde bin'ler", en: "bins in y" }
+        example: |
+          dy YMIN YMAX NY   % YMIN-YMAX arası NY bin, cm
+        exampleEn: |
+          dy YMIN YMAX NY   % NY bins between YMIN and YMAX, cm
+        params:
+          - name: YMIN
+            type: real
+            unit: cm
+            description:
+              tr: Mesh'in alt sınırı.
+              en: Lower limit of the mesh.
+          - name: YMAX
+            type: real
+            unit: cm
+            description:
+              tr: Mesh'in üst sınırı.
+              en: Upper limit of the mesh.
+          - name: NY
+            rules:
+              - tr: "Aralık bu kadar eşit parçaya bölünür. Çok bin daha ayrıntılı sonuç, ama her birinde daha çok hata demek."
+                en: "The range is split into this many equal parts. More bins show more detail, but each one has a larger error."
+            type: int
+            description:
+              tr: Bin sayısı (eşit aralıklı).
+              en: Number of bins (equal width).
+        description:
+          tr: Kartezyen mesh, y yönünde eşit bin'lere böler.
+          en: "Cartesian mesh, equal bins in y."
+      - key: dz
+        rare: true
+        brief: { tr: "z yönünde bin'ler", en: "bins in z" }
+        example: |
+          dz ZMIN ZMAX NZ   % ZMIN-ZMAX arası NZ bin, cm
+        exampleEn: |
+          dz ZMIN ZMAX NZ   % NZ bins between ZMIN and ZMAX, cm
+        params:
+          - name: ZMIN
+            type: real
+            unit: cm
+            description:
+              tr: Mesh'in alt sınırı.
+              en: Lower limit of the mesh.
+          - name: ZMAX
+            type: real
+            unit: cm
+            description:
+              tr: Mesh'in üst sınırı.
+              en: Upper limit of the mesh.
+          - name: NZ
+            rules:
+              - tr: "Aralık bu kadar eşit parçaya bölünür. Çok bin daha ayrıntılı sonuç, ama her birinde daha çok hata demek."
+                en: "The range is split into this many equal parts. More bins show more detail, but each one has a larger error."
+            type: int
+            description:
+              tr: Bin sayısı (eşit aralıklı). Eksenel güç dağılımı için sık kullanılır.
+              en: Number of bins (equal width). Often used for the axial power distribution.
+        description:
+          tr: Kartezyen mesh, z yönünde eşit bin'lere böler.
+          en: "Cartesian mesh, equal bins in z."
+      - key: dn
+        rare: true
+        brief: { tr: "silindirik ya da küresel mesh", en: "cylindrical or spherical mesh" }
+        params:
+          - name: TYPE
+            type: int
+            values:
+              - value: 1
+                description:
+                  tr: Silindirik (r, θ, z), global koordinatlar.
+                  en: "Cylindrical (r, θ, z), global coordinates."
+              - value: 2
+                description:
+                  tr: Küresel (r, θ, φ), global koordinatlar.
+                  en: "Spherical (r, θ, φ), global coordinates."
+              - value: -1
+                description:
+                  tr: Silindirik, en alt seviyedeki (local) koordinatlar.
+                  en: "Cylindrical, coordinates of the lowest level (local)."
+              - value: -2
+                description:
+                  tr: Küresel, local koordinatlar.
+                  en: "Spherical, local coordinates."
+            description:
+              tr: Mesh tipi. Negatif değer en alt universe'in koordinatlarını kullanır.
+              en: Mesh type. Negative values use the coordinates of the lowest universe.
+          - { name: MIN1, type: real, description: { tr: "1. koordinatın alt sınırı (r, cm).", en: "Lower limit of the 1st coordinate (r, cm)." } }
+          - { name: MAX1, type: real, description: { tr: "1. koordinatın üst sınırı (r, cm).", en: "Upper limit of the 1st coordinate (r, cm)." } }
+          - { name: N1, type: int, description: { tr: "1. koordinattaki bin sayısı (r'de eşit aralık, eşit hacim değil).", en: "Number of bins in the 1st coordinate (equal width in r, not equal volume)." } }
+          - { name: MIN2, type: real, description: { tr: "2. koordinatın alt sınırı (θ, derece).", en: "Lower limit of the 2nd coordinate (θ, degrees)." } }
+          - { name: MAX2, type: real, description: { tr: "2. koordinatın üst sınırı (θ, derece).", en: "Upper limit of the 2nd coordinate (θ, degrees)." } }
+          - { name: N2, type: int, description: { tr: "2. koordinattaki bin sayısı.", en: "Number of bins in the 2nd coordinate." } }
+          - { name: MIN3, type: real, description: { tr: "3. koordinatın alt sınırı (z cm ya da φ derece).", en: "Lower limit of the 3rd coordinate (z in cm or φ in degrees)." } }
+          - { name: MAX3, type: real, description: { tr: "3. koordinatın üst sınırı.", en: "Upper limit of the 3rd coordinate." } }
+          - { name: N3, type: int, description: { tr: "3. koordinattaki bin sayısı.", en: "Number of bins in the 3rd coordinate." } }
+        description:
+          tr: >-
+            Silindirik ya da küresel mesh. 1D/2D mesh için de dokuz değerin
+            hepsi yazılır (kullanılmayan yönde 1 bin). Sonuçlar bin hacmine
+            bölünmez.
+          en: >-
+            Cylindrical or spherical mesh. All nine values are written even for a 1D/2D
+            mesh (1 bin in the unused direction). Results are not divided by the bin
+            volume.
+      - key: dh
+        rare: true
+        brief: { tr: "hexagonal mesh", en: "hexagonal mesh" }
+        params:
+          - name: TYPE
+            type: int
+            values:
+              - value: 2
+                description:
+                  tr: Düz kenar x eksenine dik.
+                  en: Flat side perpendicular to the x axis.
+              - value: 3
+                description:
+                  tr: Düz kenar y eksenine dik.
+                  en: Flat side perpendicular to the y axis.
+            description:
+              tr: Hexagonal mesh'in yönü.
+              en: Orientation of the hexagonal mesh.
+          - { name: X0, type: real, unit: cm, description: { tr: "Mesh merkezinin x koordinatı.", en: "x coordinate of the mesh centre." } }
+          - { name: Y0, type: real, unit: cm, description: { tr: "Mesh merkezinin y koordinatı.", en: "y coordinate of the mesh centre." } }
+          - { name: PITCH, type: real, unit: cm, description: { tr: "Hexagon pitch'i.", en: "Hexagon pitch." } }
+          - { name: N1, type: int, description: { tr: "Birinci yöndeki hücre sayısı.", en: "Number of cells in the first direction." } }
+          - { name: N2, type: int, description: { tr: "İkinci yöndeki hücre sayısı.", en: "Number of cells in the second direction." } }
+          - { name: ZMIN, type: real, unit: cm, description: { tr: "Eksenel alt sınır.", en: "Axial lower limit." } }
+          - { name: ZMAX, type: real, unit: cm, description: { tr: "Eksenel üst sınır.", en: "Axial upper limit." } }
+          - { name: NZ, type: int, description: { tr: "Eksenel bin sayısı.", en: "Number of axial bins." } }
+        description:
+          tr: Hexagonal mesh. 2D geometride de eksenel değerler yazılır.
+          en: Hexagonal mesh. The axial values are written in 2D geometry too.
+      - key: dumsh
+        rare: true
+        brief: { tr: "unstructured mesh", en: "unstructured mesh" }
+        params:
+          - name: UNI
+            type: ref
+            refers: [uni]
+            description:
+              tr: Unstructured mesh geometrisinin universe'i.
+              en: Universe of the unstructured mesh geometry.
+          - name: NC
+            type: int
+            description:
+              tr: Çıktıya girecek mesh cell sayısı.
+              en: Number of mesh cells to include in the output.
+        rest:
+          name: CELL_BIN
+          type: int
+          description:
+            tr: Mesh cell indeksi ve bin indeksi çiftleri (CELL0 BIN0 CELL1 BIN1 ...).
+            en: Pairs of mesh cell index and bin index (CELL0 BIN0 CELL1 BIN1 ...).
+        description:
+          tr: Unstructured mesh hücrelerini istenen bin'lere toplar; birden fazla hücre aynı bin'e verilebilir.
+          en: Collects unstructured mesh cells into the bins you want; several cells can go to the same bin.
+      - key: de
+        brief: { tr: "enerjiye göre", en: "by energy" }
+        example: |
+          de EGRID
+        params:
+          - name: EGRID
+            type: ref
+            hint: { tr: "ene grid adı", en: "ene grid name" }
+            refers: [ene]
+            description:
+              tr: ene card'ında tanımlanan enerji grid'inin adı.
+              en: Name of the energy grid defined with the ene card.
+        description:
+          tr: Sonuçları enerji bin'lerine böler.
+          en: Splits the results into energy bins.
+      - key: di
+        rare: true
+        brief: { tr: "zamana göre", en: "by time" }
+        params:
+          - name: TBIN
+            type: string
+            description:
+              tr: tme card'ında tanımlanan zaman bin yapısının adı.
+              en: Name of the time bin structure defined with the tme card.
+        description:
+          tr: Sonuçları zaman bin'lerine böler.
+          en: Splits the results into time bins.
+      - key: ds
+        brief: { tr: "yüzeyden geçenler", en: "particles crossing a surface" }
+        example: |
+          ds SURF DIR
+        params:
+          - name: SURF
+            type: ref
+            refers: [surf]
+            description:
+              tr: Yüzey. Konumu her zaman root universe'in orijinine göredir.
+              en: The surface. Its position is always relative to the origin of the root universe.
+          - name: DIR
+            type: int
+            values:
+              - value: -2
+                description:
+                  tr: Yüzey flux'ı.
+                  en: Surface flux.
+              - value: -1
+                description:
+                  tr: İçeri giren current.
+                  en: Inward current.
+              - value: 0
+                description:
+                  tr: Net current.
+                  en: Net current.
+              - value: 1
+                description:
+                  tr: Dışarı çıkan current.
+                  en: Outward current.
+            description:
+              tr: Yön, yüzey normaline göre.
+              en: "Direction, relative to the surface normal."
+        description:
+          tr: >-
+            Yüzey current'ı ya da flux'ı. Sonuç hacim değil yüzey üzerinden
+            toplanır; current detector'ında dr kullanılmaz.
+          en: >-
+            Surface current or flux. The result is integrated over the surface, not a
+            volume; dr is not used with a current detector.
+      - key: dir
+        rare: true
+        brief: { tr: "parçacık yönüyle ağırlıklandırır", en: "weights by particle direction" }
+        params:
+          - { name: COSX, type: real, description: { tr: "Yön vektörünün x bileşeni.", en: "x component of the direction vector." } }
+          - { name: COSY, type: real, description: { tr: "Yön vektörünün y bileşeni.", en: "y component of the direction vector." } }
+          - { name: COSZ, type: real, description: { tr: "Yön vektörünün z bileşeni.", en: "z component of the direction vector." } }
+        description:
+          tr: Her sayımı parçacık yönü ile bu vektörün skaler çarpımıyla ağırlıklandırır.
+          en: Weights each score by the scalar product of the particle direction and this vector.
+      - key: dtl
+        rare: true
+        brief: { tr: "küçük bölgede track-length", en: "track-length in a small region" }
+        params:
+          - name: SURF
+            type: ref
+            refers: [surf]
+            description:
+              tr: İçinde sayım yapılacak tek yüzey (küre, silindir, küp...).
+              en: "The single surface to score in (sphere, cylinder, cube...)."
+        description:
+          tr: >-
+            Geometriden bağımsız track-length detector. Küçük bölgelerde
+            (aktivasyon teli gibi) daha iyi istatistik verir.
+          en: >-
+            Track-length detector independent of the geometry. Gives better statistics
+            in small regions (e.g. an activation wire).
+      - key: df
+        rare: true
+        brief: { tr: "sayılan noktaları dosyaya yazar", en: "writes the scored points to a file" }
+        params:
+          - name: FILE
+            type: path
+            description:
+              tr: Sayılan noktaların yazılacağı dosya.
+              en: File for the scored points.
+          - name: FRAC
+            type: real
+            description:
+              tr: >-
+                Bir sayımın dosyaya yazılma olasılığı. Pozitif ASCII, negatif
+                binary dosya.
+              en: >-
+                Probability that a score is written to the file. Positive gives an ASCII
+                file, negative a binary one.
+        description:
+          tr: Sayılan noktaları dosyaya yazar; ds ile birlikte başka hesaba surface source üretilebilir.
+          en: Writes the scored points to a file; with ds it can produce a surface source for another calculation.
+      - key: dt
+        rare: true
+        brief: { tr: "toplama, bölme gibi işlemler", en: "operations such as sums and ratios" }
+        repeatable: true
+        params:
+          - name: TYPE
+            type: int
+            values:
+              - value: -1
+                description:
+                  tr: Kümülatif spektrum.
+                  en: Cumulative spectrum.
+              - value: -2
+                description:
+                  tr: Enerji genişliğine böl.
+                  en: Divide by the energy width.
+              - value: -3
+                description:
+                  tr: Letarji genişliğine böl.
+                  en: Divide by the lethargy width.
+              - value: -4
+                description:
+                  tr: dc ya da dm bin'lerini topla.
+                  en: Add up the dc or dm bins.
+              - value: 2
+                description:
+                  tr: Sonucu PARAM detector'ıyla çarp.
+                  en: Multiply the result by detector PARAM.
+              - value: 3
+                description:
+                  tr: Sonucu PARAM detector'ına böl (flux-weighted ortalama için).
+                  en: Divide the result by detector PARAM (for a flux-weighted average).
+            description:
+              tr: Özel işlem tipi. -1, -2, -3 enerji bin'leriyle kullanılır.
+              en: "Special operation. -1, -2 and -3 are used with energy bins."
+          - name: PARAM
+            type: ref
+            refers: [det]
+            required: false
+            description:
+              tr: Tip 2 ve 3'te çarpılacak ya da bölünecek detector. Bin sayıları uyumlu olmalı.
+              en: The detector to multiply or divide by in types 2 and 3. The numbers of bins must match.
+        description:
+          tr: Sonuca özel işlem uygular (toplama, normalizasyon, başka detector ile çarpma/bölme).
+          en: "Applies a special operation to the result (sum, normalization, multiplying or dividing by another detector)."
+      - key: dhis
+        rare: true
+        brief: { tr: "batch geçmişini yazar", en: "writes the batch history" }
+        params:
+          - name: OPT
+            type: int
+            values:
+              - value: 0
+                description:
+                  tr: Hayır.
+                  en: "No."
+              - value: 1
+                description:
+                  tr: Evet.
+                  en: "Yes."
+            description:
+              tr: Batch sonuçları saklansın mı.
+              en: Whether to keep the batch results.
+        description:
+          tr: Batch'ler boyunca sonuçları history çıktı dosyasına yazar.
+          en: Writes the results of every batch to the history output file.
+      - key: dfl
+        rare: true
+        brief: { tr: "başka detector'a katkı verenleri sayar", en: "scores those that contributed to another detector" }
+        repeatable: true
+        params:
+          - name: FLAG
+            type: int
+            description:
+              tr: Flag numarası (1–64).
+              en: Flag number (1–64).
+          - name: OPT
+            type: int
+            values:
+              - value: 0
+                description:
+                  tr: Sayım olursa flag'i sıfırla.
+                  en: Reset the flag when a score is made.
+              - value: 1
+                description:
+                  tr: Sayım olursa flag'i kur.
+                  en: Set the flag when a score is made.
+              - value: 2
+                description:
+                  tr: Flag'lerden biri kuruluysa say (OR).
+                  en: Score if any of the flags is set (OR).
+              - value: -2
+                description:
+                  tr: Flag'lerin hepsi kuruluysa say (AND).
+                  en: Score if all of the flags are set (AND).
+              - value: 3
+                description:
+                  tr: Flag'lerden biri kurulu değilse say (OR).
+                  en: Score if any of the flags is not set (OR).
+              - value: -3
+                description:
+                  tr: Flag'lerin hiçbiri kurulu değilse say (AND).
+                  en: Score if none of the flags is set (AND).
+            description:
+              tr: Flag'in nasıl kullanılacağı.
+              en: How the flag is used.
+        description:
+          tr: Sayımı, başka bir detector'a katkı vermiş history'lerle sınırlar.
+          en: Limits scoring to histories that have contributed to another detector.
+      - key: da
+        rare: true
+        brief: { tr: "küçük bir numuneyi ışınlar", en: "irradiates a small sample" }
+        params:
+          - name: MAT
+            type: ref
+            refers: [mat]
+            description:
+              tr: Aktive edilecek malzeme. Burnable olmalı, geometride yer almamalı; hacmi dv ile verilir.
+              en: The material to activate. It must be burnable and not part of the geometry; its volume is given with dv.
+          - name: FLX
+            type: real
+            description:
+              tr: Uygulanacak flux seviyesi. -1 yazılırsa flux büyüklüğü de detector'dan alınır.
+              en: The flux level to apply. With -1 the magnitude is also taken from the detector.
+        description:
+          tr: >-
+            Aktivasyon detector'ı. Geometride olmayan küçük bir numuneyi
+            detector spektrumuyla ışınlar. Burnup modu gerekir.
+          en: >-
+            Activation detector. Irradiates a small sample that is not in the geometry
+            with the detector spectrum. Needs burnup mode.
+      - key: dfet
+        rare: true
+        brief: { tr: "fonksiyon serisi katsayıları", en: "coefficients of a function series" }
+        params:
+          - name: TYPE
+            type: int
+            values:
+              - value: 1
+                description:
+                  tr: Kartezyen, Legendre (XMIN XMAX XORDER YMIN YMAX YORDER ZMIN ZMAX ZORDER).
+                  en: "Cartesian, Legendre (XMIN XMAX XORDER YMIN YMAX YORDER ZMIN ZMAX ZORDER)."
+            description:
+              tr: Functional expansion tipi.
+              en: Type of functional expansion.
+        rest:
+          name: PARAM
+          type: real
+          description:
+            tr: Tipe özel parametreler. ORDER yerine -1 varsayılanı kullanır.
+            en: Parameters of the type. -1 in place of ORDER uses the default.
+        description:
+          tr: Functional Expansion Tally. Sonucu bir fonksiyon serisinin katsayıları olarak verir.
+          en: Functional Expansion Tally. Gives the result as the coefficients of a function series.
+notes:
+  - tr: "Ayarlar istenen sırada yazılır. Aynısı birden çok yazılırsa her biri ayrı bin olur."
+    en: Options can be written in any order. The same one written several times gives a bin for each.
+  - tr: Sonuçlar [input]_det0.m dosyasına yazılır; burnup'ta her adım için ayrı dosya (_det1.m, _det2.m...).
+    en: "Results are written to [input]_det0.m; in burnup there is a file for each step (_det1.m, _det2.m...)."
+  - tr: dr yazılmazsa flux sayılır.
+    en: "Without dr, flux is scored."
+

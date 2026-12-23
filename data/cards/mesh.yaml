@@ -1,0 +1,212 @@
+card: mesh
+summary:
+  tr: "Sonuçların renkli haritasını png olarak çizer: fission ve termal flux, bir detector ya da sıcaklık. Dağılımı gözle kontrol etmek için."
+  en: "Draws a coloured map of the results as a png: fission and thermal flux, a detector, or temperature. For checking a distribution by eye."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#mesh_.28mesh_plot_definition.29
+forms:
+  - syntax: "mesh 8 CMAP DET ORI XPIX YPIX [SYM MIN1 MAX1 MIN2 MAX2 MIN3 MAX3]"
+    example: |
+      mesh 8 CMAP DET ORI XPIX YPIX   % DET detector'ının haritası, XPIX×YPIX piksel
+    exampleEn: |
+      mesh 8 CMAP DET ORI XPIX YPIX   % map of detector DET, XPIX×YPIX pixels
+    summary:
+      tr: Bir detector'a giden skorları harita olarak çizer.
+      en: Draws the scores of a detector as a map.
+    match:
+      - index: 0
+        values: [8]
+    params:
+      - name: "8"
+        type: keyword
+        values:
+          - value: 8
+            description:
+              tr: Detector haritası.
+              en: Detector map.
+        description:
+          tr: Detector haritası.
+          en: Detector map.
+      - name: CMAP
+        type: enum
+        brief: { tr: "renk paleti, ör. 4 = jet. Eksi yazarsan log ölçek", en: "colour map, e.g. 4 = jet. Negative gives a log scale" }
+        hint: { tr: "renk haritası, ör. 4 = jet; eksi = log ölçek", en: "colour map, e.g. 4 = jet; negative = log scale" }
+        values:
+          - { value: 1, description: { tr: "hot.", en: "hot." } }
+          - { value: 2, description: { tr: "cold.", en: "cold." } }
+          - { value: 4, description: { tr: "jet.", en: "jet." } }
+          - { value: 5, description: { tr: "siyah-beyaz.", en: "black and white." } }
+          - { value: 6, description: { tr: "hsv.", en: "hsv." } }
+          - { value: 7, description: { tr: "spring.", en: "spring." } }
+          - { value: 8, description: { tr: "summer.", en: "summer." } }
+          - { value: 9, description: { tr: "autumn.", en: "autumn." } }
+          - { value: 10, description: { tr: "winter.", en: "winter." } }
+          - { value: 11, description: { tr: "yeşil-mor.", en: "green-purple." } }
+          - { value: 12, description: { tr: "mor-turuncu.", en: "purple-orange." } }
+          - { value: 13, description: { tr: "mavi-kırmızı.", en: "blue-red." } }
+          - { value: -1, description: { tr: "hot, log ölçek.", en: "hot, log scale." } }
+          - { value: -2, description: { tr: "cold, log ölçek.", en: "cold, log scale." } }
+          - { value: -4, description: { tr: "jet, log ölçek.", en: "jet, log scale." } }
+          - { value: -5, description: { tr: "siyah-beyaz, log ölçek.", en: "black and white, log scale." } }
+          - { value: -6, description: { tr: "hsv, log ölçek.", en: "hsv, log scale." } }
+          - { value: -7, description: { tr: "spring, log ölçek.", en: "spring, log scale." } }
+          - { value: -8, description: { tr: "summer, log ölçek.", en: "summer, log scale." } }
+          - { value: -9, description: { tr: "autumn, log ölçek.", en: "autumn, log scale." } }
+          - { value: -10, description: { tr: "winter, log ölçek.", en: "winter, log scale." } }
+          - { value: -11, description: { tr: "yeşil-mor, log ölçek.", en: "green-purple, log scale." } }
+          - { value: -12, description: { tr: "mor-turuncu, log ölçek.", en: "purple-orange, log scale." } }
+          - { value: -13, description: { tr: "mavi-kırmızı, log ölçek.", en: "blue-red, log scale." } }
+        description:
+          tr: Renk paleti. Eksi yazılırsa log ölçek; değerler çok geniş aralıktaysa (ör. reflektörde flux) işe yarar.
+          en: "Colour map. Negative values give a log scale, useful when the values span a very wide range (e.g. flux in the reflector)."
+      - name: DET
+        type: ref
+        brief: { tr: "çizilecek detector'ın adı", en: "name of the detector to draw" }
+        hint: { tr: "detector adı", en: "detector name" }
+        refers: [det]
+        description:
+          tr: Çizilecek detector. Pulse-height gibi bazı özel detector'lar çizilemez.
+          en: The detector to draw. Some special detectors (e.g. pulse-height) cannot be drawn.
+      - &ori
+        name: ORI
+        type: enum
+        brief: { tr: "hangi kesit: 3 = xy (üstten), 1 = yz, 2 = xz", en: "which section: 3 = xy (from above), 1 = yz, 2 = xz" }
+        hint: { tr: "bakış: 1 = yz, 2 = xz, 3 = xy", en: "view: 1 = yz, 2 = xz, 3 = xy" }
+        values:
+          - { value: 1, description: { tr: "yz düzlemi (x ekseni boyunca bakış).", en: "yz plane (seen along the x axis)." } }
+          - { value: 2, description: { tr: "xz düzlemi (y ekseni boyunca bakış).", en: "xz plane (seen along the y axis)." } }
+          - { value: 3, description: { tr: "xy düzlemi (z ekseni boyunca bakış).", en: "xy plane (seen along the z axis)." } }
+          - { value: 4, description: { tr: "Silindirik koordinat (yarıçap ve eksenel).", en: "Cylindrical coordinates (radial and axial)." } }
+        description:
+          tr: Bakış yönü, yani resme dik eksen. Sonuç bu eksen boyunca toplanır.
+          en: "Viewing direction, i.e. the axis perpendicular to the picture. The result is integrated along it."
+      - &xpix
+        name: XPIX
+        type: int
+        brief: { tr: "resmin genişliği, piksel", en: "width of the picture, pixels" }
+        hint: { tr: "genişlik, piksel", en: "width, pixels" }
+        description:
+          tr: Resmin yatay boyutu (piksel).
+          en: Horizontal size of the picture (pixels).
+      - &ypix
+        name: YPIX
+        type: int
+        brief: { tr: "resmin yüksekliği, piksel", en: "height of the picture, pixels" }
+        hint: { tr: "yükseklik, piksel", en: "height, pixels" }
+        description:
+          tr: Resmin düşey boyutu (piksel).
+          en: Vertical size of the picture (pixels).
+      - &sym
+        name: SYM
+        type: int
+        when: { tr: "sınır yazacaksan", en: "if you write limits" }
+        brief: { tr: "0 yazılır, Serpent 2 kullanmaz", en: "write 0, Serpent 2 does not use it" }
+        required: false
+        description:
+          tr: Serpent 1'den kalan simetri değeri. Kullanılmaz; sınır verilecekse 0 yazılır.
+          en: A symmetry value left over from Serpent 1. Not used; write 0 if limits follow.
+      - &min1
+        name: MIN1
+        type: real
+        brief: { tr: "x alt sınırı, cm; yazmazsan bütün geometri", en: "lower x limit, cm; the whole geometry if left out" }
+        required: false
+        unit: cm
+        description:
+          tr: x alt sınırı (ORI 4'te yarıçap).
+          en: Lower x limit (radius in ORI 4).
+      - &max1
+        name: MAX1
+        type: real
+        brief: { tr: "x üst sınırı, cm", en: "upper x limit, cm" }
+        required: false
+        unit: cm
+        description:
+          tr: x üst sınırı (ORI 4'te yarıçap).
+          en: Upper x limit (radius in ORI 4).
+      - &min2
+        name: MIN2
+        type: real
+        brief: { tr: "y alt sınırı, cm", en: "lower y limit, cm" }
+        required: false
+        unit: cm
+        description:
+          tr: y alt sınırı (ORI 4'te açı).
+          en: Lower y limit (angle in ORI 4).
+      - &max2
+        name: MAX2
+        type: real
+        brief: { tr: "y üst sınırı, cm", en: "upper y limit, cm" }
+        required: false
+        unit: cm
+        description:
+          tr: y üst sınırı (ORI 4'te açı).
+          en: Upper y limit (angle in ORI 4).
+      - &min3
+        name: MIN3
+        type: real
+        brief: { tr: "z alt sınırı, cm", en: "lower z limit, cm" }
+        required: false
+        unit: cm
+        description:
+          tr: z alt sınırı.
+          en: Lower z limit.
+      - &max3
+        name: MAX3
+        type: real
+        brief: { tr: "z üst sınırı, cm", en: "upper z limit, cm" }
+        required: false
+        unit: cm
+        description:
+          tr: z üst sınırı.
+          en: Upper z limit.
+  - syntax: "mesh 10 ORI XPIX YPIX"
+    example: |
+      mesh 10 ORI XPIX YPIX   % sıcaklık haritası
+    exampleEn: |
+      mesh 10 ORI XPIX YPIX   % temperature map
+    summary:
+      tr: Sıcaklık dağılımını çizer. Coupled hesapta dışarıdan gelen sıcaklığı kontrol etmek için.
+      en: Draws the temperature distribution. For checking the temperatures that come from outside in a coupled calculation.
+    match:
+      - index: 0
+        values: [10]
+    params:
+      - name: "10"
+        type: keyword
+        values:
+          - value: 10
+            description:
+              tr: Sıcaklık haritası.
+              en: Temperature map.
+        description:
+          tr: Sıcaklık haritası.
+          en: Temperature map.
+      - *ori
+      - *xpix
+      - *ypix
+  - syntax: "mesh ORI XPIX YPIX [SYM MIN1 MAX1 MIN2 MAX2 MIN3 MAX3]"
+    example: |
+      mesh ORI XPIX YPIX   % güç ve termal flux haritası, ORI 3: xy
+    exampleEn: |
+      mesh ORI XPIX YPIX   % map of power and thermal flux, ORI 3: xy
+    summary:
+      tr: Fission rate (sıcak renkler) ve termal flux (soğuk renkler) birlikte. Termal reaktöre hızlı bir genel bakış.
+      en: Fission rate (warm colours) and thermal flux (cold colours) together. A quick overall look at a thermal reactor.
+    params:
+      - *ori
+      - *xpix
+      - *ypix
+      - *sym
+      - *min1
+      - *max1
+      - *min2
+      - *max2
+      - *min3
+      - *max3
+notes:
+  - tr: Sonuç bakış ekseni boyunca toplanır; sınır verilmezse bütün geometri toplanır.
+    en: "The result is integrated along the viewing axis; without limits, over the whole geometry."
+  - tr: ORI 4 (silindirik) yalnız detector haritasında; sınırlar yarıçap, açı ve z olur.
+    en: "ORI 4 (cylindrical) works only for detector maps; the limits are then radius, angle and z."
+
+  - tr: n. mesh card'ının resmi [input]_mesh[n].png dosyasına yazılır.
+    en: "The picture of the n-th mesh card is written to [input]_mesh[n].png."

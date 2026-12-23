@@ -1,0 +1,397 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "serpent-lsp/card",
+  "title": "Serpent input card",
+  "description": "One Serpent input card (data/cards/*.yaml) or set option (data/set/*.yaml).",
+  "type": "object",
+  "required": [
+    "card",
+    "summary",
+    "source",
+    "forms"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "card": {
+      "description": "Keyword as written in the input: 'mat', or 'set pop' for a set option.",
+      "type": "string",
+      "pattern": "^(set )?[A-Za-z0-9_]+$"
+    },
+    "aliases": {
+      "description": "Other keywords with the same syntax (e.g. thermstoch for therm).",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "$ref": "#/definitions/text"
+    },
+    "source": {
+      "description": "Wiki page or section the entry is based on.",
+      "type": "string"
+    },
+    "since": {
+      "$ref": "#/definitions/version"
+    },
+    "forms": {
+      "description": "Syntax variants. With several forms, 'match' tells them apart.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/form"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/text"
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "description": "Translatable text, one key per language.",
+      "type": "object",
+      "required": [
+        "tr",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+){0,2}$",
+      "description": "First Serpent version with the feature. Entries missing from the 2019 manual copy (closest to 2.1.30) are marked 2.2."
+    },
+    "match": {
+      "description": "Condition that selects a form. index counts values after the keyword from 0.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        "count": {
+          "description": "Exact number of values after the keyword.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "required": [
+        "syntax",
+        "params"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "example": {
+          "description": "Our own working example, with what it does as a comment. Shown on hover; the tests parse it.",
+          "type": "string"
+        },
+        "exampleEn": {
+          "description": "The same example with English comments; left out when the comment is the same.",
+          "type": "string"
+        },
+        "syntax": {
+          "type": "string"
+        },
+        "summary": {
+          "$ref": "#/definitions/text"
+        },
+        "match": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/match"
+          }
+        },
+        "since": {
+          "$ref": "#/definitions/version"
+        },
+        "params": {
+          "description": "Values in fixed order. Optional ones (required: false) can only be at the end.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/param"
+          }
+        },
+        "options": {
+          "description": "Keyword-led optional entries, in any order, placed after params.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/option"
+          }
+        },
+        "repeat": {
+          "$ref": "#/definitions/repeat"
+        },
+        "counted": {
+          "description": "After params: a number, then that many items, for each pair in turn; the last pair may repeat (coef).",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["count", "item"],
+            "additionalProperties": false,
+            "properties": { "count": { "$ref": "#/definitions/param" }, "item": { "$ref": "#/definitions/param" } }
+          }
+        },
+        "layers": {
+          "description": "After params: material, surface type and its parameters, repeated; a last material alone (nest).",
+          "type": "boolean"
+        }
+      }
+    },
+    "repeat": {
+      "description": "A group of values that repeats at the end of the card.",
+      "type": "object",
+      "required": [
+        "params"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "params": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/param"
+          }
+        },
+        "min": {
+          "description": "Minimum number of groups (default 0).",
+          "type": "integer",
+          "minimum": 0
+        },
+        "count": {
+          "description": "Exact number of groups as an expression of earlier params, e.g. 'NX*NY'.",
+          "type": "string"
+        },
+        "last": {
+          "description": "Closing group, shorter than the repeating one (e.g. the outermost material of a pin).",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/param"
+          }
+        },
+        "template": {
+          "description": "false: leave the group out of the inserted template.",
+          "type": "boolean"
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": [
+        "key",
+        "params",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "example": {
+          "description": "Our own working example, with what it does as a comment. Shown on hover; the tests parse it.",
+          "type": "string"
+        },
+        "exampleEn": {
+          "description": "The same example with English comments; left out when the comment is the same.",
+          "type": "string"
+        },
+        "rare": {
+          "description": "true: seldom used; the card's hover puts it on one shared line instead of its own.",
+          "type": "boolean"
+        },
+        "when": {
+          "description": "The case in which this may not be left out, as words that fit before a colon. Listed under \"Duruma bağlı zorunlu girdiler\".",
+          "$ref": "#/definitions/text"
+        },
+        "brief": {
+          "description": "What it is for, in a few words. Shown in the card's hover.",
+          "$ref": "#/definitions/text"
+        },
+        "wiki": {
+          "description": "Wiki link for detail that does not fit in a hover. Shown under the hover; without it the card's source is shown.",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "key": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/param"
+          }
+        },
+        "rest": {
+          "description": "Values after params, any count, up to the next option key (dumsh pairs, dfet parameters).",
+          "$ref": "#/definitions/param"
+        },
+        "repeatable": {
+          "description": "May appear more than once (e.g. moder).",
+          "type": "boolean"
+        },
+        "since": {
+          "$ref": "#/definitions/version"
+        },
+        "description": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "param": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "wiki": {
+          "description": "Wiki link for detail that does not fit in a hover. Shown under the hover; without it the card's source is shown.",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "description": "real/int: number; name: a new name this card defines; ref: a name defined elsewhere; nuclide: ZAID; path: file path; string: free text; enum: one of 'values'; surface-type: picks the surf type; surf-expr: surface with operators (-, :, #); keyword: fixed word given in 'values'.",
+          "enum": [
+            "real",
+            "int",
+            "name",
+            "ref",
+            "nuclide",
+            "path",
+            "string",
+            "enum",
+            "surface-type",
+            "surf-expr",
+            "keyword"
+          ]
+        },
+        "required": {
+          "description": "Default true.",
+          "type": "boolean"
+        },
+        "defines": {
+          "$ref": "#/definitions/kind"
+        },
+        "refers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/kind"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "default": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "description"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "description": {
+                "$ref": "#/definitions/text"
+              },
+              "since": {
+                "$ref": "#/definitions/version"
+              }
+            }
+          }
+        },
+        "means": {
+          "description": "What a number does by its sign: an example to write and its meaning, {} = the number without the sign.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["write", "text"],
+            "additionalProperties": false,
+            "properties": { "write": { "type": "number" }, "text": { "$ref": "#/definitions/text" } }
+          }
+        },
+        "when": {
+          "description": "The case in which this may not be left out, as words that fit before a colon. Listed under \"Duruma bağlı zorunlu girdiler\".",
+          "$ref": "#/definitions/text"
+        },
+        "brief": {
+          "description": "What to write here, in one plain line, for the card's own hover. Default: hint.",
+          "$ref": "#/definitions/text"
+        },
+        "rules": {
+          "description": "Short, general advice on choosing the value. No derivations.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/text" }
+        },
+        "ignoreCase": {
+          "description": "The values may also be written in the other case.",
+          "type": "boolean"
+        },
+        "hint": {
+          "description": "Short text shown inside <...> in the inserted template. Default: first sentence of the description, values and unit.",
+          "$ref": "#/definitions/text"
+        },
+        "description": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "kind": {
+      "description": "Kind of named object, used for cross-references.",
+      "enum": [
+        "mat",
+        "surf",
+        "cell",
+        "uni",
+        "therm",
+        "det",
+        "ene",
+        "trans",
+        "branch",
+        "rep"
+      ]
+    }
+  }
+}

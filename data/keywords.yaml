@@ -1,0 +1,226 @@
+# Every Serpent input keyword, names only. Used for highlighting and
+# completion of cards that have no full entry in cards/ or set/ yet.
+# Built 2026-12-15 from the wiki Input syntax manual (2019 and 2025 copies)
+# and the keyword strings in the Serpent 2.1.30 binary: a keyword missing from
+# both the 2019 copy and the binary is marked since: "2.2".
+# Unsure (only seen as a string suffix in the binary): set dd, set flux, set fpcut, set imp, set stl, umsh
+cards:
+- {name: branch}
+- {name: casematrix, since: '2.2'}
+- {name: cell}
+- {name: coef}
+- {name: datamesh, since: '2.2'}
+- {name: dep}
+- {name: det}
+- {name: div}
+- {name: dtrans, since: '2.2'}
+- {name: ene}
+- {name: ftrans}
+- {name: fun}
+- {name: hisv, since: '2.2'}
+- {name: ifc}
+- {name: include}
+- {name: lat}
+- {name: mat}
+- {name: mesh}
+- {name: mflow}
+- {name: mix}
+- {name: nest}
+- {name: particle}
+- {name: pbed}
+- {name: phb, since: '2.2'}
+- {name: pin}
+- {name: plot}
+- {name: rep}
+- {name: sample}
+- {name: sens}
+- {name: set}
+- {name: solid}
+- {name: src}
+- {name: strans}
+- {name: surf}
+- {name: therm}
+- {name: thermstoch}
+- {name: tme}
+- {name: trans}
+- {name: transa}
+- {name: transb, since: '2.2'}
+- {name: transv}
+- {name: umsh}
+- {name: utrans}
+- {name: voro, since: '2.2'}
+- {name: wwgen}
+- {name: wwin}
+set:
+- {name: absrate}
+- {name: acelib}
+- {name: adf}
+- {name: alb}
+- {name: arr}
+- {name: ba}
+- {name: bala, since: '2.2'}
+- {name: bc}
+- {name: blockdt}
+- {name: bralib}
+- {name: branchless, since: '2.2'}
+- {name: bumode}
+- {name: bunorm}
+- {name: ccmaxiter}
+- {name: ccmaxpop}
+- {name: cdop}
+- {name: cea}
+- {name: cfe}
+- {name: cmm}
+- {name: coefpara}
+- {name: combing, since: '2.2'}
+- {name: comfile}
+- {name: confi}
+- {name: coverxlib, since: '2.2'}
+- {name: covlib, since: '2.2'}
+- {name: cpd}
+- {name: cpop}
+- {name: csw}
+- {name: dataout, since: '2.2'}
+- {name: dbrc}
+- {name: dd}
+- {name: declib}
+- {name: decomp}
+- {name: delnu}
+- {name: depmtx}
+- {name: depout}
+- {name: deppara, since: '2.2'}
+- {name: depstepbunorm, since: '2.2'}
+- {name: dfsol}
+- {name: dix}
+- {name: dspec, since: '2.2'}
+- {name: dt}
+- {name: dynccfile, since: '2.2'}
+- {name: dynsrc}
+- {name: ecut}
+- {name: ecutdens}
+- {name: ecutmat}
+- {name: eddi, since: '2.2'}
+- {name: edepdel, since: '2.2'}
+- {name: edepkcorr, since: '2.2'}
+- {name: edepmode, since: '2.2'}
+- {name: egrid}
+- {name: ekn}
+- {name: elcond}
+- {name: elgas}
+- {name: elmee}
+- {name: elspn}
+- {name: entr}
+- {name: fininitfile}
+- {name: fissh}
+- {name: fissrate}
+- {name: fissye}
+- {name: flux}
+- {name: fluxlimtrc, since: '2.2'}
+- {name: fmtx}
+- {name: forcedt}
+- {name: fpcut}
+- {name: fsp}
+- {name: fum}
+- {name: gbuf}
+- {name: gct}
+- {name: gcu}
+- {name: gcut}
+- {name: genrate}
+- {name: gpop, since: '2.2'}
+- {name: gsw, since: '2.2'}
+- {name: his}
+- {name: ifp}
+- {name: imp}
+- {name: impl}
+- {name: inftrk}
+- {name: inventory}
+- {name: isobra}
+- {name: iter}
+- {name: keff}
+- {name: lossrate}
+- {name: lost}
+- {name: maxsplit}
+- {name: mbtch}
+- {name: mcleak, since: '2.2'}
+- {name: mcvol}
+- {name: mdep}
+- {name: memfrac}
+- {name: mfpcut}
+- {name: mfpcutdens}
+- {name: mfpcutmat}
+- {name: micro}
+- {name: minxs}
+- {name: multilevelgcu, since: '2.2'}
+- {name: mvol}
+- {name: nbuf}
+- {name: nfg}
+- {name: nfylib}
+- {name: ngamma}
+- {name: nphys}
+- {name: nps}
+- {name: opti}
+- {name: outp}
+- {name: pbuf}
+- {name: pcc}
+- {name: pdatadir}
+- {name: poi}
+- {name: pop}
+- {name: powdens}
+- {name: power}
+- {name: ppid}
+- {name: pport, since: '2.2'}
+- {name: ppw}
+- {name: precsrcf}
+- {name: precthresh}
+- {name: printelsp}
+- {name: printm}
+- {name: qparam_dbrc}
+- {name: qparam_tms}
+- {name: relfactor}
+- {name: repro}
+- {name: rfr}
+- {name: rfw}
+- {name: rnddec, since: '2.2'}
+- {name: root}
+- {name: roulette}
+- {name: runtme}
+- {name: samarium}
+- {name: savesrc}
+- {name: sca}
+- {name: seed}
+- {name: sfbuf}
+- {name: sfrate}
+- {name: sfylib}
+- {name: shbuf}
+- {name: sie}
+- {name: sourcescale, since: '2.2'}
+- {name: spa}
+- {name: spd}
+- {name: srcrate}
+- {name: stl}
+- {name: stlfile, since: '2.2'}
+- {name: syscom, since: '2.2'}
+- {name: tcut}
+- {name: title}
+- {name: tpa}
+- {name: transmurea, since: '2.2'}
+- {name: transnorm}
+- {name: transtime, since: '2.2'}
+- {name: trc}
+- {name: ttacut}
+- {name: ttb}
+- {name: ttbpm}
+- {name: U235H}
+- {name: ufs}
+- {name: ures}
+- {name: usym}
+- {name: voidc}
+- {name: wie}
+- {name: wrnout, since: '2.2'}
+- {name: wwb, since: '2.2'}
+- {name: xenon}
+- {name: xscalc}
+- {name: xsplot}
+# Keywords inside cards that have no full entry yet (removed once they do).
+subkeywords:
+  det: [dr, dv, dc, du, dm, dl, dx, dy, dz, dn, dh, dumsh, de, di, ds, dir, dtl, df, dt, dhis, dfl, da, dfet]

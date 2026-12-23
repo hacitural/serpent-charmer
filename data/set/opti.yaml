@@ -1,0 +1,26 @@
+card: set opti
+summary:
+  tr: "Hız ile bellek arasında seçim yapar. Bellek yetmezse (büyük burnup modeli) küçült."
+  en: Chooses between speed and memory. Lower it if memory runs out (a large burnup model).
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_opti
+forms:
+  - syntax: 'set opti MODE'
+    example: |
+      set opti MODE   % 1 az bellek ama yavaş, 4 çok bellek ama hızlı
+    exampleEn: |
+      set opti MODE   % 1 little memory but slow, 4 much memory but fast
+    params:
+      - name: MODE
+        type: enum
+        brief: { tr: "1 = en az bellek ... 4 = en hızlı (varsayılan)", en: "1 = least memory ... 4 = fastest (default)" }
+        hint: { tr: "1 = az bellek ... 4 = en hızlı", en: "1 = little memory ... 4 = fastest" }
+
+        default: 4
+        values:
+          - { value: 1, description: { tr: "En az bellek, en yavaş. On binlerce burnup bölgesi için.", en: "Least memory, slowest. For tens of thousands of burnup zones." } }
+          - { value: 2, description: { tr: "Birkaç bin burnup bölgesi için; grup sabiti üretimine uygun değil.", en: "For a few thousand burnup zones; not suitable for group constant generation." } }
+          - { value: 3, description: { tr: "4'e yakın, daha az bellek; küçük burnup problemleri için.", en: "Close to 4 with less memory; for small burnup problems." } }
+          - { value: 4, description: { tr: "En hızlı, en çok bellek (varsayılan).", en: "Fastest, most memory (default)." } }
+        description:
+          tr: Optimizasyon modu.
+          en: Optimization mode.

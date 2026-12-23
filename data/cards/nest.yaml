@@ -1,0 +1,113 @@
+card: nest
+summary:
+  tr: "İç içe bölgelerden bir universe kurar: pin'in silindir dışındaki şekillerle (küre, kare, altıgen...) de çalışan hali."
+  en: "Builds a universe from nested regions: a pin that also works with shapes other than cylinders (sphere, square, hexagon...)."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#nest_.28nested_universe_definition.29
+forms:
+  - syntax: "nest UNI TYPE  MAT1 R1  MAT2 R2  ...  MATN"
+    example: |
+      nest UNI TYPE   % TYPE: bütün sınırların yüzey tipi, ör. cyl
+      MAT1  R1        % içten dışa
+      MAT2  R2
+      ...
+      MATN            % dışarısı, ölçü yazılmaz
+    exampleEn: |
+      nest UNI TYPE   % TYPE: surface type of all boundaries, e.g. cyl
+      MAT1  R1        % from the inside out
+      MAT2  R2
+      ...
+      MATN            % outside, no size
+    summary:
+      tr: Bütün sınırlar aynı şekilde ve merkezde; yalnız boyutları yazılır.
+      en: All boundaries have the same shape and centre; only their sizes are written.
+    match:
+      - index: 1
+        values: [cyl, cylz, cylx, cyly, sph, sqc, hexxc, hexyc, octa, dode, cube]
+    params:
+      - &uni
+        name: UNI
+        type: name
+        brief: { tr: "nest'e verdiğin ad; lat ve fill bu adla çağırır", en: "your name for the nest; lat and fill refer to it" }
+        hint: { tr: "nest adı (universe)", en: "nest name (universe)" }
+        defines: uni
+        description:
+          tr: Oluşan universe'in adı. lat ve cell fill'de bu adla çağrılır.
+          en: Name of the resulting universe. lat and cell fill refer to it by this name.
+      - name: TYPE
+        type: enum
+        brief: { tr: "bütün sınırların şekli: cyl, sph, sqc, hexxc...", en: "shape of all boundaries: cyl, sph, sqc, hexxc..." }
+        hint: { tr: "surface tipi, ör. cyl, sph, sqc", en: "surface type, e.g. cyl, sph, sqc" }
+        values:
+          - { value: cyl, description: { tr: "z eksenli silindir.", en: "Cylinder along the z axis." } }
+          - { value: cylz, description: { tr: "z eksenli silindir (cyl ile aynı).", en: "Cylinder along the z axis (same as cyl)." } }
+          - { value: cylx, description: { tr: "x eksenli silindir.", en: "Cylinder along the x axis." } }
+          - { value: cyly, description: { tr: "y eksenli silindir.", en: "Cylinder along the y axis." } }
+          - { value: sph, description: { tr: "Küre.", en: "Sphere." } }
+          - { value: sqc, description: { tr: "Kare prizma.", en: "Square prism." } }
+          - { value: hexxc, description: { tr: "X-type altıgen prizma.", en: "X-type hexagonal prism." } }
+          - { value: hexyc, description: { tr: "Y-type altıgen prizma.", en: "Y-type hexagonal prism." } }
+          - { value: octa, description: { tr: "Sekizgen prizma.", en: "Octagonal prism." } }
+          - { value: dode, description: { tr: "Onikigen prizma.", en: "Dodecagonal prism." } }
+          - { value: cube, description: { tr: "Küp.", en: "Cube." } }
+        description:
+          tr: Bütün sınırların şekli. Yalnız tek bir ölçüyle (yarıçap ya da yarı genişlik) tanımlanan tipler olur.
+          en: Shape of all boundaries. Only types defined by a single size (radius or half-width) can be used.
+    repeat:
+      params:
+        - name: MAT
+          brief: { tr: "bu katmanın malzemesi; boşsa void", en: "material of this layer; void if empty" }
+          type: ref
+          hint: { tr: "bölgenin malzemesi", en: "material of the region" }
+          refers: [mat]
+          description:
+            tr: >-
+              Katmandaki malzeme. void yazılırsa boştur; malzeme yerine
+              "fill UNI" yazılırsa katman başka bir universe ile doldurulur.
+            en: >-
+              Material of the layer. With void it is empty; with "fill UNI" in place of
+              a material, another universe fills the layer.
+        - name: R
+          brief: { tr: "katmanın dış ölçüsü, cm; içten dışa artarak", en: "outer size of the layer, cm; increasing from the inside out" }
+          rules:
+            - tr: "Merkezden kenara uzaklık. Karede kenarın yarısı."
+              en: "Distance from the centre to the edge. In a square, half of the side."
+          type: real
+          hint: { tr: "dış ölçü (yarıçap), cm", en: "outer size (radius), cm" }
+          unit: cm
+          description:
+            tr: Bölgenin dış yarıçapı; sqc ve hex tiplerinde yarı genişlik. Değerler içten dışa artarak verilir.
+            en: Outer radius of the region; half-width in sqc and hex types. Values increase from the inside out.
+      last:
+        - name: MATN
+          brief: { tr: "en dıştaki malzeme; ölçü yazılmaz", en: "the outermost material; no size is written" }
+          type: ref
+          hint: { tr: "en dış malzeme, yarıçapı yok", en: "outermost material, no radius" }
+          refers: [mat]
+          description:
+            tr: En dış bölgenin malzemesi. Yarıçapı yoktur, sonsuza uzanır.
+            en: Material of the outermost region. It has no radius and extends to infinity.
+  - syntax: "nest UNI  MAT1 TYPE1 PARAM11 ...  MAT2 TYPE2 PARAM21 ...  MATN"
+    example: |
+      nest UNI
+      MAT1  TYPE1 PARAM11 PARAM12 ...   % her sınırın kendi yüzey tipi
+      MAT2  TYPE2 PARAM21 ...
+      ...
+      MATN                              % dışarısı
+    exampleEn: |
+      nest UNI
+      MAT1  TYPE1 PARAM11 PARAM12 ...   % each boundary has its own surface type
+      MAT2  TYPE2 PARAM21 ...
+      ...
+      MATN                              % outside
+    summary:
+      tr: Her katmanın şekli ayrı; ölçüleri surf card'ındaki gibi bütün parametreleriyle yazılır.
+      en: "Each layer has its own shape; its sizes are written with all their parameters, as in the surf card."
+    params:
+      - *uni
+    layers: true
+notes:
+  - tr: Son malzemeden sonra ölçü yazılmaz; en dış bölge sonsuza uzanır.
+    en: "No size after the last material; the outermost region extends to infinity."
+  - tr: pin ve particle aslında nest'in kısa yazımlarıdır.
+    en: pin and particle are in fact short forms of nest.
+

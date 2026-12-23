@@ -1,0 +1,145 @@
+card: cell
+summary:
+  tr: "Bölge tanımlar: surface'lerle çevrili bir yeri malzemeyle ya da başka bir universe ile doldurur."
+  en: "Defines a region: fills a space bounded by surfaces with a material or with another universe."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#cell_.28cell_definition.29
+forms:
+  - syntax: "cell NAME UNI0 fill UNI1 [SURF1 SURF2 ...]"
+    example: |
+      cell NAME UNI0 fill UNI1 SURF1 SURF2 ...   % yüzeylerin sınırladığı bölgeyi UNI1 ile doldurur
+    exampleEn: |
+      cell NAME UNI0 fill UNI1 SURF1 SURF2 ...   % fills the region bounded by the surfaces with UNI1
+    summary:
+      tr: İçine başka bir universe (pin, lat, başka cell'ler) yerleştirmek için.
+      en: "To place another universe (a pin, a lat, other cells) inside it."
+    match:
+      - index: 2
+        values: [fill]
+    params:
+      - &name
+        name: NAME
+        type: name
+        brief: { tr: "cell'e verdiğin ad", en: "your name for the cell" }
+        hint: { tr: "cell adı", en: "cell name" }
+        defines: cell
+        description:
+          tr: Cell'in adı. Başka bir cell'de #NAME yazınca bu cell'in dışı alınır.
+          en: Name of the cell. In another cell
+      - &uni0
+        name: UNI0
+        type: name
+        brief: { tr: "bu cell'in ait olduğu universe. En dıştaki geometri 0", en: "the universe this cell belongs to. The outermost geometry is 0" }
+        hint: { tr: "ait olduğu universe, kök = 0", en: "its universe, root = 0" }
+        defines: uni
+        description:
+          tr: >-
+            Cell'in ait olduğu universe. Universe için ayrı bir card yok: bir adı
+            burada ilk kez kullanınca o universe oluşur. Ana (kök) universe 0.
+          en: >-
+            The universe the cell belongs to. There is no separate card for a universe:
+            it comes into being when its name is first used here. The main (root)
+            universe is 0.
+        rules:
+          - tr: "Aynı universe'e ait cell'ler aynı UNI0'ı yazar; o universe'ü fill ya da lat ile başka bir yere yerleştirirsin."
+            en: Cells of the same universe have the same UNI0; you then place that universe somewhere else with fill or lat.
+      - name: fill
+        type: keyword
+        values:
+          - value: fill
+            description:
+              tr: Cell'i bir universe ile doldur.
+              en: Fill the cell with a universe.
+        description:
+          tr: Arkasından dolduracak universe'ün adı gelir.
+          en: The name of the filling universe follows.
+      - name: UNI1
+        type: ref
+        brief: { tr: "içini dolduracak universe (pin, lat ya da cell'lerle kurulmuş)", en: "the universe that fills it (a pin, a lat, or one built from cells)" }
+        hint: { tr: "dolduran universe", en: "filling universe" }
+        refers: [uni]
+        description:
+          tr: >-
+            Cell'in içine yerleştirilen universe. O universe sonsuz düşünülür;
+            yalnız bu cell'in sınırları içinde kalan kısmı görünür.
+          en: >-
+            The universe placed inside the cell. It is thought of as infinite; only the
+            part within this cell is seen.
+    repeat: &surfs
+      params:
+        - name: SURF
+          brief: { tr: "bölgeyi çevreleyen surface'ler: -s1 içi, s1 dışı", en: "the surfaces around the region: -s1 is inside, s1 outside" }
+          type: surf-expr
+          hint: { tr: "surface'ler, ör. -s1 s2", en: "surfaces, e.g. -s1 s2" }
+          refers: [surf, cell]
+          description:
+            tr: |-
+              Bölgenin sınırları. Yan yana yazılanların hepsi birden geçerlidir.
+
+              - `-s1`: s1'in içi, `s1`: dışı
+              - `-s1 s2`: s1'in içi ve s2'nin dışı
+              - `s1 : s2`: veya
+              - `#c1`: c1 cell'inin dışında kalan yer
+              - Parantez kullanılabilir.
+            en: |-
+              Bounds of the region. Surfaces written side by side all apply at once.
+
+              - `-s1`: inside s1, `s1`: outside
+              - `-s1 s2`: inside s1 and outside s2
+              - `s1 : s2`: or
+              - `#c1`: everything outside cell c1
+              - Parentheses can be used.
+          rules:
+            - tr: "Halka (annulus) için: -dış iç, ör. -s2 s1 = s2'nin içi, s1'in dışı."
+              en: "For a ring (annulus): -outer inner, e.g. -s2 s1 = inside s2, outside s1."
+  - syntax: "cell NAME UNI0 outside [SURF1 SURF2 ...]"
+    example: |
+      cell NAME UNI0 outside SURF1 SURF2 ...   % bu bölge modelin dışıdır
+    exampleEn: |
+      cell NAME UNI0 outside SURF1 SURF2 ...   % this region is outside the model
+    summary:
+      tr: Modelin dışını kapatmak için. Parçacık buraya girince boundary condition uygulanır.
+      en: To close off the outside of the model. The boundary condition is applied when a particle enters it.
+    match:
+      - index: 2
+        values: [outside]
+    params:
+      - *name
+      - *uni0
+      - name: outside
+        type: keyword
+        values:
+          - value: outside
+            description:
+              tr: Modelin dışı.
+              en: Outside of the model.
+        description:
+          tr: Yalnız kök universe'te (0) yazılır.
+          en: Only written in the root universe (0).
+    repeat: *surfs
+  - syntax: "cell NAME UNI0 MAT [SURF1 SURF2 ...]"
+    example: |
+      cell NAME UNI0 MAT SURF1 SURF2 ...   % SURF: -s1 yüzeyin içi, s1 dışı
+    exampleEn: |
+      cell NAME UNI0 MAT SURF1 SURF2 ...   % SURF: -s1 inside the surface, s1 outside
+    summary:
+      tr: İçi tek bir malzeme olan bölge. Boş bölge için void yazılır.
+      en: A region of a single material. Write void for an empty region.
+    params:
+      - *name
+      - *uni0
+      - name: MAT
+        type: ref
+        brief: { tr: "içindeki malzeme (mat adı). Boşsa void", en: "the material inside (mat name). void if empty" }
+        hint: { tr: "malzeme adı ya da void", en: "material name or void" }
+        refers: [mat]
+        description:
+          tr: Bölgeyi dolduran malzeme. void yazılırsa bölge boştur (gap gibi).
+          en: The material that fills the region. With void the region is empty (e.g. a gap).
+    repeat: *surfs
+notes:
+  - tr: Kök universe (0) mutlaka olmalı; adı set root ile değişir.
+    en: There must be a root universe (0); set root changes its name.
+  - tr: Modelin dışında kalan her yer outside cell ile kapatılmalı; hiçbir cell'e ait olmayan yer kalmamalı.
+    en: Everything outside the model must be covered by an outside cell; no space may be left without a cell.
+  - tr: Reflective ve periodic boundary, outside cell'in ilk surface'ine uygulanır; o surface kare, hex prizma ya da kutu olmalı.
+    en: "Reflective and periodic boundaries are applied to the first surface of the outside cell; it must be a square, a hex prism or a box."

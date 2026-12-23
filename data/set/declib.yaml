@@ -1,0 +1,33 @@
+card: set declib
+summary:
+  tr: "Radyoaktif bozunma (decay) verisi dosyasını verir. Burnup hesabında gerekir."
+  en: Gives the radioactive decay data file. Needed in a burnup calculation.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_declib
+forms:
+  - syntax: "set declib LIB1 [LIB2 ...]"
+    example: |
+      set declib "LIB1"   % decay verisi
+    exampleEn: |
+      set declib "LIB1"   % decay data
+    params:
+      - name: LIB1
+        type: path
+        brief: { tr: "decay dosyasının yolu (.dec), tırnak içinde", en: "path of the decay file (.dec), in quotes" }
+        hint: { tr: "decay data dosyasının yolu, .dec", en: "path of the decay data file, .dec" }
+
+        description:
+          tr: Decay data dosyası (ENDF formatı). Özel karakter varsa tırnak içinde yazılır.
+          en: Decay data file (ENDF format). In quotes if it has special characters.
+    repeat:
+      template: false
+      params:
+        - name: LIBn
+          brief: { tr: "ek dosya", en: "another file" }
+          type: path
+          description:
+            tr: "Ek dosya. Veri birden çok dosyadaysa yazılır."
+            en: "Another file, for when the data is in more than one."
+notes:
+  - tr: Dosya verilen yolda bulunamazsa SERPENT_DATA klasörüne bakılır.
+    en: "If the file is not at the given path, the SERPENT_DATA folder is searched."
+

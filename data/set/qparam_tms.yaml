@@ -1,0 +1,22 @@
+card: set qparam_tms
+summary:
+  tr: "TMS (tms ile sıcaklık) kullanılırken majorant cross section'ın güven payı. Genelde dokunulmaz."
+  en: Margin of the majorant cross section when TMS (temperature with tms) is used. Usually left alone.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_qparam_tms
+forms:
+  - syntax: 'set qparam_tms QPARAM'
+    example: |
+      set qparam_tms QPARAM
+    params:
+      - name: QPARAM
+        type: real
+        brief: { tr: "güven payı; varsayılan 2E-5", en: "margin; default 2E-5" }
+        hint: { tr: "güven aralığı, ör. 2E-5", en: "confidence interval, e.g. 2E-5" }
+
+        default: "2E-5"
+        description:
+          tr: Güven aralığı. Revisited majorant'ta (varsayılan) 1E-5 ile 1E-4 arası, traditional'da 1 ile 10 arası uygundur.
+          en: "Confidence interval. 1E-5 to 1E-4 is suitable for the revisited majorant (default), 1 to 10 for the traditional one."
+notes:
+  - tr: Majorant cross section sık aşılıyorsa değiştirilir.
+    en: Changed when the majorant cross section is exceeded often.

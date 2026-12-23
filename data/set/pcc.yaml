@@ -1,0 +1,99 @@
+card: set pcc
+summary:
+  tr: "Burnup adımında flux'ın nasıl ilerletileceğini seçer (predictor-corrector). Büyük adımların hatasını azaltır."
+  en: Selects how the flux is carried over a burnup step (predictor-corrector). Reduces the error of large steps.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_pcc
+forms:
+  - syntax: "set pcc 5 PRED CORR [SSP SSC]"
+    since: "2.2"
+    example: |
+      set pcc 5 PRED CORR SSP SSC
+    summary:
+      tr: Predictor ve corrector yöntemini ayrı ayrı seçmek için.
+      en: To choose the predictor and corrector methods separately.
+    match:
+      - index: 0
+        values: [5]
+    params:
+      - name: "5"
+        type: keyword
+        values:
+          - { value: 5, since: "2.2", description: { tr: "Predictor ve corrector'ı kendin seç.", en: "Choose the predictor and corrector yourself." } }
+        description:
+          tr: Arkasından predictor ve corrector yöntemi gelir.
+          en: The predictor and corrector methods follow.
+      - name: PRED
+        type: enum
+        brief: { tr: "predictor: 0 = sabit, 1 = lineer extrapolation", en: "predictor: 0 = constant, 1 = linear extrapolation" }
+        values:
+          - { value: 0, description: { tr: "Sabit extrapolation.", en: "Constant extrapolation." } }
+          - { value: 1, description: { tr: "Lineer extrapolation.", en: "Linear extrapolation." } }
+        description:
+          tr: Predictor adımının yöntemi.
+          en: Method of the predictor step.
+      - name: CORR
+        type: enum
+        brief: { tr: "corrector: 1 = lineer, 2 = quadratic interpolation", en: "corrector: 1 = linear, 2 = quadratic interpolation" }
+        values:
+          - { value: 1, description: { tr: "Lineer interpolation.", en: "Linear interpolation." } }
+          - { value: 2, description: { tr: "Quadratic interpolation.", en: "Quadratic interpolation." } }
+        description:
+          tr: Corrector adımının yöntemi.
+          en: Method of the corrector step.
+      - &ssp
+        name: SSP
+        type: int
+        required: false
+        default: 1
+        brief: { tr: "predictor'daki alt adım sayısı", en: "number of substeps in the predictor" }
+        description:
+          tr: Predictor adımının kaç alt adıma bölüneceği. Alt adımda transport yeniden koşulmaz, yalnız burnup denklemleri çözülür.
+          en: "Number of substeps the predictor step is split into. Transport is not run again in a substep, only the burnup equations are solved."
+      - &ssc
+        name: SSC
+        type: int
+        required: false
+        default: 1
+        brief: { tr: "corrector'daki alt adım sayısı", en: "number of substeps in the corrector" }
+        description:
+          tr: Corrector adımının kaç alt adıma bölüneceği.
+          en: Number of substeps the corrector step is split into.
+  - syntax: "set pcc MODE [SSP SSC]"
+    example: |
+      set pcc MODE SSP SSC   % MODE ör. CE, CELI, LELI
+    exampleEn: |
+      set pcc MODE SSP SSC   % MODE e.g. CE, CELI, LELI
+    summary:
+      tr: Hazır yöntemlerden birini seç.
+      en: Choose one of the predefined methods.
+    params:
+      - name: MODE
+        type: enum
+        ignoreCase: true
+        default: 1
+        brief: { tr: "yöntem: CE (en basit), CELI (varsayılan), LELI...", en: "method: CE (simplest), CELI (default), LELI..." }
+        hint: { tr: "yöntem, ör. CE, CELI, LELI", en: "method, e.g. CE, CELI, LELI" }
+        values:
+          - { value: CE, description: { tr: "Yalnız predictor: flux adım boyunca sabit sayılır (Euler).", en: "Predictor only: the flux is taken as constant over the step (Euler)." } }
+          - { value: CELI, description: { tr: "Sabit extrapolation, sonra lineer interpolation.", en: "Constant extrapolation, then linear interpolation." } }
+          - { value: LE, description: { tr: "Yalnız predictor: önceki adımdan lineer extrapolation.", en: "Predictor only: linear extrapolation from the previous step." } }
+          - { value: LELI, description: { tr: "Lineer extrapolation, sonra lineer interpolation.", en: "Linear extrapolation, then linear interpolation." } }
+          - { value: LEQI, description: { tr: "Lineer extrapolation, sonra quadratic interpolation.", en: "Linear extrapolation, then quadratic interpolation." } }
+          - { value: CECE, description: { tr: "Sabit extrapolation, sonra geriye doğru sabit extrapolation.", en: "Constant extrapolation, then constant backwards extrapolation." } }
+          - { value: 0, description: { tr: "CE ile aynı.", en: "Same as CE." } }
+          - { value: 1, description: { tr: "CELI ile aynı.", en: "Same as CELI." } }
+          - { value: 2, description: { tr: "LE ile aynı.", en: "Same as LE." } }
+          - { value: 3, description: { tr: "LELI ile aynı.", en: "Same as LELI." } }
+          - { value: 4, description: { tr: "LEQI ile aynı.", en: "Same as LEQI." } }
+          - { value: 6, description: { tr: "CECE ile aynı.", en: "Same as CECE." } }
+        description:
+          tr: Adım içinde flux'ın nasıl değiştiği varsayımı. Predictor adımın başındaki flux'tan ilerler; corrector adım sonundaki flux'ı da hesaba katıp düzeltir.
+          en: >-
+            How the flux is assumed to change within a step. The predictor advances with
+            the flux at the start of the step; the corrector also takes the flux at the
+            end into account.
+        rules:
+          - tr: "Corrector'lı yöntemler (CELI, LELI, LEQI, CECE) her adımda ikinci bir transport hesabı ister."
+            en: "Methods with a corrector (CELI, LELI, LEQI, CECE) need a second transport calculation in every step."
+      - *ssp
+      - *ssc

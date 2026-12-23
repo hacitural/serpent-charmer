@@ -1,0 +1,44 @@
+card: set nps
+summary:
+  tr: "Hesabı dış kaynak moduna alır ve toplam parçacık sayısını verir. Kaynak src card'ı ile tanımlanır."
+  en: Puts the calculation in external source mode and gives the total number of particles. The source is defined with the src card.
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_nps
+forms:
+  - syntax: "set nps PP [BTCH [TBI]]"
+    example: |
+      set nps PP BTCH   % toplam PP parçacık, BTCH batch'e bölünür
+    exampleEn: |
+      set nps PP BTCH   % PP particles in total, split into BTCH batches
+    params:
+      - name: PP
+        type: int
+        brief: { tr: "toplam parçacık sayısı (batch başına değil)", en: "total number of particles (not per batch)" }
+        hint: { tr: "toplam parçacık sayısı", en: "total number of particles" }
+        description:
+          tr: Koşulacak toplam parçacık sayısı. Batch'lere bölünür; set pop'taki gibi generation başına değildir.
+          en: "Total number of particles to run. They are split into batches; unlike set pop, this is not per generation."
+      - name: BTCH
+        type: int
+        required: false
+        default: 200
+        brief: { tr: "kaç batch'e bölünsün", en: "how many batches to split into" }
+        description:
+          tr: Batch sayısı. İstatistik hata batch'ler arasındaki farktan hesaplanır.
+          en: Number of batches. The statistical error comes from the differences between batches.
+      - name: TBI
+        type: string
+        required: false
+        when: { tr: "zamana bağlı hesapta", en: "in a time-dependent calculation" }
+        brief: { tr: "zaman aralıkları, tme card'ının adı", en: "time intervals, the name of a tme card" }
+        description:
+          tr: Zaman aralıklarını veren tme card'ının adı. Yazılınca hesap zamana bağlı (dynamic) koşar.
+          en: Name of the tme card that gives the time intervals. With it the calculation is time-dependent (dynamic).
+notes:
+  - tr: En az bir src card'ı gerekir. Kritiklik hesabı için set nps değil set pop yazılır.
+    en: "At least one src card is needed. For a criticality calculation write set pop, not set nps."
+  - tr: Nötron kaynağıyla sistem subcritical olmalı; değilse zincirler bitmez. Zamana bağlı hesap, set tcut ya da set gcut bu sınırı kaldırır.
+    en: >-
+      With a neutron source the system must be subcritical, otherwise the chains never
+      end. A time-dependent calculation, set tcut or set gcut removes this limit.
+  - tr: Delayed neutron'lar bu modda varsayılan olarak kapalıdır; set delnu ile açılır.
+    en: Delayed neutrons are off by default in this mode; set delnu turns them on.

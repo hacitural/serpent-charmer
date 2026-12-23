@@ -1,0 +1,251 @@
+card: trans
+summary:
+  tr: "Bir surface'i, universe'ü ya da cell'i dolduran universe'ü kaydırır veya döndürür. Aynı parçayı farklı yerlere ya da açılara koymak için."
+  en: "Moves or rotates a surface, a universe, or the universe that fills a cell. For placing the same part at different positions or angles."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#trans_.28transformations.29
+forms:
+  - syntax: "trans TYPE UNIT rot X0 Y0 Z0 I J K β"
+    example: |
+      trans TYPE UNIT rot X0 Y0 Z0 I J K β   % (I, J, K) ekseni etrafında β derece döner
+    exampleEn: |
+      trans TYPE UNIT rot X0 Y0 Z0 I J K β   % rotates β degrees about the axis (I, J, K)
+    summary:
+      tr: Bir eksen etrafında döndürme.
+      en: Rotation about an axis.
+    match:
+      - index: 2
+        values: [rot]
+    params:
+      - &type
+        name: TYPE
+        type: enum
+        brief: { tr: "neyi taşıyacaksın: S = surface, U = universe, F = cell'i dolduran universe", en: "what to move: S = surface, U = universe, F = the universe that fills a cell" }
+        ignoreCase: true
+        hint: { tr: "S = surface, F = fill, U = universe", en: "S = surface, F = fill, U = universe" }
+        values:
+          - value: S
+            description:
+              tr: Surface dönüşümü.
+              en: Surface transformation.
+          - value: F
+            description:
+              tr: Fill dönüşümü. Cell'in kendisi değil, içini dolduran universe taşınır.
+              en: "Fill transformation. Moves the universe inside the cell, not the cell itself."
+          - value: U
+            description:
+              tr: Universe dönüşümü.
+              en: Universe transformation.
+        description:
+          tr: Dönüşümün neye uygulanacağı.
+          en: What the transformation applies to.
+      - &unit
+        name: UNIT
+        brief: { tr: "taşınacak şeyin adı: surface (S), cell (F) ya da universe (U)", en: "name of what to move: surface (S), cell (F) or universe (U)" }
+        type: ref
+        hint: { tr: "surface, cell ya da universe adı", en: "surface, cell or universe name" }
+        refers: [surf, cell, uni]
+        description:
+          tr: Dönüşümün uygulandığı surface (S), cell (F) ya da universe (U).
+          en: "The surface (S), cell (F) or universe (U) the transformation applies to."
+      - name: rot
+        type: keyword
+        values:
+          - value: rot
+            description:
+              tr: Eksen etrafında döndürme.
+              en: Rotation about an axis.
+        description:
+          tr: Arkasından eksenin geçtiği nokta, eksenin yönü ve açı gelir.
+          en: "A point on the axis, the direction of the axis and the angle follow."
+      - name: X0
+        brief: { tr: "eksenin geçtiği noktanın x'i, cm", en: "x of a point on the axis, cm" }
+        type: real
+        unit: cm
+        description:
+          tr: Dönme ekseninin geçtiği noktanın x koordinatı.
+          en: x coordinate of a point on the rotation axis.
+      - name: Y0
+        brief: { tr: "eksenin geçtiği noktanın y'si, cm", en: "y of a point on the axis, cm" }
+        type: real
+        unit: cm
+        description:
+          tr: Dönme ekseninin geçtiği noktanın y koordinatı.
+          en: "y coordinate of a point on the rotation axis."
+      - name: Z0
+        brief: { tr: "eksenin geçtiği noktanın z'si, cm", en: "z of a point on the axis, cm" }
+        type: real
+        unit: cm
+        description:
+          tr: Dönme ekseninin geçtiği noktanın z koordinatı.
+          en: z coordinate of a point on the rotation axis.
+      - name: I
+        brief: { tr: "eksen yönünün x bileşeni", en: "x component of the axis direction" }
+        type: real
+        description:
+          tr: Eksen yön vektörünün x bileşeni.
+          en: x component of the axis direction vector.
+      - name: J
+        brief: { tr: "eksen yönünün y bileşeni", en: "y component of the axis direction" }
+        type: real
+        description:
+          tr: Eksen yön vektörünün y bileşeni.
+          en: "y component of the axis direction vector."
+      - name: K
+        brief: { tr: "eksen yönünün z bileşeni; z ekseni için 0 0 1", en: "z component of the axis direction; for the z axis 0 0 1" }
+        type: real
+        description:
+          tr: "Eksen yön vektörünün z bileşeni. z ekseni etrafında döndürmek için I J K = 0 0 1."
+          en: "z component of the axis direction vector. To rotate about the z axis, I J K = 0 0 1."
+      - name: β
+        brief: { tr: "dönme açısı, derece", en: "rotation angle, degrees" }
+        type: real
+        hint: { tr: "dönme açısı, derece", en: "rotation angle, degrees" }
+        unit: derece
+        description:
+          tr: Eksen etrafında dönme açısı. 2.1.29'da artı açı saat yönünde (matematiksel ters yön) döndürür; yönü plot ile kontrol et.
+          en: >-
+            Rotation angle about the axis. In 2.1.29 a positive angle rotates clockwise
+            (against the mathematical convention); check the direction with a plot.
+  - syntax: "trans TYPE UNIT LVL"
+    example: |
+      trans TYPE UNIT LVL
+    summary:
+      tr: Universe'ün koordinatlarını LVL numaralı geometri seviyesine göre alır (level transformation). Seyrek kullanılır.
+      en: Takes the coordinates of the universe from geometry level LVL (level transformation). Rarely used.
+    match:
+      - count: 3
+    params:
+      - *type
+      - *unit
+      - name: LVL
+        type: int
+        brief: { tr: "koordinatların alınacağı geometri seviyesi", en: "geometry level to take the coordinates from" }
+        description:
+          tr: "Koordinatların alınacağı geometri seviyesinin numarası."
+          en: Number of the geometry level the coordinates are taken from.
+        wiki: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#trans_.28transformations.29
+  - syntax: "trans TYPE UNIT X Y Z"
+    example: |
+      trans TYPE UNIT X Y Z   % UNIT'i (X, Y, Z) kadar kaydırır
+    exampleEn: |
+      trans TYPE UNIT X Y Z   % moves UNIT by (X, Y, Z)
+    summary:
+      tr: Yalnız kaydırma.
+      en: Translation only.
+    match:
+      - count: 5
+    params:
+      - *type
+      - *unit
+      - &x
+        name: X
+        brief: { tr: "x yönünde kayma, cm", en: "shift in x, cm" }
+        type: real
+        unit: cm
+        description:
+          tr: x yönünde kaydırma.
+          en: Translation in x.
+      - &y
+        name: Y
+        brief: { tr: "y yönünde kayma, cm", en: "shift in y, cm" }
+        type: real
+        unit: cm
+        description:
+          tr: y yönünde kaydırma.
+          en: Translation in y.
+      - &z
+        name: Z
+        brief: { tr: "z yönünde kayma, cm", en: "shift in z, cm" }
+        type: real
+        unit: cm
+        description:
+          tr: z yönünde kaydırma.
+          en: Translation in z.
+  - syntax: "trans TYPE UNIT X Y Z θx θy θz [ORD]"
+    example: |
+      trans TYPE UNIT X Y Z θx θy θz   % kaydırır ve eksenler etrafında döndürür
+    exampleEn: |
+      trans TYPE UNIT X Y Z θx θy θz   % moves it and rotates it about the axes
+    summary:
+      tr: Kaydırma ve eksenlere göre açılarla döndürme.
+      en: "Translation, and rotation by angles about the axes."
+    match:
+      - count: 8
+      - count: 9
+    params:
+      - *type
+      - *unit
+      - *x
+      - *y
+      - *z
+      - name: θx
+        brief: { tr: "x ekseni etrafında dönme, derece", en: "rotation about the x axis, degrees" }
+        type: real
+        unit: derece
+        description:
+          tr: x ekseni etrafında dönme açısı.
+          en: Rotation angle about the x axis.
+      - name: θy
+        brief: { tr: "y ekseni etrafında dönme, derece", en: "rotation about the y axis, degrees" }
+        type: real
+        unit: derece
+        description:
+          tr: y ekseni etrafında dönme açısı.
+          en: Rotation angle about the y axis.
+      - name: θz
+        brief: { tr: "z ekseni etrafında dönme, derece", en: "rotation about the z axis, degrees" }
+        type: real
+        unit: derece
+        description:
+          tr: z ekseni etrafında dönme açısı.
+          en: Rotation angle about the z axis.
+      - &ord
+        name: ORD
+        type: enum
+        brief: { tr: "sıra: 1 = önce döndür, 2 = önce kaydır (varsayılan)", en: "order: 1 = rotate first, 2 = translate first (default)" }
+        required: false
+        default: 2
+        values:
+          - value: 1
+            description:
+              tr: Önce döndürme, sonra kaydırma.
+              en: "Rotate first, then translate."
+          - value: 2
+            description:
+              tr: Önce kaydırma, sonra döndürme (varsayılan).
+              en: "Translate first, then rotate (default)."
+        description:
+          tr: Kaydırma ve döndürmenin sırası.
+          en: Order of the translation and the rotation.
+  - syntax: "trans TYPE UNIT X Y Z α1 ... α9 [ORD]"
+    example: |
+      trans TYPE UNIT X Y Z α1 ... α9   % α1-α9: dönme matrisi
+    exampleEn: |
+      trans TYPE UNIT X Y Z α1 ... α9   % α1-α9: rotation matrix
+    summary:
+      tr: Kaydırma ve 3×3 dönme matrisi.
+      en: Translation and a 3×3 rotation matrix.
+    match:
+      - count: 14
+      - count: 15
+    params:
+      - *type
+      - *unit
+      - *x
+      - *y
+      - *z
+      - {name: α1, type: real, brief: {tr: "3×3 dönme matrisi, satır satır 9 sayı", en: "3×3 rotation matrix, 9 numbers row by row"}, description: {tr: "Dönme matrisi elemanı (1. satır, 1. sütun).", en: "Element of the rotation matrix (row 1, column 1)."}}
+      - {name: α2, type: real, description: {tr: "Dönme matrisi elemanı (1. satır, 2. sütun).", en: "Element of the rotation matrix (row 1, column 2)."}}
+      - {name: α3, type: real, description: {tr: "Dönme matrisi elemanı (1. satır, 3. sütun).", en: "Element of the rotation matrix (row 1, column 3)."}}
+      - {name: α4, type: real, description: {tr: "Dönme matrisi elemanı (2. satır, 1. sütun).", en: "Element of the rotation matrix (row 2, column 1)."}}
+      - {name: α5, type: real, description: {tr: "Dönme matrisi elemanı (2. satır, 2. sütun).", en: "Element of the rotation matrix (row 2, column 2)."}}
+      - {name: α6, type: real, description: {tr: "Dönme matrisi elemanı (2. satır, 3. sütun).", en: "Element of the rotation matrix (row 2, column 3)."}}
+      - {name: α7, type: real, description: {tr: "Dönme matrisi elemanı (3. satır, 1. sütun).", en: "Element of the rotation matrix (row 3, column 1)."}}
+      - {name: α8, type: real, description: {tr: "Dönme matrisi elemanı (3. satır, 2. sütun).", en: "Element of the rotation matrix (row 3, column 2)."}}
+      - {name: α9, type: real, description: {tr: "Dönme matrisi elemanı (3. satır, 3. sütun).", en: "Element of the rotation matrix (row 3, column 3)."}}
+      - *ord
+notes:
+  - tr: Varsayılan sıra önce kaydırma, sonra döndürmedir.
+    en: "By default the translation comes first, then the rotation."
+  - tr: Eski yazımlar strans, utrans, ftrans da geçer; tip harfi olmayan trans universe dönüşümü sayılır (Serpent 1 uyumu).
+    en: "The old names strans, utrans and ftrans also work; a trans without a type letter is a universe transformation (Serpent 1 compatibility)."

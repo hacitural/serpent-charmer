@@ -1,0 +1,18 @@
+card: set title
+summary:
+  tr: "Hesaba başlık verir; çalışırken ekranda input adı yerine görünür."
+  en: "Gives the calculation a title, shown on screen in place of the input name while it runs."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#set_title
+forms:
+  - syntax: 'set title "NAME"'
+    example: |
+      set title "NAME"
+    params:
+      - name: NAME
+        type: string
+        brief: { tr: "başlık, tırnak içinde", en: "title, in quotes" }
+        hint: { tr: "başlık", en: "title" }
+
+        description:
+          tr: Başlık. Boşluk içeriyorsa tırnak içinde yazılır.
+          en: Title. In quotes if it has spaces.

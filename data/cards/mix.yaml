@@ -1,0 +1,80 @@
+card: mix
+summary:
+  tr: "Önceden tanımlı malzemeleri oranlarıyla karıştırıp yeni bir malzeme yapar: ör. homojenize bölge, su-buhar karışımı."
+  en: "Mixes materials that are already defined into a new one by their fractions: e.g. a homogenized region or a water-steam mixture."
+source: https://serpent.vtt.fi/mediawiki/index.php/Input_syntax_manual#mix_.28mixture_definition.29
+forms:
+  - syntax: "mix NAME  MAT1 F1  MAT2 F2  ..."
+    example: |
+      mix NAME  MAT1 F1  MAT2 F2  ...   % F: + hacim payı, − kütle payı
+    exampleEn: |
+      mix NAME  MAT1 F1  MAT2 F2  ...   % F: + volume fraction, − mass fraction
+    params:
+      - name: NAME
+        type: name
+        brief: { tr: "karışıma verdiğin ad; cell'de malzeme gibi kullanılır", en: "your name for the mixture; used in a cell like a material" }
+        hint: { tr: "karışımın adı", en: "name of the mixture" }
+        defines: mat
+        description:
+          tr: Karışımın adı. cell ve pin'de malzeme adı gibi kullanılır.
+          en: Name of the mixture. Used in cell and pin like a material name.
+    options:
+      - key: rgb
+        brief: { tr: "plot'taki renk", en: "colour in the plot" }
+        params:
+          - { name: R, type: int, description: { tr: "Kırmızı (0–255).", en: "Red (0–255)." } }
+          - { name: G, type: int, description: { tr: "Yeşil (0–255).", en: "Green (0–255)." } }
+          - { name: B, type: int, description: { tr: "Mavi (0–255).", en: "Blue (0–255)." } }
+        description:
+          tr: Geometri plot'unda karışımın rengi.
+          en: Colour of the mixture in geometry plots.
+      - key: vol
+        rare: true
+        brief: { tr: "hacim, cm³", en: "volume, cm³" }
+        params:
+          - name: VOL
+            type: real
+            hint: { tr: "hacim (2D'de kesit alanı), cm³", en: "volume (cross-sectional area in 2D), cm³" }
+            unit: "cm³ (3D) veya cm² (2D)"
+            description:
+              tr: Karışımın hacmi; 2D geometride kesit alanı.
+              en: Volume of the mixture; the cross-sectional area in 2D geometry.
+        description:
+          tr: Karışımın toplam hacmi.
+          en: Total volume of the mixture.
+      - key: mass
+        rare: true
+        brief: { tr: "kütle, g", en: "mass, g" }
+        params:
+          - { name: MASS, type: real, unit: g, description: { tr: "Kütle.", en: "Mass." } }
+        description:
+          tr: Karışımın toplam kütlesi.
+          en: Total mass of the mixture.
+    repeat:
+      min: 1
+      params:
+        - name: MAT
+          brief: { tr: "karışacak malzemenin adı", en: "name of the material to mix" }
+          type: ref
+          hint: { tr: "karışan malzeme", en: "mixed material" }
+          refers: [mat]
+          description:
+            tr: Karışıma giren malzemenin adı (mat card'ı ile tanımlı).
+            en: Name of a material in the mixture (defined with a mat card).
+        - name: F
+          brief: { tr: "payı: artı hacim oranı, eksi kütle oranı", en: "its share: positive is a volume fraction, negative a mass fraction" }
+          type: real
+          hint: { tr: "pay: artı = hacim kesri, eksi = kütle kesri", en: "share: positive = volume fraction, negative = mass fraction" }
+          means:
+            - { write: -0.3, text: { tr: "{} kütle payı", en: "{} by mass" } }
+            - { write: 0.3, text: { tr: "{} hacim payı", en: "{} by volume" } }
+          description:
+            tr: Malzemenin karışımdaki payı. Artı hacim oranı, eksi kütle oranıdır.
+            en: "Share of the material in the mixture. Positive is a volume fraction, negative a mass fraction."
+
+notes:
+  - tr: Serpent hesaptan önce karışımı sıradan bir malzemeye çevirir; çıkan bileşimi görmek için -mix seçeneğiyle çalıştır.
+    en: Serpent turns the mixture into an ordinary material before the calculation; run with -mix to see the resulting composition.
+  - tr: Karışım yakılamaz (burn desteklenmez).
+    en: A mixture cannot be burned (burn is not supported).
+
