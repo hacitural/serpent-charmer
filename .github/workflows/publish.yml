@@ -1,0 +1,29 @@
+# Publishes the extension to the VS Code Marketplace when a version tag (v1.0.1) is pushed.
+# There is no secret: the Marketplace trusts this file by its name (Trusted Publishing).
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: The tag is the version of the extension
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./editors/vscode/package.json').version")"
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build:vscode
+      - run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath editors/vscode/serpent-charmer.vsix
