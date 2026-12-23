@@ -6,6 +6,8 @@
 
 **Write, check and run Serpent 2 inputs in VS Code, and see the results.**
 
+[![Install from the VS Code Marketplace](https://img.shields.io/badge/VS_Code_Marketplace-install-0065A9)](https://marketplace.visualstudio.com/items?itemName=hacitural.serpent-charmer) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-3DA639)](LICENSE)
+
 [Install](#install) · [User page](editors/vscode/README.md) · [Report a problem](https://github.com/hacitural/serpent-charmer/issues) · [Türkçe](README.tr.md)
 
 <img src="editors/vscode/images/hover.png" width="600" alt="Resting the mouse on -10.4 shows that it means 10.4 g/cm³">
@@ -67,7 +69,7 @@ Everything is in English and Turkish. The pictures use made-up results.
 
 ## Install
 
-1. In VS Code, open Extensions (`Ctrl+Shift+X`), search for **Serpent Charmer** and press **Install**.
+1. In VS Code, open Extensions (`Ctrl+Shift+X`), search for **Serpent Charmer** and press **Install**. Or start from its [Marketplace page](https://marketplace.visualstudio.com/items?itemName=hacitural.serpent-charmer).
 2. Press `Ctrl+Shift+P` and type **Open Example Input**, or open an input of your own.
 3. Rest the mouse on any word.
 

@@ -6,6 +6,8 @@
 
 **Serpent 2 input'unu VS Code'da yaz, kontrol et, çalıştır, sonucuna bak.**
 
+[![VS Code Marketplace'ten yükle](https://img.shields.io/badge/VS_Code_Marketplace-y%C3%BCkle-0065A9)](https://marketplace.visualstudio.com/items?itemName=hacitural.serpent-charmer) [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-3DA639)](LICENSE)
+
 [Kurulum](#kurulum) · [Kullanım sayfası](editors/vscode/README.tr.md) · [Sorun bildir](https://github.com/hacitural/serpent-charmer/issues) · [English](README.md)
 
 <img src="editors/vscode/images/hover.png" width="600" alt="-10.4 üstünde bekleyince 10.4 g/cm³ demek olduğu yazıyor">
@@ -67,7 +69,7 @@ Hepsi Türkçe ve İngilizce. Resimlerdeki sonuçlar uydurmadır.
 
 ## Kurulum
 
-1. VS Code'da Eklentiler'i aç (`Ctrl+Shift+X`), **Serpent Charmer** ara, **Yükle**'ye bas.
+1. VS Code'da Eklentiler'i aç (`Ctrl+Shift+X`), **Serpent Charmer** ara, **Yükle**'ye bas. İstersen [Marketplace sayfasından](https://marketplace.visualstudio.com/items?itemName=hacitural.serpent-charmer) da yükleyebilirsin.
 2. `Ctrl+Shift+P` ile **Örnek Input Aç** yaz ya da kendi input'unu aç.
 3. Fareyi herhangi bir kelimenin üstünde beklet.
 
