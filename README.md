@@ -79,7 +79,7 @@ You do not need Serpent to write and check inputs, only to run them. Keys, setti
 
 - **Serpent version:** written for 2.1.30; most of what is new in 2.2 has no description yet.
 - **Physics:** it checks how the input is written, not whether the model is right.
-- **Systems:** tried on Linux. If something is wrong on Windows or macOS, [open an issue](https://github.com/hacitural/serpent-charmer/issues).
+- **Systems:** tried on Linux and Windows. On Windows it runs a Serpent built for Cygwin, see the [user page](editors/vscode/README.md#running-serpent). Not tried on macOS yet. If something is wrong, [open an issue](https://github.com/hacitural/serpent-charmer/issues).
 
 ## Contributing
 

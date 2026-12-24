@@ -3,6 +3,7 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve as resolvePath } from "node:path";
+import { fromCygwin } from "./cygwin.ts";
 import { analyze, type Doc } from "./features.ts";
 import type { Index } from "./resolve.ts";
 import type { Scope, ScopeFile } from "./names.ts";
@@ -48,7 +49,7 @@ export class Workspace {
       if (c.keyword !== "include" || !c.values[0]) continue;
       const name = c.values[0].text;
       // Serpent opens the path from where it is run, normally the main input's folder.
-      const target = [root, dirname(path)].map((d) => (isAbsolute(name) ? name : resolvePath(d, name))).find(existsSync);
+      const target = (isAbsolute(name) ? [fromCygwin(name), name] : [root, dirname(path)].map((d) => resolvePath(d, name))).find(existsSync);
       const child = target && this.read(target);
       if (!child) { complete = false; continue; }
       if (!this.collect(target, child, root, files, path)) complete = false;

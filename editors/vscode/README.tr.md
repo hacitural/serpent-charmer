@@ -62,6 +62,8 @@ Serpent eklentiyle gelmez, bilgisayarında kurulu olmalı. Eklenti bulamazsa bil
 | `Shift+F5` | Hesabı durdurur |
 | `F9` | Sonuçları açar |
 
+**Windows'ta:** Cygwin için derlenmiş Serpent (`.exe`) çalışır. Eklenti onu Cygwin'de, PATH'te ve bütün sürücülerde arar, sonra Cygwin'in içinden başlatır. Input'taki yolları Cygwin'deki gibi bırakabilirsin, ör. `/home/ad/xsdata/endfb7.xsdata`. WSL'in içindeki Serpent'i Windows'tan başlatamaz.
+
 ## Ayarlar
 
 Değiştirmek için `Ctrl+,`'e bas, **serpent** yaz.

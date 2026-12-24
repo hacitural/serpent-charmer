@@ -2,7 +2,7 @@
   "name": "serpent-charmer",
   "displayName": "Serpent Charmer – Serpent 2 Language Support",
   "description": "%extension.description%",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "hacitural",
   "icon": "icons/icon.png",
   "license": "MIT",

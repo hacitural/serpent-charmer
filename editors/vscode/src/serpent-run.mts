@@ -1,6 +1,7 @@
 // The parts of the run buttons that do not need VS Code.
 
 import { homedir } from "node:os";
+import { cygwinBash } from "../../../src/cygwin.ts";
 
 export type Mode = "run" | "plot" | "check";
 
@@ -21,6 +22,12 @@ export function launch(command: string, args: string[], platform: string, shell:
   command = expandHome(command);
   if (platform === "win32") return [command, args];
   return [shell || "/bin/sh", ["-ic", (enter ? `cd ${shellWord(enter)} && ` : "") + [command, ...args].map(shellWord).join(" ")]];
+}
+
+// The same on Windows, for a Serpent made for Cygwin. cygpath: both paths may be written either way.
+export function launchCygwin(root: string, command: string, args: string[], dir: string) {
+  const path = (p: string) => `"$(cygpath -u ${shellWord(p)})"`;
+  return cygwinBash(root, `cd ${path(dir)} && ${[/[\\/]/.test(command) ? path(command) : shellWord(command), ...args.map(shellWord)].join(" ")}`);
 }
 
 // Geometry plots of an input, in order: main_geom1.png, main_geom2.png...

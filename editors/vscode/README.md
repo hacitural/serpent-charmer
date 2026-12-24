@@ -60,6 +60,8 @@ Serpent is not included; it must be installed on your computer. If the extension
 | `Shift+F5` | Stops the calculation |
 | `F9` | Opens the results |
 
+**On Windows:** a Serpent built for Cygwin (`.exe`) works. The extension looks for it in Cygwin, in PATH and on every drive, then starts it from inside Cygwin. You can leave the paths in the input as they are in Cygwin, such as `/home/name/xsdata/endfb7.xsdata`. It cannot start a Serpent inside WSL from Windows.
+
 ## Settings
 
 Press `Ctrl+,` and type **serpent** to change them.

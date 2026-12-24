@@ -3,10 +3,11 @@
 //
 // Usage: node test/lsp-smoke.ts [server.js]   (default: src/server.ts)
 
-import { launch, plotFiles, readKeff, runArgs } from "../editors/vscode/src/serpent-run.mts";
+import { launch, launchCygwin, plotFiles, readKeff, runArgs } from "../editors/vscode/src/serpent-run.mts";
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { commandExists, findSerpent } from "../editors/vscode/src/serpent-find.mts";
+import { commandExists, findOnWindows, findSerpent, isLinuxProgram, looksLikeSerpent } from "../editors/vscode/src/serpent-find.mts";
+import { askCygwin, fromCygwin } from "../src/cygwin.ts";
 import { homedir, tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -419,6 +420,25 @@ const where = { roots: [join(box, "home")], path: join(box, "p") };
 check("finds Serpent, PATH first, and nothing else", JSON.stringify((await findSerpent("linux", "/bin/sh", undefined, where)).sort()) === JSON.stringify([...good].sort()));
 check("the search can be stopped", (await findSerpent("linux", "/bin/sh", () => true, where)).length === 0);
 check("command of the setting: exists or not", await commandExists("sh", box, "linux", "/bin/sh") && !(await commandExists("no-such-sss2", box, "linux", "/bin/sh")) && await commandExists(good[2], box, "linux", "/bin/sh") && !(await commandExists(join(box, "gone/sss2"), box, "linux", "/bin/sh")) && !(await commandExists("", box, "linux", "/bin/sh")));
+
+// Serpent in Cygwin, with a stand-in for Cygwin: its bash is this computer's.
+const cyg = join(box, "cygwin64"), exe = "MZ....SERPENT_DATA....cygwin1.dll";
+put("cygwin64/bin/cygwin1.dll", ""); put("cygwin64/bin/cygpath", '#!/bin/sh\nfor a; do :; done; printf %s "$a"\n');
+put("cygwin64/bin/bash.exe", `#!/bin/sh\nPATH="${cyg}/bin:${cyg}/codes/Serpent2/bin:$PATH"; export PATH\nexec bash -c "$2"\n`);
+const inside = put("cygwin64/codes/Serpent2/bin/serpentOpenMP.exe", exe), outside = put("else/sss2.exe", exe), native = put("else/serpent.exe", "MZ....SERPENT_DATA....");
+put("cygwin64/usr/bin/sss2.exe", exe);
+check("finds a Serpent in Cygwin's folders without its PATH", (await findSerpent("linux", "/bin/sh", undefined, { path: join(box, "none"), cygwins: [cyg] })).includes(inside));
+const far = put("drive/tools/Serpent2/bin/sss2.exe", exe);
+put("drive/Windows/sss2.exe", exe); put("drive/$Recycle.Bin/sss2.exe", exe);
+check("looks on every drive, not in the folders of Windows", JSON.stringify(await findSerpent("linux", "/bin/sh", undefined, { path: join(box, "none"), roots: [], drives: [join(box, "drive")] })) === JSON.stringify([far]));
+const needs = async (c: string) => (await findOnWindows(c, box, [cyg]))?.cygwin;
+check("which Serpent has to start in Cygwin", await needs(inside) === cyg && await needs(outside) === cyg && await needs(native) === undefined && !!(await findOnWindows(native, box, [cyg])));
+check("a command only Cygwin knows", (await findOnWindows("serpentOpenMP.exe", box, [cyg]))?.cygwin === cyg && !(await findOnWindows("no-such-sss2", box, [cyg])));
+mkdirSync(join(box, "a 'b' (1)"));
+const line = launchCygwin(cyg, "printf", ["%s|", "x y", "$HOME", "a'b"], join(box, "a 'b' (1)")).env.SERPENT_CHARMER_LINE;
+check("folder and arguments reach Cygwin as they are", (await askCygwin(cyg, `${line}; pwd`))?.out === `x y|$HOME|a'b|${join(box, "a 'b' (1)")}\n`);
+check("paths of Cygwin", fromCygwin("/cygdrive/c/a b", cyg) === "C:/a b" && fromCygwin("/codes/data", cyg) === join(cyg, "codes/data") && fromCygwin("/usr/bin/x", cyg) === join(cyg, "bin/x") && fromCygwin("C:\\a", cyg) === "C:\\a" && fromCygwin("//srv/a", cyg) === "//srv/a");
+check("a Linux program is no Serpent for Windows", await isLinuxProgram(good[1]) && !(await looksLikeSerpent(good[1], "win32")) && await looksLikeSerpent(inside, "win32"));
 rmSync(box, { recursive: true });
 
 // Part files that nothing includes yet.

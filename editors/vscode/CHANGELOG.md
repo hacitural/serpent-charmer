@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- **Windows:** runs a Serpent built for Cygwin. It is looked for in Cygwin, in PATH and on every drive
+- **Windows:** paths written the Cygwin way, such as `/home/name/xsdata`, are understood in `set acelib` and `include`. `SERPENT_DATA` and `SERPENT_ACELIB` are read from Cygwin's `.bashrc`
+- **Windows:** if you choose a Serpent built for Linux, a message says why it cannot run
+- **Fixed on every system:** `Alt+F5` reported an error and opened nothing, even when Serpent had drawn the geometry
+
 ## 1.0.0
 
 The first public version, a preview. Written for Serpent 2.1.30.

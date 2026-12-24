@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import { askCygwin, cygwinRoots, fromCygwin } from "./cygwin.ts";
 import type { Scope } from "./names.ts";
 
 export interface Table { id: string; za: number; isomer: number; kelvin: number; therm: boolean }
@@ -69,21 +70,28 @@ export class Libraries {
   constructor() { this.ready = this.data || this.acelib ? Promise.resolve() : this.askShell(); }
 
   // An editor opened from the desktop menu does not have what the shell's
-  // start-up file sets, so the user's shell is asked once.
+  // start-up file sets, so the user's shell is asked once; on Windows, Cygwin's.
   private askShell(): Promise<void> {
-    if (process.platform === "win32") return Promise.resolve();
+    const line = `printf '\\n@@%s@@%s@@\\n' "$SERPENT_DATA" "$SERPENT_ACELIB"`;
+    const take = (out = "") => {
+      const m = /@@(.*)@@(.*)@@/.exec(out);
+      this.data = m?.[1] ? fromCygwin(m[1]) : undefined;
+      this.acelib = m?.[2] ? fromCygwin(m[2]) : undefined;
+    };
+    if (process.platform === "win32") {
+      const root = cygwinRoots()[0];
+      return root ? askCygwin(root, line).then((a) => take(a?.out)) : Promise.resolve();
+    }
     return new Promise((done) => {
       // Its own session: an interactive shell must not take over the editor's terminal.
-      const p = spawn(process.env.SHELL || "/bin/sh", ["-ic", `printf '\\n@@%s@@%s@@\\n' "$SERPENT_DATA" "$SERPENT_ACELIB"`], { stdio: ["ignore", "pipe", "ignore"], detached: true });
+      const p = spawn(process.env.SHELL || "/bin/sh", ["-ic", line], { stdio: ["ignore", "pipe", "ignore"], detached: true });
       let out = "";
       const timer = setTimeout(() => { try { process.kill(-p.pid!, "SIGKILL"); } catch { /* already gone */ } done(); }, 5000);
       p.stdout.on("data", (d) => { out += d; });
       p.on("error", () => { clearTimeout(timer); done(); });
       p.on("close", () => {
         clearTimeout(timer);
-        const m = /@@(.*)@@(.*)@@/.exec(out);
-        this.data = m?.[1] || undefined;
-        this.acelib = m?.[2] || undefined;
+        take(out);
         done();
       });
     });
@@ -110,7 +118,7 @@ export class Libraries {
   // Where Serpent would find the file; then the same file name in SERPENT_DATA,
   // for inputs that carry the path of another computer.
   private candidates(name: string, from: string): string[] {
-    const out = [isAbsolute(name) ? name : resolve(from, name)];
+    const out = [isAbsolute(name) ? fromCygwin(name) : resolve(from, name)];
     if (this.data) out.push(join(this.data, name), join(this.data, basename(name)));
     return out;
   }

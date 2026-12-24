@@ -79,7 +79,7 @@ Input yazmak ve kontrol etmek için Serpent gerekmez, yalnız çalıştırmak i�
 
 - **Serpent sürümü:** 2.1.30 için yazıldı; 2.2 ile gelenlerin çoğunun açıklaması henüz yok.
 - **Fizik:** input'un yazımını kontrol eder, modelin doğru olup olmadığını değil.
-- **Sistemler:** Linux'ta denendi. Windows ya da macOS'ta sorun görürsen [Issues'a yaz](https://github.com/hacitural/serpent-charmer/issues).
+- **Sistemler:** Linux'ta ve Windows'ta denendi. Windows'ta Cygwin için derlenmiş Serpent'i çalıştırır, ayrıntılar [kullanım sayfasında](editors/vscode/README.tr.md#serpenti-çalıştırmak). macOS'ta henüz denenmedi. Sorun görürsen [Issues'a yaz](https://github.com/hacitural/serpent-charmer/issues).
 
 ## Katkı
 
