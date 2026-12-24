@@ -224,6 +224,9 @@ check("mix, dep, div, mesh, include are known", (await problemsIn("mix w rgb 0 0
 check("misspelt card", /istedin: surf\?/.test((await problemsIn("mat m -1 1001.06c 1\nsruf s1 pz 1\n")).messages.join()));
 const miss = await problemsIn("surf s1 cyl 0 0\n");
 check("missing values can be added", /^surf s1 cyl 0 0 <[^>]+>\n/.test(apply("surf s1 cyl 0 0\n", miss.fixes[0], miss.uri)));
+const unclosed = await problemsIn("pin CR\nvoid 0.35\n");
+const openAt = notes.filter((n) => n.params?.uri === unclosed.uri).at(-1)?.params.diagnostics.find((x: any) => /MATN/.test(x.message));
+check("a missing value is marked at the last value only", /^En dıştaki malzeme eksik.*yarıçap yazma; 0\.35 cm'den sonrasını/.test(openAt?.message) && openAt.range.start.line === 1 && openAt.range.start.character === 5 && openAt.range.end.character === 9, JSON.stringify(openAt));
 check("no undefined names in a draft", (await problemsIn("cell c1 0 water -s1\n")).messages.length === 0);
 const un = "set pop 100 10 10\nsurf top pz 1\ncell c1 0 void -tpo # ( low )\n";
 const unr = await problemsIn(un);
@@ -292,7 +295,7 @@ const okNew = await problemsIn(`${model}coef 3 0 0.1 -5 2 nom hot 1 rod\nrep R r
 check("new cards: valid input is clean", okNew.messages.length === 0 && okNew.unused.length === 0, [...okNew.messages, ...okNew.unused].join(" | "));
 const bad = async (line: string) => (await problemsIn(`${model}${line}\n`)).messages.join(" | ");
 const says2 = async (line: string, expected: RegExp) => { const got = await bad(line); check(`${line}: ${expected.source}`, expected.test(got), expected.test(got) ? "" : got); };
-await says2("coef 1 0 3 nom hot", /^Eksik parametre: BR3$/);
+await says2("coef 1 0 3 nom hot", /^Eksik parametre: BR3 \([^|]+\)$/);
 await says2("coef 1 0 1 nom hot 1 rod", /^Burada NBR \(sayı\) bekleniyor[^|]*$/);
 await says2("coef 1 0 1 nmo", /nmo adlı branch tanımlı değil.*nom\?/);
 await says2("dep bra yok", /yok adlı branch tanımlı değil/);

@@ -478,6 +478,15 @@ export function outline(doc: Doc): Outline[] {
 export interface Problem { start: number; end: number; message: string; severity: "error" | "warning" | "info" | "hint"; unused?: boolean; fixes?: Fix[] }
 export interface Fix { title: string; edits: { start: number; end: number; text: string }[] }
 
+// A pin, particle or nest without its outermost material: says what to write and why.
+function outerMissing(nest: boolean, before?: Slot): string {
+  const edge = before?.kind === "repeat" && before.param?.type === "real" && isNumber(before.token.text) ? before.token.text : "";
+  return L(
+    `En dıştaki malzeme eksik (MATN). Sona yalnız malzeme adını yaz, ${nest ? "ölçü" : "yarıçap"} yazma; ${edge ? `${edge} cm'den sonrasını` : "en dıştaki bölgeyi"} bu malzeme doldurur.`,
+    `The outermost material is missing (MATN). Add only a material name at the end, without a ${nest ? "size" : "radius"}; it fills ${edge ? `everything beyond ${edge} cm` : "the outermost region"}.`,
+  );
+}
+
 export function diagnostics(index: Index, doc: Doc, target: string): Problem[] {
   const out: Problem[] = [];
   const at = (t: Token, message: string, severity: Problem["severity"] = "error", fixes?: Fix[]) => out.push({ start: t.start, end: t.end, message, severity, fixes });
@@ -574,9 +583,13 @@ export function diagnostics(index: Index, doc: Doc, target: string): Problem[] {
     }
 
     if (r.missing.length) {
-      const names = r.missing.map((m) => m.name).join(", ");
+      // Up to three are explained; a longer list would hide the names.
+      const names = r.missing.map((m) => (r.missing.length <= 3 && hintOf(m) ? `${m.name} (${hintOf(m)})` : m.name)).join(", ");
+      const outer = r.missing[0] === LAYER.last || r.missing[0] === r.form?.repeat?.last?.[0];
+      const message = outer ? outerMissing(card.keyword === "nest", r.slots[r.slots.length - 1]) : `${L("Eksik parametre", "Missing parameter")}: ${names}`;
+      // Marked at the last value, where the missing part would follow; the rest of the card is fine.
       const last = card.values[card.values.length - 1] ?? head;
-      out.push({ start: card.start, end: last.end, message: `${L("Eksik parametre", "Missing parameter")}: ${names}`, severity: "error", fixes: [{ title: L("Eksikleri <...> olarak ekle", "Add what is missing as <...>"), edits: [{ start: last.end, end: last.end, text: ` ${r.missing.map((m) => placeholder(m)).join(" ")}` }] }] });
+      out.push({ start: last.start, end: last.end, message, severity: "error", fixes: [{ title: L("Eksikleri <...> olarak ekle", "Add what is missing as <...>"), edits: [{ start: last.end, end: last.end, text: ` ${r.missing.map((m) => placeholder(m)).join(" ")}` }] }] });
     }
 
     // Repeat count given by earlier parameters (lattice maps).
