@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- **Missing parameters:** only the last value is underlined, not the whole card
+- **Missing parameters:** the message also says what is missing. For a `pin`, `particle` or `nest` without its outermost material, it says what to write
+
 ## 1.0.1
 
 - **Windows:** runs a Serpent built for Cygwin. It is looked for in Cygwin, in PATH and on every drive
